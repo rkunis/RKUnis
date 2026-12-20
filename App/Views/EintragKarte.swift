@@ -4,6 +4,8 @@ import SwiftUI
 struct EintragKarte: View {
     var eintrag: Eintrag
     var zeigeKlasse = false
+    /// z. B. "aus 10a · Türkisch-Gruppe" für Stunden aus einer Nachbarklasse
+    var hinweis: String? = nil
 
     var body: some View {
         let stil = eintrag.stil
@@ -34,7 +36,11 @@ struct EintragKarte: View {
                         .foregroundStyle(stil.farbe)
                         .lineLimit(1)
                 }
-                if zeigeKlasse {
+                if let hinweis {
+                    Label(hinweis, systemImage: "person.2.fill")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                } else if zeigeKlasse {
                     Text(eintrag.klasseRaw)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.secondary)

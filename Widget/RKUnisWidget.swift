@@ -26,7 +26,9 @@ struct KlasseIntent: WidgetConfigurationIntent {
     var auswahl: Auswahl {
         if let k = klasse, !k.isEmpty {
             let liste = (kurse ?? "").split(whereSeparator: { $0 == "," || $0 == " " }).map(String.init)
-            return Auswahl(klasse: k, kurse: liste)
+            // Sprache aus der App übernehmen, wenn das Widget dieselbe Klasse zeigt
+            let app = AuswahlSpeicher.laden()
+            return Auswahl(klasse: k, kurse: liste, sprache: app.klasse == k ? app.sprache : nil)
         }
         return AuswahlSpeicher.laden()
     }
@@ -91,7 +93,7 @@ struct Provider: AppIntentTimelineProvider {
 
     private func baue(_ plan: Plan?, _ auswahl: Auswahl, jetzt: Date, offline: Bool) -> PlanEintrag {
         let tag = plan?.standardTag(now: jetzt)
-        let meine = tag.map { Filter.meine($0, auswahl) } ?? []
+        let meine = tag.map { Filter.meine($0, auswahl, plan: plan) } ?? []
         return PlanEintrag(date: jetzt, auswahl: auswahl, tag: tag, meine: meine, offline: offline)
     }
 }

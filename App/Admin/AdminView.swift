@@ -142,6 +142,8 @@ struct AdminView: View {
                 TextField("Text auf der Wartungsseite", text: Binding(get: { status.wartungText ?? "" }, set: { status.wartungText = $0 }), axis: .vertical)
             }
             TextField("Hinweis über dem Plan (leer = keiner)", text: Binding(get: { status.hinweis ?? "" }, set: { status.hinweis = $0 }), axis: .vertical)
+            Toggle("Sprachgruppen jahrgangsweise", isOn: Binding(get: { status.sprachgruppen != false },
+                                                                 set: { status.sprachgruppen = $0 ? nil : false }))
             Toggle("Automatik pausieren", isOn: Binding(get: { status.pause == true }, set: { status.pause = $0 }))
             Button {
                 Task { await admin.statusSpeichern(status) }
@@ -152,7 +154,7 @@ struct AdminView: View {
         } header: {
             Text("Website und App")
         } footer: {
-            Text("Im Wartungsmodus sehen alle außer dir eine Wartungsseite. Pausiert holt GitHub keine neuen Pläne, deine Korrekturen kommen trotzdem an.")
+            Text("Im Wartungsmodus sehen alle außer dir eine Wartungsseite. Sprachgruppen: Türkisch-Kinder aus 10b sehen z. B. auch Türkisch-Stunden aus 10a. Pausiert holt GitHub keine neuen Pläne, deine Korrekturen kommen trotzdem an.")
         }
     }
 

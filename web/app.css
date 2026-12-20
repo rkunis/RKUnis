@@ -344,3 +344,14 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
 .wartung img { border-radius: 18px; margin-bottom: 10px; }
 .wartung h2 { margin: 0; font-size: 1.75rem; }
 .wartung p { margin: 0 0 14px; max-width: 30em; color: var(--label-2); }
+
+/* ---------- 2. Fremdsprache ---------- */
+.sprachen { display: flex; flex-direction: column; gap: 10px; align-items: stretch; padding: 0 12px; }
+.sprache-knopf {
+  min-height: 56px; border: 0; border-radius: 16px; cursor: pointer;
+  background: var(--accent-fill); color: var(--on-accent); font-size: 1.125rem; font-weight: 600;
+}
+.sprache-knopf:active { transform: scale(0.98); }
+.sprachen .text-button { justify-content: center; }
+.sprachen .leise { color: var(--label-2); }
+.klasse-raw svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; stroke-width: 2; }

@@ -10,10 +10,13 @@ struct PlanStatus: Codable, Hashable {
     var hinweis: String?
     /// Der Parser holt keine neuen Posts (Korrekturen werden weiter eingespielt).
     var pause: Bool?
+    /// Sprachstunden aus Nachbarklassen desselben Jahrgangs zeigen (nil = an).
+    var sprachgruppen: Bool?
     /// Wann der Admin gespeichert hat (ISO 8601). Bei mehreren Quellen gewinnt der neueste Stand.
     var geaendert: String?
 
     var istWartung: Bool { wartung == true }
+    var nachbarSprachen: Bool { sprachgruppen != false }
     var hinweisText: String? {
         let h = hinweis?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return h.isEmpty ? nil : h

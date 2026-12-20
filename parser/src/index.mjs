@@ -206,10 +206,36 @@ for (const t of tage) {
   delete t.bildBreite;
   for (const e of t.eintraege) delete e.y;
 }
-const plan = { version: 1, quelle: `${SITE}/11238-2/`, tage };
+// 2. Fremdsprache je Klasse (7–10), aus der Klammer hinter der Klasse: "7a (F/T)" -> ["F", "T"].
+// Aus allen gelesenen Posts gesammelt und mit dem alten Stand zusammengeführt, damit eine Klasse
+// auch bekannt ist, wenn sie gerade nicht im Plan steht.
+const old = await readJson('plan.json', null);
+const zaehler = new Map();
+for (const c of Object.values(cache)) {
+  for (const r of c.rows) {
+    const e = normalizeRow(r, vocab);
+    if (!e.gruppe || e.klassen.length !== 1 || !/^([7-9]|10)[a-e]$/.test(e.klassen[0])) continue;
+    const g = e.gruppe.split('/').filter((x) => /^[FST]$/.test(x)).sort();
+    if (!g.length) continue;
+    const k = e.klassen[0];
+    const m = zaehler.get(k) ?? new Map();
+    m.set(g.join('/'), (m.get(g.join('/')) ?? 0) + 1);
+    zaehler.set(k, m);
+  }
+}
+const sprachen = { ...(old?.sprachen ?? {}) };
+for (const [k, m] of zaehler) {
+  const [g] = [...m].sort((a, b) => b[1] - a[1])[0];
+  sprachen[k] = g.split('/');
+}
+const plan = {
+  version: 1,
+  quelle: `${SITE}/11238-2/`,
+  sprachen: Object.fromEntries(Object.entries(sprachen).sort(([a], [b]) => parseInt(a) - parseInt(b) || a.localeCompare(b))),
+  tage,
+};
 
 // nur schreiben, wenn sich der Inhalt geändert hat (sonst gäbe es bei jedem Lauf einen Commit)
-const old = await readJson('plan.json', null);
 const strip = (p) => JSON.stringify({ ...p, aktualisiert: undefined });
 const geaendert = !old || strip(old) !== strip(plan);
 if (geaendert) {
