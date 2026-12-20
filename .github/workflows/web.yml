@@ -30,6 +30,7 @@ jobs:
         run: |
           if git fetch --depth=1 origin data; then
             git show origin/data:plan.json > web/plan.json
+            git show origin/data:status.json > web/status.json 2>/dev/null || echo '{}' > web/status.json
           fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -40,8 +40,10 @@ enum PlanAPI {
         return plan
     }
 
-    /// Wartung und Hinweis vom Admin (status.json), direkt aus dem Daten-Branch.
+    /// Wartung und Hinweis vom Admin (status.json), mit der Website veröffentlicht.
+    /// raw.githubusercontent.com nur als Ersatz: hält Dateien bis zu 5 Minuten.
     static let statusUrls = [
+        URL(string: "https://rkunis.de/status.json")!,
         URL(string: "https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json")!,
     ]
 

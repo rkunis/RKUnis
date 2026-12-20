@@ -3,7 +3,7 @@
 # veröffentlicht; App, Widget und Website laden https://rkunis.de/plan.json.
 # Die Admin-Ansicht der App schreibt korrekturen.json und status.json in den Branch "data"
 # und startet danach diesen Workflow (workflow_dispatch), damit die Korrektur bei allen ankommt.
-# status.json (Wartung, Hinweis) laden Website und App direkt aus dem Daten-Branch.
+# status.json (Wartung, Hinweis) wird mit der Website veröffentlicht (rkunis.de/status.json).
 #
 # Läuft automatisch (Zeiten in UTC, Berlin = UTC+1 im Winter, UTC+2 im Sommer)
 # und von Hand über Actions -> Vertretungsplan -> Run workflow.
@@ -73,6 +73,11 @@ jobs:
         run: |
           git config user.name "rkunis-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Wartung/Hinweis aus der App geändert? Dann Website neu veröffentlichen, auch ohne neuen Plan.
+          # (raw.githubusercontent.com hält Dateien bis zu 5 Minuten, deshalb über rkunis.de.)
+          soll=$(jq -cS . status.json 2>/dev/null || echo '{}')
+          ist=$(curl -fsS "https://rkunis.de/status.json?t=$(date +%s)" 2>/dev/null | jq -cS . 2>/dev/null || echo '{}')
+          if [ "$soll" != "$ist" ]; then echo "Status geändert: $ist -> $soll"; echo "neu=true" >> "$GITHUB_OUTPUT"; fi
           git add plan.json vocab.json cache.json pruefung.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git commit -q -m "Plan $(date -u +%Y-%m-%dT%H:%MZ)"

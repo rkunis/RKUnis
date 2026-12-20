@@ -210,7 +210,9 @@ final class AdminStore {
             try await gh.schreiben("status.json", inhalt: try enc.encode(sauber), sha: alt?.sha,
                                    nachricht: sauber.istWartung ? "Wartung an" : "Status geändert")
             status = sauber
-            meldung = "Gespeichert. Website und App übernehmen es in bis zu 5 Minuten."
+            // Website mit dem neuen Status veröffentlichen (plan.yml erkennt die Änderung).
+            try await gh.starteLauf()
+            meldung = "Gespeichert. Website und App übernehmen es in etwa 2 Minuten."
             fehler = nil
         } catch {
             fehler = error.localizedDescription

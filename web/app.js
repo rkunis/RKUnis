@@ -3,9 +3,8 @@
 
 // Der Plan wird mit der Website zusammen veröffentlicht (siehe .github/workflows/web.yml).
 const PLAN_URL = 'plan.json';
-// Vom Admin in der App gesetzt: { wartung, wartungText, hinweis }. Direkt aus dem Daten-Branch,
-// damit Wartung ohne neues Veröffentlichen wirkt (bis zu 5 Minuten Zwischenspeicher).
-const STATUS_URL = 'https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json';
+// Vom Admin in der App gesetzt: { wartung, wartungText, hinweis }. Wird mit der Website veröffentlicht.
+const STATUS_URL = 'status.json';
 const WEBSITE = 'https://www.robert-koch-gymnasium.berlin/11238-2/';
 const SPEICHER = { auswahl: 'rkunis.auswahl.v1', plan: 'rkunis.plan.v1', anleitungAus: 'rkunis.anleitung.aus', status: 'rkunis.status.v1' };
 
