@@ -1,28 +1,71 @@
 {
   "bekannt" : {
     "fach" : [
-
+      "Et"
     ],
     "lehrer" : [
+      "Bfd",
+      "Hkm",
       "Wiß"
     ]
   },
   "eintraege" : {
-    "20709-16" : {
+    "20711-1" : {
       "vorher" : {
-        "klasse" : "9c (F\/T)",
-        "stunde" : "5"
+        "klasse" : "7a (F\/T)",
+        "stunde" : "3"
       },
       "werte" : {
-        "lehrerAlt" : "Wiß"
+
       },
-      "zeit" : "2026-12-20T04:50:01Z"
+      "zeit" : "2026-12-20T22:38:18Z"
+    },
+    "20711-10" : {
+      "vorher" : {
+        "klasse" : "7e (S)",
+        "stunde" : "1"
+      },
+      "werte" : {
+        "lehrerAlt" : "Hkm"
+      },
+      "zeit" : "2026-12-20T22:39:06Z"
+    },
+    "20711-28" : {
+      "vorher" : {
+        "klasse" : "10c (F\/T)",
+        "stunde" : "7"
+      },
+      "werte" : {
+        "fachAlt" : "Et"
+      },
+      "zeit" : "2026-12-20T22:39:15Z"
+    },
+    "20711-4" : {
+      "vorher" : {
+        "klasse" : "7a (F\/T)",
+        "stunde" : "7"
+      },
+      "werte" : {
+
+      },
+      "zeit" : "2026-12-20T22:38:30Z"
+    },
+    "20711-7" : {
+      "vorher" : {
+        "klasse" : "7c (F\/T)",
+        "stunde" : "7"
+      },
+      "werte" : {
+        "fachAlt" : "Et"
+      },
+      "zeit" : "2026-12-20T22:38:44Z"
     }
   },
   "fach" : {
-
+    "Lt" : "Et"
   },
   "lehrer" : {
+    "Ilkcm" : "Hkm",
     "WIiß" : "Wiß"
   }
 }
