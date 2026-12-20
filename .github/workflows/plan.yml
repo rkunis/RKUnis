@@ -77,6 +77,7 @@ jobs:
           # (raw.githubusercontent.com hält Dateien bis zu 5 Minuten, deshalb über rkunis.de.)
           soll=$(jq -cS . status.json 2>/dev/null || echo '{}')
           ist=$(curl -fsS "https://rkunis.de/status.json?t=$(date +%s)" 2>/dev/null | jq -cS . 2>/dev/null || echo '{}')
+          ist=${ist:-'{}'}
           if [ "$soll" != "$ist" ]; then echo "Status geändert: $ist -> $soll"; echo "neu=true" >> "$GITHUB_OUTPUT"; fi
           git add plan.json vocab.json cache.json pruefung.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
