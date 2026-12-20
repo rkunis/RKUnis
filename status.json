@@ -1,4 +1,4 @@
 {
-  "hinweis" : "Es sind noch Fehler zu finden",
-  "wartungText" : ""
+  "wartung" : true,
+  "wartungText" : "Menschen machen Fehler"
 }
