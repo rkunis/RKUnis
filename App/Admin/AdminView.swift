@@ -67,7 +67,7 @@ struct AdminView: View {
                     NavigationLink {
                         KorrekturView(tag: o.tag, eintrag: o.eintrag)
                     } label: {
-                        EintragZeile(tag: o.tag, eintrag: o.eintrag, felder: o.felder)
+                        PruefZeile(tag: o.tag, eintrag: o.eintrag, felder: o.felder)
                     }
                 }
             }
@@ -204,7 +204,7 @@ struct AdminView: View {
 }
 
 /// Zeile in Listen: Klasse, Stunde und was unsicher ist.
-struct EintragZeile: View {
+struct PruefZeile: View {
     var tag: Tag
     var eintrag: Eintrag
     var felder: [String]
@@ -232,7 +232,7 @@ struct EintragZeile: View {
     }
 }
 
-extension EintragZeile {
+extension PruefZeile {
     /// "De → E · A 101 → A 204 · Msf → Kro · Vertretung"
     var zusammenfassung: String {
         func paar(_ a: String?, _ n: String?) -> String? {
@@ -261,7 +261,7 @@ struct TagKorrekturListe: View {
             NavigationLink {
                 KorrekturView(tag: tag, eintrag: e)
             } label: {
-                EintragZeile(tag: tag, eintrag: e, felder: e.korrigiert == true ? [] : admin.unsicher(e, in: tag))
+                PruefZeile(tag: tag, eintrag: e, felder: e.korrigiert == true ? [] : admin.unsicher(e, in: tag))
             }
             .disabled(e.id == nil)
         }
