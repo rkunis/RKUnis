@@ -32,6 +32,17 @@ struct AllesView: View {
     var body: some View {
         NavigationStack {
             List {
+                // Tag-Wahl als erste Zeile statt schwebender Leiste: Mit Suchfeld und großem Titel
+                // blieb die schwebende Leiste beim Einklappen des Titels mitten im Bild hängen (iOS 26).
+                if tage.count > 1 {
+                    Section {
+                        TagWahl(tage: tage, auswahl: Binding(get: { tag?.datum }, set: { tagID = $0 }),
+                                anzahl: { $0.eintraege.count })
+                            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
+                            .listRowBackground(Color.clear)
+                    }
+                    .listSectionSpacing(.compact)
+                }
                 if let tag {
                     Section {
                         if gruppen.isEmpty {
@@ -64,12 +75,6 @@ struct AllesView: View {
             }
             .listStyle(.insetGrouped)
             .searchable(text: $suche, prompt: "Klasse, Lehrer, Fach, Raum")
-            .obereLeiste {
-                if tage.count > 1 {
-                    TagWahl(tage: tage, auswahl: Binding(get: { tag?.datum }, set: { tagID = $0 }),
-                            anzahl: { $0.eintraege.count })
-                }
-            }
             .refreshable { await store.aktualisieren() }
             .navigationTitle("Vertretungsplan")
             .toolbar {
