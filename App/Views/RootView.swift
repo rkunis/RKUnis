@@ -63,8 +63,6 @@ struct SprachWahlView: View {
                         .accessibilityHidden(true)
                     Text("Welche 2. Fremdsprache hast du?")
                         .font(.largeTitle.bold())
-                    Text("In der \(klasse) gibt es \(sprachen.map(Sprachen.name).joined(separator: " und ")). Du siehst dann nur die Stunden deiner Gruppe, auch wenn sie bei einer anderen Klasse im Plan stehen.")
-                        .foregroundStyle(.secondary)
                 }
                 .multilineTextAlignment(.center)
 

@@ -450,7 +450,6 @@ function renderSprachwahl() {
     <div class="willkommen">
       <img class="app-icon" src="icons/icon-192.png" alt="" width="76" height="76">
       <h1>Welche 2. Fremdsprache hast du?</h1>
-      <p>In der ${esc(k)} gibt es ${s.map((x) => SPRACHEN[x]).join(' und ')}. Du siehst dann nur die Stunden deiner Gruppe, auch wenn sie bei einer anderen Klasse im Plan stehen.</p>
     </div>
     <div class="sprachen">
       ${s.map((x) => `<button class="sprache-knopf" type="button" data-sprache="${x}">${SPRACHEN[x]}</button>`).join('')}
