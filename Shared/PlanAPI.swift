@@ -40,6 +40,24 @@ enum PlanAPI {
         return plan
     }
 
+    /// Wartung und Hinweis vom Admin (status.json), direkt aus dem Daten-Branch.
+    static let statusUrls = [
+        URL(string: "https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json")!,
+    ]
+
+    static func status() async -> PlanStatus? {
+        for url in statusUrls {
+            var c = URLComponents(url: url, resolvingAgainstBaseURL: false)!
+            c.queryItems = [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970 / 60)))]
+            let req = URLRequest(url: c.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+            guard let antwort = try? await URLSession.shared.data(for: req),
+                  (antwort.1 as? HTTPURLResponse)?.statusCode == 200,
+                  let s = try? JSONDecoder().decode(PlanStatus.self, from: antwort.0) else { continue }
+            return s
+        }
+        return nil
+    }
+
     /// Zuletzt geladener Plan (offline).
     static func gespeichert() -> Plan? {
         guard let data = try? Data(contentsOf: cacheFile) else { return nil }

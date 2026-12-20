@@ -55,6 +55,19 @@ const ZIFFER = { D: '2', Z: '2', O: '0', S: '5', I: '1', l: '1', B: '8' };
 // Räume mit Namen statt Nummer.
 const RAUM_KORREKTUR = { Lobock: 'Lobeck' };
 const korrigiert = (t) => LEHRER_KORREKTUR[t] ?? t;
+// Vom Admin bestätigte Kürzel, die selten vorkommen (z. B. "Dog").
+const BEKANNT = { lehrer: new Set(), fach: new Set() };
+
+/**
+ * Was der Admin in der App gelernt hat (korrekturen.json): feste Ersetzungen und bestätigte Kürzel.
+ * Muss vor Vocab.from aufgerufen werden.
+ */
+export function setzeGelernt(k) {
+  Object.assign(LEHRER_KORREKTUR, k?.lehrer ?? {});
+  Object.assign(FACH_KORREKTUR, k?.fach ?? {});
+  for (const t of k?.bekannt?.lehrer ?? []) BEKANNT.lehrer.add(t);
+  for (const t of k?.bekannt?.fach ?? []) BEKANNT.fach.add(t);
+}
 const FACH_RE = /^[A-Za-zÄÖÜäöü]{1,6}\d?$/;
 
 export class Vocab {
@@ -171,6 +184,26 @@ export function normRaum(s) {
     return /^([A-Z] )?\d{3}[a-z]?$|^TH\d$/.test(r) ? `${acc}, ${r}` : `${acc} ${r}`;
   }, '');
   return out || null;
+}
+
+const RAUM_FORMAT = /^([A-Z] \d{3}[a-z]?|TH\d|\d{3}|Lobeck)(,? ([A-Z] \d{3}[a-z]?|TH\d|\d{3}))*$/;
+const STUNDE_FORMAT = /^\d{1,2}(-\d{1,2})?$/;
+
+/** Felder eines Eintrags, bei denen sich der Parser nicht sicher ist (für die Prüfliste der App). */
+export function pruefFelder(e, vocab) {
+  const zielL = new Set(Object.values(LEHRER_KORREKTUR));
+  const zielF = new Set(Object.values(FACH_KORREKTUR));
+  const lehrerOk = (t) => (vocab.lehrer.get(t) ?? 0) >= 3 || zielL.has(t) || BEKANNT.lehrer.has(t);
+  const fachOk = (t) => zielF.has(t) || BEKANNT.fach.has(t) ||
+    [...vocab.fach].filter(([k]) => k.toLowerCase() === t.toLowerCase()).reduce((n, [, c]) => n + c, 0) >= 3;
+  const f = [];
+  if (!e.klassen.length) f.push('klasse');
+  if (!STUNDE_FORMAT.test(e.stunde ?? '')) f.push('stunde');
+  for (const k of ['fachAlt', 'fach']) if (e[k] && !e[k].split(' ').every(fachOk)) f.push(k);
+  for (const k of ['raumAlt', 'raum']) if (e[k] && !RAUM_FORMAT.test(e[k])) f.push(k);
+  if (!ARTEN.includes(e.art)) f.push('art');
+  for (const k of ['lehrerAlt', 'lehrer']) if (e[k] && !e[k].split(' ').every(lehrerOk)) f.push(k);
+  return f;
 }
 
 function normArt(s) {

@@ -37,6 +37,10 @@ targets:
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
+        # rkunis://pruefen öffnet den Admin-Tab (Link aus der ntfy-Benachrichtigung)
+        CFBundleURLTypes:
+          - CFBundleURLName: app.rkunis.ios
+            CFBundleURLSchemes: [rkunis]
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations:

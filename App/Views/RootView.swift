@@ -3,6 +3,7 @@ import WidgetKit
 
 struct RootView: View {
     @Environment(PlanStore.self) private var store
+    @Environment(AdminStore.self) private var admin
 
     var body: some View {
         inhalt
@@ -14,17 +15,67 @@ struct RootView: View {
 
     @ViewBuilder
     private var inhalt: some View {
-        if store.auswahl.klasse == nil {
+        @Bindable var store = store
+        if store.status.istWartung && !admin.aktiv {
+            WartungView()
+        } else if store.auswahl.klasse == nil {
             WillkommenView()
         } else {
-            TabView {
+            TabView(selection: $store.tab) {
                 MeineView()
                     .tabItem { Label("Meine Klasse", systemImage: "person.crop.rectangle.stack.fill") }
+                    .tag(PlanStore.Bereich.meine)
                 AllesView()
                     .tabItem { Label("Alle", systemImage: "tablecells.fill") }
+                    .tag(PlanStore.Bereich.alle)
+                if admin.aktiv {
+                    let offen = admin.offen(in: store.plan).count + admin.ausstehend.count
+                    AdminView()
+                        .tabItem { Label("Admin", systemImage: "checklist") }
+                        .badge(offen)
+                        .tag(PlanStore.Bereich.admin)
+                }
                 EinstellungenView()
                     .tabItem { Label("Einstellungen", systemImage: "gearshape.fill") }
+                    .tag(PlanStore.Bereich.einstellungen)
             }
+        }
+    }
+}
+
+/// Statt des Plans, wenn der Admin den Wartungsmodus eingeschaltet hat.
+struct WartungView: View {
+    @Environment(PlanStore.self) private var store
+
+    var body: some View {
+        ContentUnavailableView {
+            Label("Gleich wieder da", systemImage: "wrench.and.screwdriver.fill")
+        } description: {
+            Text(store.status.wartungText?.isEmpty == false
+                 ? store.status.wartungText!
+                 : "RK Unis wird gerade überarbeitet. Schau in ein paar Minuten wieder vorbei.")
+        } actions: {
+            Button("Erneut prüfen") { Task { await store.aktualisieren() } }
+                .glasKnopf(prominent: true)
+            Link("Vertretungsplan auf der Schulwebsite", destination: PlanAPI.website)
+        }
+    }
+}
+
+/// Hinweis vom Admin über dem Plan.
+struct HinweisBanner: View {
+    @Environment(PlanStore.self) private var store
+
+    var body: some View {
+        if let h = store.status.hinweisText {
+            Label {
+                Text(h).frame(maxWidth: .infinity, alignment: .leading)
+            } icon: {
+                Image(systemName: "info.circle.fill").foregroundStyle(.tint)
+            }
+            .font(.subheadline)
+            .padding(12)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 }

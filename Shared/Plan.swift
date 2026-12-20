@@ -25,6 +25,10 @@ struct Tag: Codable, Hashable, Identifiable {
 }
 
 struct Eintrag: Codable, Hashable {
+    /// "Post-Zeile", bleibt gleich, solange das Bild gleich gelesen wird (für Korrekturen).
+    var id: String?
+    /// Vom Admin geprüft oder korrigiert.
+    var korrigiert: Bool?
     var klassen: [String]
     var gruppe: String?
     var weitereKlassen: Bool

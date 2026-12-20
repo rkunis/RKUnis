@@ -22,6 +22,7 @@ struct MeineView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 12) {
+                    HinweisBanner()
                     if let tag {
                         kopf(tag)
                         inhalt(tag)

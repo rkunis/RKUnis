@@ -396,8 +396,12 @@ export async function parseImage(input, worker) {
     }
   }
 
-  const ohnePos = rows.map((cells) => Object.fromEntries(
-    Object.entries(cells).map(([k, ps]) => [k, ps.map(({ t, s, c }) => ({ t, s, c }))])));
+  // Zeilenposition im Originalbild (für den Bildausschnitt in der Admin-Ansicht der App).
+  const sk = srcWidth / W;
+  const ohnePos = rows.map((cells, n) => ({
+    ...Object.fromEntries(Object.entries(cells).map(([k, ps]) => [k, ps.map(({ t, s, c }) => ({ t, s, c }))])),
+    y: [Math.max(0, Math.floor((rowBands[n].y0 - 4) * sk)), Math.ceil((rowBands[n].y1 + 4) * sk)],
+  }));
   return { topText, rows: ohnePos, srcWidth, lineH, strikeCount: strikes.length, reread, ...(process.env.DEBUG_GEOM ? { debug: { colStart, tol, bands: rowBands, words } } : {}) };
 }
 

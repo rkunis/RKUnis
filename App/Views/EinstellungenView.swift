@@ -2,6 +2,9 @@ import SwiftUI
 
 struct EinstellungenView: View {
     @Environment(PlanStore.self) private var store
+    @Environment(AdminStore.self) private var admin
+    @State private var tipps = 0
+    @State private var zugang = false
 
     var body: some View {
         NavigationStack {
@@ -62,10 +65,16 @@ struct EinstellungenView: View {
                 } header: {
                     Text("Über")
                 } footer: {
+                    // Fünfmal tippen öffnet den Admin-Zugang.
                     Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")")
+                        .onTapGesture {
+                            tipps += 1
+                            if tipps >= 5 { tipps = 0; zugang = !admin.aktiv }
+                        }
                 }
             }
             .navigationTitle("Einstellungen")
+            .sheet(isPresented: $zugang) { ZugangView() }
         }
     }
 }

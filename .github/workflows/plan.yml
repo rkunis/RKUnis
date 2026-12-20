@@ -1,6 +1,9 @@
 # Vertretungsplan aktualisieren: Holt neue Posts von der RKG-Website, liest die Bilder aus
 # und legt plan.json im Branch "data" ab. Danach wird die Website mit dem neuen Plan
 # veröffentlicht; App, Widget und Website laden https://rkunis.de/plan.json.
+# Die Admin-Ansicht der App schreibt korrekturen.json und status.json in den Branch "data"
+# und startet danach diesen Workflow (workflow_dispatch), damit die Korrektur bei allen ankommt.
+# status.json (Wartung, Hinweis) laden Website und App direkt aus dem Daten-Branch.
 #
 # Läuft automatisch (Zeiten in UTC, Berlin = UTC+1 im Winter, UTC+2 im Sommer)
 # und von Hand über Actions -> Vertretungsplan -> Run workflow.
@@ -57,6 +60,7 @@ jobs:
           key: tessdata-deu-v1
 
       - name: Plan lesen
+        id: lesen
         working-directory: parser
         run: |
           npm ci --no-audit --no-fund
@@ -69,11 +73,33 @@ jobs:
         run: |
           git config user.name "rkunis-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add plan.json vocab.json cache.json
+          git add plan.json vocab.json cache.json pruefung.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git commit -q -m "Plan $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push origin HEAD:data
+          # Hat die App inzwischen etwas in "data" geschrieben (korrekturen.json, status.json):
+          # auf den neuen Stand setzen und nur die eigenen Dateien wieder drüberlegen.
+          # Die neue Korrektur selbst spielt der Lauf ein, den ihr Push gestartet hat.
+          for i in 1 2 3; do
+            git push -q origin HEAD:data && break
+            mkdir -p ../neu && cp plan.json vocab.json cache.json pruefung.json ../neu/
+            git fetch -q --depth=1 origin data && git reset -q --hard origin/data
+            cp ../neu/*.json . && git add plan.json vocab.json cache.json pruefung.json
+            git diff --cached --quiet || git commit -q -m "Plan $(date -u +%Y-%m-%dT%H:%MZ)"
+          done
           echo "neu=true" >> "$GITHUB_OUTPUT"
+
+      - name: Benachrichtigen (ntfy)
+        if: steps.lesen.outputs.neuerPlan == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          OFFEN: ${{ steps.lesen.outputs.offen }}
+        run: |
+          # Nur wenn das Thema als Secret hinterlegt ist (Settings -> Secrets -> Actions -> NTFY_TOPIC).
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          if [ "$OFFEN" = 0 ]; then text="Alles sicher gelesen."; else text="$OFFEN Stellen zu prüfen."; fi
+          jq -n --arg t "$NTFY_TOPIC" --arg m "$text" \
+            '{topic: $t, title: "Neuer Vertretungsplan", message: $m, click: "rkunis://pruefen", tags: ["calendar"]}' \
+            | curl -s -o /dev/null -w "ntfy %{http_code}\n" -H "Content-Type: application/json" -d @- https://ntfy.sh
 
   website:
     needs: update

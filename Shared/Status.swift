@@ -1,0 +1,19 @@
+import Foundation
+
+/// status.json im Daten-Branch, gesetzt in der Admin-Ansicht der App.
+/// Gilt für Website und App.
+struct PlanStatus: Codable, Hashable {
+    /// Website und App zeigen statt des Plans eine Wartungsseite (außer für den Admin).
+    var wartung: Bool?
+    var wartungText: String?
+    /// Kurzer Hinweis über dem Plan, z. B. „Plan für morgen kommt später“.
+    var hinweis: String?
+    /// Der Parser holt keine neuen Posts (Korrekturen werden weiter eingespielt).
+    var pause: Bool?
+
+    var istWartung: Bool { wartung == true }
+    var hinweisText: String? {
+        let h = hinweis?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return h.isEmpty ? nil : h
+    }
+}

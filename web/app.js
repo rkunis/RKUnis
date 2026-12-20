@@ -3,12 +3,16 @@
 
 // Der Plan wird mit der Website zusammen veröffentlicht (siehe .github/workflows/web.yml).
 const PLAN_URL = 'plan.json';
+// Vom Admin in der App gesetzt: { wartung, wartungText, hinweis }. Direkt aus dem Daten-Branch,
+// damit Wartung ohne neues Veröffentlichen wirkt (bis zu 5 Minuten Zwischenspeicher).
+const STATUS_URL = 'https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json';
 const WEBSITE = 'https://www.robert-koch-gymnasium.berlin/11238-2/';
-const SPEICHER = { auswahl: 'rkunis.auswahl.v1', plan: 'rkunis.plan.v1', anleitungAus: 'rkunis.anleitung.aus' };
+const SPEICHER = { auswahl: 'rkunis.auswahl.v1', plan: 'rkunis.plan.v1', anleitungAus: 'rkunis.anleitung.aus', status: 'rkunis.status.v1' };
 
 // ---------- Zustand ----------
 const zustand = {
   plan: lese(SPEICHER.plan),
+  status: lese(SPEICHER.status) ?? {},
   auswahl: lese(SPEICHER.auswahl) ?? { klasse: null, kurse: [] },
   tagID: null,
   suche: '',
@@ -230,6 +234,11 @@ function render() {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 
+  if (zustand.status.wartung) return renderWartung();
+  const h = $('#hinweis');
+  h.hidden = !zustand.status.hinweis;
+  h.innerHTML = zustand.status.hinweis ? `${icon('info')}<span>${esc(zustand.status.hinweis)}</span>` : '';
+
   const a = zustand.auswahl;
   if (!a.klasse) return renderWillkommen();
   $('.tabs').hidden = false;
@@ -339,6 +348,20 @@ function klassenGitter(gewaehlt) {
   return html + '</div>';
 }
 
+function renderWartung() {
+  $('.tabs').hidden = true;
+  $('.topbar').hidden = true;
+  $('#hinweis').hidden = true;
+  tagLeiste.hidden = true;
+  document.title = 'Wartung – RK Unis';
+  inhalt.innerHTML = `<section class="wartung">
+    <img src="icons/icon-192.png" alt="" width="76" height="76">
+    <h2>Gleich wieder da</h2>
+    <p>${esc(zustand.status.wartungText || 'RK Unis wird gerade überarbeitet. Schau in ein paar Minuten wieder vorbei.')}</p>
+    <a class="text-button" href="${WEBSITE}" target="_blank" rel="noopener">Vertretungsplan auf der Schulwebsite</a>
+  </section>`;
+}
+
 function renderWillkommen() {
   $('.tabs').hidden = true;
   tagLeiste.hidden = true;
@@ -437,10 +460,20 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- Laden ----------
+async function ladeStatus() {
+  try {
+    const r = await fetch(`${STATUS_URL}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
+    if (!r.ok) return;
+    zustand.status = await r.json();
+    schreibe(SPEICHER.status, zustand.status);
+  } catch { /* offline: letzten Stand behalten */ }
+}
+
 async function laden(anzeigen) {
   if (zustand.laedt) return;
   zustand.laedt = true;
   if (anzeigen || !zustand.plan) render();
+  ladeStatus().then(render);
   try {
     // Minuten-Zeitstempel umgeht alte Zwischenspeicher
     const r = await fetch(`${PLAN_URL}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });

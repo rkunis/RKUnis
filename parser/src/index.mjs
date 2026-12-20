@@ -6,18 +6,22 @@
 //   plan.json   – die Daten für die Apps
 //   cache.json  – rohe OCR-Ergebnisse je Post (damit Bilder nur einmal gelesen werden)
 //   vocab.json  – gelerntes Wörterbuch der Kürzel
+//   pruefung.json – für die Admin-Ansicht der App: unsichere Felder und Zeilenpositionen im Bild
+// Gelesen werden außerdem (von der App geschrieben):
+//   korrekturen.json – Korrekturen einzelner Einträge und gelernte Kürzel
+//   status.json      – Wartung, Hinweis, Automatik pausiert
 
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { createWorker } from 'tesseract.js';
 import { parseImage } from './parse-image.mjs';
-import { Vocab, normalizeRow, parseHeader } from './normalize.mjs';
+import { Vocab, normalizeRow, parseHeader, pruefFelder, setzeGelernt } from './normalize.mjs';
 
 const SITE = 'https://www.robert-koch-gymnasium.berlin';
 const CATEGORY = 3486; // Kategorie "Vertretungen"
 const POSTS = 30;
-const PARSER_VERSION = 7; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
+const PARSER_VERSION = 8; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
 
 const outDir = path.resolve(process.argv[2] ?? 'out');
 await fs.mkdir(outDir, { recursive: true });
@@ -27,17 +31,48 @@ const readJson = async (f, fb) => {
 };
 const writeJson = (f, v) => fs.writeFile(path.join(outDir, f), JSON.stringify(v, null, 1) + '\n');
 
+// Korrektur aus der App anwenden. Gesucht wird nach der Kennung; passt Klasse und Stunde nicht
+// mehr (Bild anders gelesen), nach Klasse und Stunde im selben Post.
+const KORR_FELDER = ['stunde', 'fach', 'fachAlt', 'raum', 'raumAlt', 'art', 'lehrer', 'lehrerAlt', 'text'];
+function korrigieren(e, postId) {
+  const alle = korrekturen.eintraege ?? {};
+  const passt = (k) => k && k.vorher?.klasse === e.klasseRaw && k.vorher?.stunde === e.stunde;
+  let k = alle[e.id];
+  if (!passt(k)) {
+    const kandidaten = Object.entries(alle).filter(([id, kk]) => id.startsWith(`${postId}-`) && passt(kk));
+    k = kandidaten.length === 1 ? kandidaten[0][1] : null;
+  }
+  if (!k) return e;
+  for (const f of KORR_FELDER) if (f in (k.werte ?? {})) e[f] = k.werte[f] || null;
+  if (k.werte && 'stunde' in k.werte) {
+    const m = (e.stunde ?? '').match(/(\d{1,2})(?:\s*-\s*(\d{1,2}))?/);
+    e.von = m ? +m[1] : null;
+    e.bis = m ? +(m[2] ?? m[1]) : null;
+    e.stunde = e.stunde ?? '';
+  }
+  e.art = e.art ?? '';
+  e.entfall = /entfall/i.test(e.art);
+  e.korrigiert = true;
+  return e;
+}
+
 async function getJson(url) {
   const r = await fetch(url, { headers: { 'User-Agent': 'RKUnis-Parser/1.0' } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return r.json();
 }
 
+const status = await readJson('status.json', {});
+const korrekturen = await readJson('korrekturen.json', {});
+setzeGelernt(korrekturen);
+
 // --- Posts und Bilder holen ---------------------------------------------
-const posts = await getJson(
+// Automatik pausiert (Admin): keine neuen Bilder holen, nur Korrekturen einspielen.
+const posts = status.pause ? [] : await getJson(
   `${SITE}/wp-json/wp/v2/posts?categories=${CATEGORY}&per_page=${POSTS}` +
     `&_fields=id,date,modified,title,link,featured_media`,
 );
+if (status.pause) console.log('Automatik pausiert: keine neuen Posts');
 const mediaIds = posts.map((p) => p.featured_media).filter(Boolean);
 const media = mediaIds.length
   ? await getJson(`${SITE}/wp-json/wp/v2/media?include=${mediaIds.join(',')}&per_page=100&_fields=id,source_url`)
@@ -81,8 +116,10 @@ for (const p of posts) {
 if (worker) await worker.terminate();
 
 // alte Posts aus dem Zwischenspeicher werfen
-const keep = new Set(posts.map((p) => String(p.id)));
-for (const k of Object.keys(cache)) if (!keep.has(k)) delete cache[k];
+if (!status.pause) {
+  const keep = new Set(posts.map((p) => String(p.id)));
+  for (const k of Object.keys(cache)) if (!keep.has(k)) delete cache[k];
+}
 
 // --- Wörterbuch lernen ----------------------------------------------------
 const vocab = Vocab.from(await readJson('vocab.json', {}));
@@ -108,7 +145,11 @@ for (const c of Object.values(cache)) {
     postUrl: c.link,
     bildUrl: c.image,
     veroeffentlicht: c.date,
-    eintraege: c.rows.map((r) => normalizeRow(r, vocab)).filter((e) => e.klassen.length || e.klasseRaw),
+    // Die Kennung "Post-Zeile" bleibt gleich, solange das Bild gleich gelesen wird.
+    eintraege: c.rows
+      .map((r, i) => korrigieren({ id: `${c.postId}-${i}`, ...normalizeRow(r, vocab), y: r.y }, c.postId))
+      .filter((e) => e.klassen.length || e.klasseRaw),
+    bildBreite: c.srcWidth,
   };
   const prev = byDate.get(h.datum);
   // neuester Stand gewinnt (bei gleichem Stand der spätere Post)
@@ -124,17 +165,43 @@ const tage = all.filter((d) => d.datum >= today);
 const vergangen = all.filter((d) => d.datum < today);
 if (vergangen.length) tage.unshift(vergangen[vergangen.length - 1]);
 
+// Prüfliste für die Admin-Ansicht; plan.json selbst bleibt ohne Bildpositionen.
+const pruefung = {
+  tage: tage.map((t) => ({
+    datum: t.datum,
+    postId: t.postId,
+    bildUrl: t.bildUrl,
+    bildBreite: t.bildBreite,
+    zeilen: Object.fromEntries(t.eintraege.map((e) => [e.id, e.y])),
+    offen: Object.fromEntries(t.eintraege
+      .map((e) => [e.id, e.korrigiert ? [] : pruefFelder(e, vocab)])
+      .filter(([, f]) => f.length)),
+  })),
+};
+for (const t of tage) {
+  delete t.bildBreite;
+  for (const e of t.eintraege) delete e.y;
+}
 const plan = { version: 1, quelle: `${SITE}/11238-2/`, tage };
 
 // nur schreiben, wenn sich der Inhalt geändert hat (sonst gäbe es bei jedem Lauf einen Commit)
 const old = await readJson('plan.json', null);
 const strip = (p) => JSON.stringify({ ...p, aktualisiert: undefined });
-if (!old || strip(old) !== strip(plan)) {
+const geaendert = !old || strip(old) !== strip(plan);
+if (geaendert) {
   plan.aktualisiert = new Date().toISOString();
   await writeJson('plan.json', plan);
   console.log(`plan.json geschrieben: ${tage.map((t) => `${t.datum} (${t.eintraege.length})`).join(', ')}`);
 } else {
   console.log('plan.json unverändert');
+}
+await writeJson('pruefung.json', pruefung);
+const offen = pruefung.tage.filter((t) => t.datum >= today)
+  .reduce((n, t) => n + Object.keys(t.offen).length, 0);
+console.log(`offen zu prüfen: ${offen}`);
+// Für den Workflow (Benachrichtigung): Gab es einen neuen Plan, und wie viel ist zu prüfen?
+if (process.env.GITHUB_OUTPUT) {
+  await fs.appendFile(process.env.GITHUB_OUTPUT, `neuerPlan=${geaendert && parsedNew > 0}\noffen=${offen}\n`);
 }
 await writeJson('cache.json', cache);
 await writeJson('vocab.json', vocab.toJSON());
