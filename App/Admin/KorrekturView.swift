@@ -108,14 +108,14 @@ struct ZugangView: View {
         NavigationStack {
             Form {
                 Section {
-                    SecureField("github_pat_…", text: $token)
+                    SecureField("ghp_…", text: $token)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .font(.body.monospaced())
                 } header: {
                     Text("GitHub-Token")
                 } footer: {
-                    Text("Fein abgestufter Token mit Zugriff nur auf rkunis/RKUnis: „Contents“ und „Actions“ mit Lesen und Schreiben. Er wird nur im Schlüsselbund dieses iPhones gespeichert.")
+                    Text("Token (classic) vom Konto rkunis-bot mit dem Bereich „repo“. Er wird nur im Schlüsselbund dieses iPhones gespeichert.")
                 }
                 if let fehler {
                     Section {
