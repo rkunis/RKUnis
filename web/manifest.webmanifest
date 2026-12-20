@@ -1,0 +1,16 @@
+{
+  "name": "RK Unis – Vertretungsplan",
+  "short_name": "RK Unis",
+  "description": "Vertretungsplan des Robert-Koch-Gymnasiums für deine Klasse (inoffiziell)",
+  "lang": "de",
+  "start_url": "./#meine",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#3851e6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

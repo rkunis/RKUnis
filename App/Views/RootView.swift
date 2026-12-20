@@ -1,0 +1,139 @@
+import SwiftUI
+import WidgetKit
+
+struct RootView: View {
+    @Environment(PlanStore.self) private var store
+
+    var body: some View {
+        inhalt
+            .onChange(of: store.auswahl) { _, neu in
+                AuswahlSpeicher.speichern(neu)
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+    }
+
+    @ViewBuilder
+    private var inhalt: some View {
+        if store.auswahl.klasse == nil {
+            WillkommenView()
+        } else {
+            TabView {
+                MeineView()
+                    .tabItem { Label("Meine Klasse", systemImage: "person.crop.rectangle.stack.fill") }
+                AllesView()
+                    .tabItem { Label("Alle", systemImage: "tablecells.fill") }
+                EinstellungenView()
+                    .tabItem { Label("Einstellungen", systemImage: "gearshape.fill") }
+            }
+        }
+    }
+}
+
+/// Erster Start: Klasse wählen. Nichts anderes wird abgefragt.
+struct WillkommenView: View {
+    @Environment(PlanStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var wenigBewegung
+    @State private var sichtbar = false
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 26) {
+                VStack(spacing: 10) {
+                    Image("Logo")
+                        .resizable()
+                        .frame(width: 80, height: 80)
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .shadow(color: .accentColor.opacity(0.3), radius: 12, y: 6)
+                        .accessibilityHidden(true)
+                    Text("Welche Klasse bist du?")
+                        .font(.largeTitle.bold())
+                        .padding(.top, 6)
+                    Text("Dann siehst du sofort deine Vertretungen. Ändern kannst du das jederzeit in den Einstellungen.")
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 8)
+
+                KlassenGitter(ausgewaehlt: nil) { k in
+                    withAnimation { store.auswahl = Auswahl(klasse: k) }
+                }
+            }
+            .frame(maxWidth: 520)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 28)
+            .opacity(sichtbar ? 1 : 0)
+            .offset(y: sichtbar || wenigBewegung ? 0 : 12)
+        }
+        .background(Color(.systemGroupedBackground))
+        .onAppear {
+            withAnimation(.smooth(duration: 0.5)) { sichtbar = true }
+        }
+    }
+}
+
+/// Klassen als Karten, eine pro Stufe. a–e stehen immer in derselben Spalte.
+struct KlassenGitter: View {
+    @Environment(PlanStore.self) private var store
+    var ausgewaehlt: String?
+    var waehlen: (String) -> Void
+
+    private var stufen: [(Int, [String])] {
+        let alle = Set(Klassen.bekannt).union(store.plan?.klassen ?? [])
+        let gruppen = Dictionary(grouping: alle) { min(Klassen.stufe($0), 11) } // 11 und 12 = Oberstufe
+        return gruppen.keys.sorted().filter { $0 > 0 }.map { ($0, Klassen.sortiert(gruppen[$0]!)) }
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            ForEach(stufen, id: \.0) { stufe, klassen in
+                let ober = stufe >= 11
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(ober ? "Oberstufe" : "Klasse \(stufe)")
+                        .font(.footnote.weight(.semibold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 4)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: ober ? 2 : 5), spacing: 8) {
+                        ForEach(klassen, id: \.self) { k in
+                            Button { waehlen(k) } label: {
+                                VStack(spacing: 0) {
+                                    Text(k)
+                                        .font(.system(.title3, design: .rounded, weight: .bold))
+                                    if ober {
+                                        Text("Jahrgang")
+                                            .font(.caption2.weight(.semibold))
+                                            .opacity(0.75)
+                                    }
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                            }
+                            .buttonStyle(KlassenKnopf(gewaehlt: k == ausgewaehlt))
+                            .accessibilityLabel(ober ? "Jahrgang \(k)" : "Klasse \(k)")
+                            .accessibilityAddTraits(k == ausgewaehlt ? .isSelected : [])
+                        }
+                    }
+                }
+                .padding(14)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            }
+        }
+    }
+}
+
+/// Fläche statt Glas: die Knöpfe liegen im Inhalt, nicht auf der Bedienebene.
+private struct KlassenKnopf: ButtonStyle {
+    var gewaehlt: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(gewaehlt ? Color.white : Color.primary)
+            .background(
+                gewaehlt ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color(.tertiarySystemFill)),
+                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+            )
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+}

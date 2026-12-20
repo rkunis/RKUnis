@@ -1,0 +1,14 @@
+*.xcodeproj/
+build/
+Payload/
+*.ipa
+xcodebuild.log
+DerivedData/
+.DS_Store
+node_modules/
+parser/scratch/
+parser/test-images/
+scratch-out/
+
+# wird beim Veröffentlichen aus dem Daten-Branch dazugelegt
+web/plan.json

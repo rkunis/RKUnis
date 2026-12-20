@@ -1,0 +1,84 @@
+# RK Unis fürs iPhone: baut auf einem Mac von GitHub eine unsignierte IPA (App + Widget).
+# Signieren und installieren auf dem iPhone mit KSign.
+#
+#   Push auf "main"     -> Build, IPA als Artefakt (Actions -> Lauf -> Artifacts)
+#   Tag v1.2.3          -> Build + Release "RK Unis 1.2.3" mit RKUnis.ipa
+#   Actions -> iOS -> Run workflow: Build von Hand
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['parser/**', '.github/workflows/plan.yml', '*.md']
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 26 wählen
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$XC" ]; then sudo xcode-select -s "$XC/Contents/Developer"; fi
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+
+      - name: Version
+        id: v
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="1.0.$GITHUB_RUN_NUMBER"; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Version $V (Build $GITHUB_RUN_NUMBER)"
+
+      - name: Xcode-Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: App bauen (ohne Signatur)
+        run: |
+          set -o pipefail
+          xcodebuild -project RKUnis.xcodeproj -scheme RKUnis -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION="${{ steps.v.outputs.version }}" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > xcodebuild.log 2>&1 || true
+          grep -E "error:|warning: .*\.swift|BUILD (SUCCEEDED|FAILED)" xcodebuild.log | sort -u | head -80 || true
+          APP=build/Build/Products/Release-iphoneos/RKUnis.app
+          grep -q "BUILD SUCCEEDED" xcodebuild.log && test -x "$APP/RKUnis" && test -d "$APP/PlugIns/RKUnisWidget.appex" \
+            || { grep -E -A3 "error:" xcodebuild.log | head -150; tail -40 xcodebuild.log; exit 1; }
+
+      - name: IPA packen
+        run: |
+          rm -rf Payload && mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/RKUnis.app Payload/
+          zip -qry RKUnis.ipa Payload
+          unzip -l RKUnis.ipa | grep -E "Payload/RKUnis.app/RKUnis$|RKUnisWidget.appex/RKUnisWidget$"
+          ls -lh RKUnis.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RKUnis-${{ steps.v.outputs.version }}
+          path: RKUnis.ipa
+          retention-days: 30
+
+      - name: Release (nur bei Tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" RKUnis.ipa \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "RK Unis ${{ steps.v.outputs.version }}" \
+            --notes "Unsignierte IPA mit Widget – auf dem iPhone mit KSign signieren und installieren. Benötigt iOS 17 oder neuer (Liquid Glass ab iOS 26)."
