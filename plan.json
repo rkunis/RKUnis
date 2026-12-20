@@ -1106,7 +1106,8 @@
      "lehrer": "Bfd",
      "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20711-2",
@@ -1169,7 +1170,8 @@
      "lehrer": null,
      "lehrerAlt": "Bfd",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20711-5",
@@ -1225,14 +1227,15 @@
      "von": 7,
      "bis": 7,
      "fach": null,
-     "fachAlt": "Lt",
+     "fachAlt": "Et",
      "raum": null,
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
      "lehrerAlt": "Msf",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20711-8",
@@ -1293,9 +1296,10 @@
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
-     "lehrerAlt": "Ilkcm",
+     "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20711-11",
@@ -1666,14 +1670,15 @@
      "von": 7,
      "bis": 7,
      "fach": null,
-     "fachAlt": "Lt",
+     "fachAlt": "Et",
      "raum": null,
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
      "lehrerAlt": "Smk",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20711-29",
@@ -1783,5 +1788,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-20T20:47:12.067Z"
+ "aktualisiert": "2026-12-20T22:39:58.961Z"
 }
