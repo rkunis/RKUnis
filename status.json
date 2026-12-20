@@ -1,3 +1,4 @@
 {
-  "wartung" : true
+  "wartung" : true,
+  "wartungText" : "Hallo"
 }
