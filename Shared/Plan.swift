@@ -5,8 +5,6 @@ import Foundation
 struct Plan: Codable, Hashable {
     var version: Int
     var quelle: String?
-    /// 2. Fremdsprache je Klasse 7–10 aus der Klammer, z. B. "7a": ["F", "T"], "7b": ["S"].
-    var sprachen: [String: [String]]?
     var tage: [Tag]
     var aktualisiert: String?
 }

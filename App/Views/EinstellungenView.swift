@@ -13,9 +13,7 @@ struct EinstellungenView: View {
                     NavigationLink {
                         ScrollView {
                             KlassenGitter(ausgewaehlt: store.auswahl.klasse) { k in
-                                let gleich = k == store.auswahl.klasse
-                                store.auswahl = Auswahl(klasse: k, kurse: gleich ? store.auswahl.kurse : [],
-                                                        sprache: gleich ? store.auswahl.sprache : nil)
+                                store.auswahl = Auswahl(klasse: k, kurse: k == store.auswahl.klasse ? store.auswahl.kurse : [])
                             }
                             .padding(16)
                         }
@@ -23,18 +21,6 @@ struct EinstellungenView: View {
                         .navigationTitle("Klasse wählen")
                     } label: {
                         LabeledContent("Klasse", value: store.auswahl.klasse ?? "–")
-                    }
-                    if let k = store.auswahl.klasse, !store.auswahl.istOberstufe {
-                        let sprachen = Sprachen.vonKlasse(k, plan: store.plan)
-                        if sprachen.count > 1 {
-                            Picker("2. Fremdsprache", selection: Binding(
-                                get: { store.auswahl.sprache ?? "" },
-                                set: { store.auswahl.sprache = $0 }
-                            )) {
-                                ForEach(sprachen, id: \.self) { Text(Sprachen.name($0)).tag($0) }
-                                Text("Alles anzeigen").tag("")
-                            }
-                        }
                     }
                     if store.auswahl.istOberstufe {
                         NavigationLink {

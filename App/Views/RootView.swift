@@ -21,9 +21,6 @@ struct RootView: View {
             WartungView()
         } else if store.auswahl.klasse == nil {
             WillkommenView()
-        } else if let k = store.auswahl.klasse, store.auswahl.sprache == nil, !store.auswahl.istOberstufe,
-                  Sprachen.vonKlasse(k, plan: store.plan).count > 1 {
-            SprachWahlView(klasse: k)
         } else {
             TabView(selection: $store.tab) {
                 MeineView()
@@ -44,55 +41,6 @@ struct RootView: View {
                     .tag(PlanStore.Bereich.einstellungen)
             }
         }
-    }
-}
-
-/// Nach der Klasse (7–10, geteilte Klasse): Welche 2. Fremdsprache? Danach nur die eigene Gruppe.
-struct SprachWahlView: View {
-    @Environment(PlanStore.self) private var store
-    var klasse: String
-
-    var body: some View {
-        let sprachen = Sprachen.vonKlasse(klasse, plan: store.plan)
-        ScrollView {
-            VStack(spacing: 26) {
-                VStack(spacing: 10) {
-                    Image(systemName: "character.bubble.fill")
-                        .font(.system(size: 44))
-                        .foregroundStyle(.tint)
-                        .accessibilityHidden(true)
-                    Text("Welche 2. Fremdsprache hast du?")
-                        .font(.largeTitle.bold())
-                }
-                .multilineTextAlignment(.center)
-
-                VStack(spacing: 10) {
-                    ForEach(sprachen, id: \.self) { s in
-                        Button {
-                            withAnimation { store.auswahl.sprache = s }
-                        } label: {
-                            Text(Sprachen.name(s))
-                                .font(.title3.weight(.semibold))
-                                .frame(maxWidth: .infinity, minHeight: 52)
-                        }
-                        .glasKnopf(prominent: true)
-                    }
-                    Button("Alles anzeigen") {
-                        withAnimation { store.auswahl.sprache = "" }
-                    }
-                    .padding(.top, 4)
-                    Button("Andere Klasse wählen") {
-                        withAnimation { store.auswahl = Auswahl() }
-                    }
-                    .foregroundStyle(.secondary)
-                }
-            }
-            .frame(maxWidth: 520)
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 40)
-        }
-        .background(Color(.systemGroupedBackground))
     }
 }
 

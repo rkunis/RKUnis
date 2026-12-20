@@ -92,74 +92,21 @@ function kurseImPlan(plan, jahrgang) {
 
 const nachStunde = (l) => l.map((e, i) => [e, i]).sort((a, b) => (a[0].von ?? 99) - (b[0].von ?? 99) || a[1] - b[1]).map((x) => x[0]);
 
-// ---------- 2. Fremdsprache (7–10) ----------
-// "7a (F/T)" = Französisch- oder Türkisch-Gruppe, "7b (S)" = ganze Klasse Spanisch. Die Gruppen einer
-// Sprache sind meist jahrgangsweise gemischt (Türkisch 10a und 10b zusammen). Wie Shared/Auswahl.swift.
-const SPRACHEN = { F: 'Französisch', S: 'Spanisch', T: 'Türkisch' };
-// Sprache eines Eintrags nach dem ursprünglichen Fach
-function spracheVon(e) {
-  if (e.fachAlt) return SPRACHEN[e.fachAlt] ? e.fachAlt : null;
-  return e.fach && SPRACHEN[e.fach] ? e.fach : null;
-}
-function sprachenDerKlasse(k, plan = zustand.plan) {
-  if (plan?.sprachen?.[k]) return plan.sprachen[k];
-  for (const t of plan?.tage ?? []) {
-    for (const e of t.eintraege) {
-      if (e.klassen.length === 1 && e.klassen[0] === k && e.gruppe) {
-        const s = e.gruppe.split('/').filter((x) => SPRACHEN[x]);
-        if (s.length) return s;
-      }
-    }
-  }
-  return [];
-}
-function geteilt(k, gruppe) {
-  const s = sprachenDerKlasse(k);
-  return s.length ? s.length > 1 : (gruppe ?? '').includes('/');
-}
-
 function meine(tag, a) {
   if (!a.klasse) return [];
   let l = tag.eintraege.filter((e) => e.klassen.includes(a.klasse));
-  if (istOberstufe(a.klasse)) {
-    if (a.kurse.length) {
-      l = l.filter((e) => [e.fach, e.fachAlt].filter(Boolean).flatMap((f) => f.split(' ')).some((k) => a.kurse.includes(k)));
-    }
-    return nachStunde(l);
-  }
-  const sp = a.sprache;
-  if (!sp) return nachStunde(l);
-  l = l.filter((e) => { const x = spracheVon(e); return !x || x === sp; });
-  // Sprachstunden aus geteilten Nachbarklassen des Jahrgangs (Admin kann das abschalten)
-  if (zustand.status.sprachgruppen !== false) {
-    const st = stufe(a.klasse);
-    const gesehen = new Set();
-    for (const e of tag.eintraege) {
-      if (e.klassen.includes(a.klasse) || spracheVon(e) !== sp) continue;
-      const n = e.klassen.find((k) => stufe(k) === st);
-      if (!n || !geteilt(n, e.gruppe)) continue;
-      if (l.some((x) => x.stunde === e.stunde && spracheVon(x) === sp)) continue;
-      const key = [e.stunde, e.fachAlt, e.fach, e.art].join('|');
-      if (!gesehen.has(key)) { gesehen.add(key); l.push(e); }
-    }
+  if (istOberstufe(a.klasse) && a.kurse.length) {
+    l = l.filter((e) => [e.fach, e.fachAlt].filter(Boolean).flatMap((f) => f.split(' ')).some((k) => a.kurse.includes(k)));
   }
   return nachStunde(l);
 }
 
-// "aus 10a · Türkisch-Gruppe" für Stunden aus einer Nachbarklasse
-function herkunft(e, a) {
-  const sp = spracheVon(e);
-  if (!a.klasse || e.klassen.includes(a.klasse) || !sp) return null;
-  return `aus ${e.klassen.join(', ')} · ${SPRACHEN[sp]}-Gruppe`;
-}
-
 // Klassenübergreifende Einträge derselben Stufe ("9a (F/T), …"), bei denen nicht alle Klassen im Bild stehen.
-function vielleicht(tag, a, ohne = []) {
+function vielleicht(tag, a) {
   if (!a.klasse || istOberstufe(a.klasse)) return [];
   const s = stufe(a.klasse);
   return nachStunde(tag.eintraege.filter((e) =>
-    e.weitereKlassen && !e.klassen.includes(a.klasse) && e.klassen.some((k) => stufe(k) === s) && !ohne.includes(e)
-    && (!a.sprache || !spracheVon(e) || spracheVon(e) === a.sprache)));
+    e.weitereKlassen && !e.klassen.includes(a.klasse) && e.klassen.some((k) => stufe(k) === s)));
 }
 
 // ---------- Darstellung ----------
@@ -210,7 +157,7 @@ function aenderung(alt, neu, leer = '—') {
   return leer ? `<span class="meta">${leer}</span>` : '';
 }
 
-function karte(e, zeigeKlasse, hinweis = null) {
+function karte(e, zeigeKlasse) {
   const st = artStil(e.art);
   const raum = e.raum || e.raumAlt ? `<span>${icon('tuer')}${aenderung(e.raumAlt, e.raum)}</span>` : '';
   const lehrer = e.lehrer || e.lehrerAlt ? `<span>${icon('person')}${aenderung(e.lehrerAlt, e.lehrer)}</span>` : '';
@@ -221,8 +168,7 @@ function karte(e, zeigeKlasse, hinweis = null) {
         <span class="fach">${aenderung(e.fachAlt, e.fach, '')}</span>
         <span class="art">${icon(st.i)}${esc(e.art || st.kurz)}</span>
       </div>
-      ${hinweis ? `<div class="klasse-raw">${icon('person')}${esc(hinweis)}</div>`
-        : zeigeKlasse ? `<div class="klasse-raw">${esc(e.klasseRaw)}</div>` : ''}
+      ${zeigeKlasse ? `<div class="klasse-raw">${esc(e.klasseRaw)}</div>` : ''}
       ${raum || lehrer ? `<div class="details">${raum}${lehrer}</div>` : ''}
       ${e.text ? `<div class="note">${esc(e.text)}</div>` : ''}
     </div>
@@ -300,7 +246,6 @@ function render() {
 
   const a = zustand.auswahl;
   if (!a.klasse) return renderWillkommen();
-  if (a.sprache == null && !istOberstufe(a.klasse) && sprachenDerKlasse(a.klasse).length > 1) return renderSprachwahl();
   $('.tabs').hidden = false;
   $('.topbar').hidden = false;
 
@@ -351,13 +296,13 @@ function renderMeine(tag) {
   if (!tag) { inhalt.innerHTML = leer(); return; }
   const a = zustand.auswahl;
   const m = meine(tag, a);
-  const v = vielleicht(tag, a, m);
+  const v = vielleicht(tag, a);
   let html = kopf(tag);
   if (!m.length) {
     html += `<div class="empty">${icon('ok', 'big')}<h3>Keine Änderungen</h3>
       <p>${istOberstufe(a.klasse) && a.kurse.length ? 'Für deine Kurse steht nichts im Plan.' : `Für ${esc(a.klasse)} steht nichts im Plan. Normaler Unterricht.`}</p></div>`;
   } else {
-    html += `<div class="cards">${m.map((e) => karte(e, !istOberstufe(a.klasse) && e.klassen.length > 1, herkunft(e, a))).join('')}</div>`;
+    html += `<div class="cards">${m.map((e) => karte(e, !istOberstufe(a.klasse) && e.klassen.length > 1)).join('')}</div>`;
   }
   if (v.length) {
     html += `<div class="vielleicht"><h2 class="section-title">Vielleicht auch für dich</h2>
@@ -438,27 +383,6 @@ function renderWillkommen() {
   </div>`;
 }
 
-function renderSprachwahl() {
-  const k = zustand.auswahl.klasse;
-  const s = sprachenDerKlasse(k);
-  $('.tabs').hidden = true;
-  tagLeiste.hidden = true;
-  $('#bildKnopf').hidden = true;
-  $('.topbar').hidden = true;
-  document.title = 'Fremdsprache – RK Unis';
-  inhalt.innerHTML = `<div class="willkommen-seite">
-    <div class="willkommen">
-      <img class="app-icon" src="icons/icon-192.png" alt="" width="76" height="76">
-      <h1>Welche 2. Fremdsprache hast du?</h1>
-    </div>
-    <div class="sprachen">
-      ${s.map((x) => `<button class="sprache-knopf" type="button" data-sprache="${x}">${SPRACHEN[x]}</button>`).join('')}
-      <button class="text-button" type="button" data-sprache="">Alles anzeigen</button>
-      <button class="text-button leise" type="button" data-andere-klasse="1">Andere Klasse wählen</button>
-    </div>
-  </div>`;
-}
-
 function renderEinstellungen() {
   tagLeiste.hidden = true;
   $('#bildKnopf').hidden = true;
@@ -466,12 +390,6 @@ function renderEinstellungen() {
   document.title = 'Einstellungen – RK Unis';
   const a = zustand.auswahl;
   let html = `<p class="form-label">Deine Klasse</p>${klassenGitter(a.klasse)}<div style="height:22px"></div>`;
-  const sp = istOberstufe(a.klasse) ? [] : sprachenDerKlasse(a.klasse);
-  if (sp.length > 1) {
-    html += `<p class="form-label">2. Fremdsprache</p><div class="form-group"><div class="kurse">
-      ${[...sp, ''].map((x) => `<button class="kurs" type="button" data-sprache="${x}" aria-pressed="${(a.sprache ?? '') === x}">${x ? SPRACHEN[x] : 'Alles anzeigen'}</button>`).join('')}
-    </div></div><p class="form-foot">Du siehst nur die Stunden deiner Sprachgruppe, auch aus anderen Klassen deines Jahrgangs.</p>`;
-  }
   if (istOberstufe(a.klasse)) {
     const vorschlag = [...new Set([...kurseImPlan(zustand.plan, a.klasse),
       'de', 'en', 'ma', 'ph', 'ch', 'bi', 'ge', 'pw', 'ek', 'ku', 'mu', 'sp', 'fr', 'pl', 'DE', 'EN', 'MA', 'PH', 'CH', 'BI', 'GE', 'PW', ...a.kurse])]
@@ -499,22 +417,9 @@ document.addEventListener('click', (ev) => {
   if (t.dataset.klasse) {
     const k = t.dataset.klasse;
     const warNeu = !zustand.auswahl.klasse;
-    const gleich = k === zustand.auswahl.klasse;
-    zustand.auswahl = { klasse: k, kurse: gleich ? zustand.auswahl.kurse : [], ...(gleich && zustand.auswahl.sprache != null ? { sprache: zustand.auswahl.sprache } : {}) };
+    zustand.auswahl = { klasse: k, kurse: k === zustand.auswahl.klasse ? zustand.auswahl.kurse : [] };
     schreibe(SPEICHER.auswahl, zustand.auswahl);
     if (warNeu) location.hash = '#meine';
-    render();
-    return;
-  }
-  if (t.dataset.sprache !== undefined) {
-    zustand.auswahl = { ...zustand.auswahl, sprache: t.dataset.sprache };
-    schreibe(SPEICHER.auswahl, zustand.auswahl);
-    render();
-    return;
-  }
-  if (t.dataset.andereKlasse) {
-    zustand.auswahl = { klasse: null, kurse: [] };
-    schreibe(SPEICHER.auswahl, zustand.auswahl);
     render();
     return;
   }

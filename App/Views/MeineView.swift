@@ -51,7 +51,7 @@ struct MeineView: View {
                     TagWahl(tage: tage, auswahl: Binding(
                         get: { tag?.datum },
                         set: { tagID = $0 }
-                    ), anzahl: { Filter.meine($0, store.auswahl, plan: store.plan, nachbarn: store.status.nachbarSprachen).count })
+                    ), anzahl: { Filter.meine($0, store.auswahl).count })
                 }
             }
             .refreshable { await store.aktualisieren() }
@@ -89,8 +89,8 @@ struct MeineView: View {
 
     @ViewBuilder
     private func inhalt(_ tag: Tag) -> some View {
-        let meine = Filter.meine(tag, store.auswahl, plan: store.plan, nachbarn: store.status.nachbarSprachen)
-        let vielleicht = Filter.vielleicht(tag, store.auswahl, ohne: meine)
+        let meine = Filter.meine(tag, store.auswahl)
+        let vielleicht = Filter.vielleicht(tag, store.auswahl)
 
         if meine.isEmpty {
             VStack(spacing: 10) {
@@ -110,8 +110,7 @@ struct MeineView: View {
             .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         } else {
             ForEach(Array(meine.enumerated()), id: \.offset) { _, e in
-                EintragKarte(eintrag: e, zeigeKlasse: store.auswahl.istOberstufe == false && e.klassen.count > 1,
-                             hinweis: Filter.herkunft(e, store.auswahl))
+                EintragKarte(eintrag: e, zeigeKlasse: store.auswahl.istOberstufe == false && e.klassen.count > 1)
             }
         }
 
