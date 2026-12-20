@@ -1,0 +1,28 @@
+{
+  "bekannt" : {
+    "fach" : [
+
+    ],
+    "lehrer" : [
+      "Wiß"
+    ]
+  },
+  "eintraege" : {
+    "20709-16" : {
+      "vorher" : {
+        "klasse" : "9c (F\/T)",
+        "stunde" : "5"
+      },
+      "werte" : {
+        "lehrerAlt" : "Wiß"
+      },
+      "zeit" : "2026-12-20T04:50:01Z"
+    }
+  },
+  "fach" : {
+
+  },
+  "lehrer" : {
+    "WIiß" : "Wiß"
+  }
+}
