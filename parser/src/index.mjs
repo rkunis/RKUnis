@@ -56,6 +56,15 @@ function korrigieren(e, postId) {
   return e;
 }
 
+async function mitWiederholung(f, versuche = 3) {
+  for (let i = 1; ; i++) {
+    try { return await f(); } catch (e) {
+      if (i >= versuche) throw e;
+      await new Promise((r) => setTimeout(r, 3000 * i));
+    }
+  }
+}
+
 async function getJson(url) {
   const r = await fetch(url, { headers: { 'User-Agent': 'RKUnis-Parser/1.0' } });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
@@ -68,15 +77,30 @@ setzeGelernt(korrekturen);
 
 // --- Posts und Bilder holen ---------------------------------------------
 // Automatik pausiert (Admin): keine neuen Bilder holen, nur Korrekturen einspielen.
-const posts = status.pause ? [] : await getJson(
-  `${SITE}/wp-json/wp/v2/posts?categories=${CATEGORY}&per_page=${POSTS}` +
-    `&_fields=id,date,modified,title,link,featured_media`,
-);
-if (status.pause) console.log('Automatik pausiert: keine neuen Posts');
-const mediaIds = posts.map((p) => p.featured_media).filter(Boolean);
-const media = mediaIds.length
-  ? await getJson(`${SITE}/wp-json/wp/v2/media?include=${mediaIds.join(',')}&per_page=100&_fields=id,source_url`)
-  : [];
+// Ist die Schulwebsite nicht erreichbar, trotzdem weitermachen: Korrekturen und Status
+// sollen auch dann ankommen (der Zwischenspeicher bleibt dabei erhalten).
+let posts = [];
+let media = [];
+let offline = false;
+if (status.pause) {
+  console.log('Automatik pausiert: keine neuen Posts');
+} else {
+  try {
+    posts = await mitWiederholung(() => getJson(
+      `${SITE}/wp-json/wp/v2/posts?categories=${CATEGORY}&per_page=${POSTS}` +
+        `&_fields=id,date,modified,title,link,featured_media`,
+    ));
+    const mediaIds = posts.map((p) => p.featured_media).filter(Boolean);
+    if (mediaIds.length) {
+      media = await mitWiederholung(() => getJson(
+        `${SITE}/wp-json/wp/v2/media?include=${mediaIds.join(',')}&per_page=100&_fields=id,source_url`));
+    }
+  } catch (e) {
+    offline = true;
+    posts = [];
+    console.error(`Schulwebsite nicht erreichbar, nur Korrekturen einspielen: ${e.cause?.code ?? e.message}`);
+  }
+}
 const mediaUrl = new Map(media.map((m) => [m.id, m.source_url]));
 
 const cache = await readJson('cache.json', {});
@@ -116,7 +140,7 @@ for (const p of posts) {
 if (worker) await worker.terminate();
 
 // alte Posts aus dem Zwischenspeicher werfen
-if (!status.pause) {
+if (!status.pause && !offline) {
   const keep = new Set(posts.map((p) => String(p.id)));
   for (const k of Object.keys(cache)) if (!keep.has(k)) delete cache[k];
 }

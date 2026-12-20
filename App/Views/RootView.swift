@@ -7,6 +7,7 @@ struct RootView: View {
 
     var body: some View {
         inhalt
+            .background(TastaturWeg())
             .onChange(of: store.auswahl) { _, neu in
                 AuswahlSpeicher.speichern(neu)
                 WidgetCenter.shared.reloadAllTimelines()

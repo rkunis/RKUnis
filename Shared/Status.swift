@@ -10,6 +10,8 @@ struct PlanStatus: Codable, Hashable {
     var hinweis: String?
     /// Der Parser holt keine neuen Posts (Korrekturen werden weiter eingespielt).
     var pause: Bool?
+    /// Wann der Admin gespeichert hat (ISO 8601). Bei mehreren Quellen gewinnt der neueste Stand.
+    var geaendert: String?
 
     var istWartung: Bool { wartung == true }
     var hinweisText: String? {

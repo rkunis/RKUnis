@@ -3,8 +3,14 @@
 
 // Der Plan wird mit der Website zusammen veröffentlicht (siehe .github/workflows/web.yml).
 const PLAN_URL = 'plan.json';
-// Vom Admin in der App gesetzt: { wartung, wartungText, hinweis }. Wird mit der Website veröffentlicht.
-const STATUS_URL = 'status.json';
+// Vom Admin in der App gesetzt: { wartung, wartungText, hinweis, geaendert }.
+// Jede Quelle kann einige Minuten alt sein (Zwischenspeicher), deshalb alle fragen und den neuesten nehmen.
+// Die GitHub-API ist sofort aktuell, erlaubt aber nur 60 Abrufe pro Stunde und Netz.
+const STATUS_QUELLEN = [
+  ['status.json', {}],
+  ['https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json', {}],
+  ['https://api.github.com/repos/rkunis/RKUnis/contents/status.json?ref=data', { Accept: 'application/vnd.github.raw+json' }],
+];
 const WEBSITE = 'https://www.robert-koch-gymnasium.berlin/11238-2/';
 const SPEICHER = { auswahl: 'rkunis.auswahl.v1', plan: 'rkunis.plan.v1', anleitungAus: 'rkunis.anleitung.aus', status: 'rkunis.status.v1' };
 
@@ -460,12 +466,20 @@ document.addEventListener('visibilitychange', () => {
 
 // ---------- Laden ----------
 async function ladeStatus() {
-  try {
-    const r = await fetch(`${STATUS_URL}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-store' });
-    if (!r.ok) return;
-    zustand.status = await r.json();
-    schreibe(SPEICHER.status, zustand.status);
-  } catch { /* offline: letzten Stand behalten */ }
+  const t = Math.floor(Date.now() / 60000);
+  const antworten = await Promise.allSettled(STATUS_QUELLEN.map(async ([url, headers], i) => {
+    // die API nicht mit Zeitstempel: sie antwortet sonst nie mit 304 (zählt nicht gegen das Limit)
+    const r = await fetch(i === 2 ? url : `${url}${url.includes('?') ? '&' : '?'}t=${t}`,
+      { headers, cache: i === 2 ? 'no-cache' : 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }));
+  const gueltig = antworten.filter((a) => a.status === 'fulfilled' && a.value && typeof a.value === 'object').map((a) => a.value);
+  if (!gueltig.length) return; // offline: letzten Stand behalten
+  // neuester Stand gewinnt; ohne Zeitangabe zählt die Website (erste Quelle)
+  const neu = gueltig.reduce((a, b) => ((b.geaendert ?? '') > (a.geaendert ?? '') ? b : a));
+  zustand.status = neu;
+  schreibe(SPEICHER.status, neu);
 }
 
 async function laden(anzeigen) {

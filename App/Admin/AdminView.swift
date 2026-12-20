@@ -35,6 +35,7 @@ struct AdminView: View {
                 }
             }
             .navigationTitle("Admin")
+            .scrollDismissesKeyboard(.immediately)
             .refreshable {
                 await store.aktualisieren()
                 await admin.laden()

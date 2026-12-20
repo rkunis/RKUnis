@@ -206,6 +206,8 @@ final class AdminStore {
             if sauber.hinweisText == nil { sauber.hinweis = nil }
             if sauber.wartung != true { sauber.wartung = nil }
             if sauber.pause != true { sauber.pause = nil }
+            if sauber.wartungText?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty != false { sauber.wartungText = nil }
+            sauber.geaendert = ISO8601DateFormatter().string(from: .now)
             let alt = try await gh.datei("status.json")
             try await gh.schreiben("status.json", inhalt: try enc.encode(sauber), sha: alt?.sha,
                                    nachricht: sauber.istWartung ? "Wartung an" : "Status geändert")

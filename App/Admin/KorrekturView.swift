@@ -86,6 +86,7 @@ struct KorrekturView: View {
                 Text("Vorgemerkte Korrekturen schickst du im Admin-Tab mit „An alle senden“ hoch.")
             }
         }
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle("\(eintrag.stunde). Stunde")
         .navigationBarTitleDisplayMode(.inline)
         .task {

@@ -65,7 +65,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           mkdir -p ~/.cache/rkunis-tessdata
-          TESS_CACHE=~/.cache/rkunis-tessdata node src/index.mjs ../site
+          # IPv4 zuerst: der Runner hat kein IPv6, die Schulwebsite antwortet aber auch über IPv6 (ENETUNREACH).
+          TESS_CACHE=~/.cache/rkunis-tessdata node --dns-result-order=ipv4first src/index.mjs ../site
 
       - name: Speichern
         id: speichern

@@ -40,24 +40,40 @@ enum PlanAPI {
         return plan
     }
 
-    /// Wartung und Hinweis vom Admin (status.json), mit der Website veröffentlicht.
-    /// raw.githubusercontent.com nur als Ersatz: hält Dateien bis zu 5 Minuten.
+    /// Wartung und Hinweis vom Admin (status.json). Website und raw.githubusercontent.com können
+    /// einige Minuten alt sein, die GitHub-API ist sofort aktuell (aber begrenzt). Alle fragen,
+    /// der neueste Stand gewinnt.
     static let statusUrls = [
         URL(string: "https://rkunis.de/status.json")!,
         URL(string: "https://raw.githubusercontent.com/rkunis/RKUnis/data/status.json")!,
+        URL(string: "https://api.github.com/repos/rkunis/RKUnis/contents/status.json?ref=data")!,
     ]
 
     static func status() async -> PlanStatus? {
-        for url in statusUrls {
-            var c = URLComponents(url: url, resolvingAgainstBaseURL: false)!
-            c.queryItems = [URLQueryItem(name: "t", value: String(Int(Date().timeIntervalSince1970 / 60)))]
-            let req = URLRequest(url: c.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
-            guard let antwort = try? await URLSession.shared.data(for: req),
-                  (antwort.1 as? HTTPURLResponse)?.statusCode == 200,
-                  let s = try? JSONDecoder().decode(PlanStatus.self, from: antwort.0) else { continue }
-            return s
+        let t = String(Int(Date().timeIntervalSince1970 / 60))
+        var gefunden: [(Int, PlanStatus)] = []
+        await withTaskGroup(of: (Int, PlanStatus?).self) { gruppe in
+            for (i, url) in statusUrls.enumerated() {
+                gruppe.addTask {
+                    var c = URLComponents(url: url, resolvingAgainstBaseURL: false)!
+                    c.queryItems = (c.queryItems ?? []) + [URLQueryItem(name: "t", value: t)]
+                    var req = URLRequest(url: c.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+                    if url.host == "api.github.com" {
+                        req.setValue("application/vnd.github.raw+json", forHTTPHeaderField: "Accept")
+                    }
+                    guard let antwort = try? await URLSession.shared.data(for: req),
+                          (antwort.1 as? HTTPURLResponse)?.statusCode == 200 else { return (i, nil) }
+                    return (i, try? JSONDecoder().decode(PlanStatus.self, from: antwort.0))
+                }
+            }
+            for await (i, s) in gruppe { if let s { gefunden.append((i, s)) } }
         }
-        return nil
+        // neuester Stand gewinnt; ohne Zeitangabe die erste Quelle (Website)
+        return gefunden.sorted { $0.0 < $1.0 }.map(\.1)
+            .reduce(nil as PlanStatus?) { a, b in
+                guard let a else { return b }
+                return (b.geaendert ?? "") > (a.geaendert ?? "") ? b : a
+            }
     }
 
     /// Zuletzt geladener Plan (offline).
