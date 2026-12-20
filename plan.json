@@ -1,0 +1,1524 @@
+{
+ "version": 1,
+ "quelle": "https://www.robert-koch-gymnasium.berlin/11238-2/",
+ "tage": [
+  {
+   "datum": "2026-12-18",
+   "wochentag": "Freitag",
+   "stand": "2026-12-18T07:23",
+   "betroffen": [
+    "7a",
+    "7b",
+    "7d",
+    "7e",
+    "8a",
+    "8b",
+    "8d",
+    "9a",
+    "9b",
+    "9c",
+    "9d",
+    "10a",
+    "10c",
+    "10d",
+    "11",
+    "12"
+   ],
+   "postId": 20706,
+   "postTitel": "Freitag *7.24*",
+   "postUrl": "https://www.robert-koch-gymnasium.berlin/freitag-7-24/",
+   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/1812-2.png",
+   "veroeffentlicht": "2026-12-18T07:24:37",
+   "eintraege": [
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "Ma",
+     "fachAlt": "De",
+     "raum": "A 101",
+     "raumAlt": null,
+     "art": "Statt-",
+     "lehrer": "Snb",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Sp",
+     "fachAlt": "Dec",
+     "raum": "TH2",
+     "raumAlt": "A 101",
+     "art": "Verlegung",
+     "lehrer": "Ngu",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": "Ph",
+     "fachAlt": null,
+     "raum": "A 108",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Pot",
+     "lehrerAlt": null,
+     "text": "LEK",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "Sp",
+     "fachAlt": null,
+     "raum": "A 104",
+     "raumAlt": "TH2",
+     "art": "Statt-",
+     "lehrer": "Yük",
+     "lehrerAlt": "Mgu",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Ma",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Tyr",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": "Et",
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Verlegung",
+     "lehrer": "Tyr",
+     "lehrerAlt": "Krk",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "S",
+     "fachAlt": null,
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Lhk",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "6-7",
+     "von": 6,
+     "bis": 7,
+     "fach": "Mu",
+     "fachAlt": null,
+     "raum": "O 303",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "San",
+     "lehrerAlt": "Fer",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Snb",
+     "lehrerAlt": null,
+     "text": "2. Klassenarbeit",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7e"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7e (S)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Ge",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Wtg",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ph",
+     "fachAlt": null,
+     "raum": "A 202",
+     "raumAlt": "A 109",
+     "art": "Vertretung",
+     "lehrer": "Nmn",
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Mu",
+     "fachAlt": null,
+     "raum": "O 303",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "San",
+     "lehrerAlt": "Fer",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Mu",
+     "fachAlt": null,
+     "raum": "O 303",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "San",
+     "lehrerAlt": "Fer",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": "T",
+     "fachAlt": null,
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Uzu",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "S",
+     "fachAlt": null,
+     "raum": "A 012a",
+     "raumAlt": null,
+     "art": "Unterricht",
+     "lehrer": "Cih",
+     "lehrerAlt": null,
+     "text": "KA Spanisch",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "2-3",
+     "von": 2,
+     "bis": 3,
+     "fach": "F",
+     "fachAlt": null,
+     "raum": "A 104",
+     "raumAlt": "A 211",
+     "art": "Betreuung",
+     "lehrer": "Uzu",
+     "lehrerAlt": "Thj",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 204",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Smi",
+     "lehrerAlt": null,
+     "text": "KA2",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8d (S)",
+     "stunde": "1-2",
+     "von": 1,
+     "bis": 2,
+     "fach": "Mu",
+     "fachAlt": null,
+     "raum": "A 203",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "San",
+     "lehrerAlt": "Fer",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8d (S)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Et",
+     "fachAlt": null,
+     "raum": "A 203",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Kro",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Wnawi",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Gnz",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Wnawi",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Krk",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": "Wnawi",
+     "fachAlt": null,
+     "raum": "A 301a",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Gnz",
+     "lehrerAlt": null,
+     "text": "Klassenarbeit WPU Nawi",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Wnawi",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Fre",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": "E",
+     "raum": "A 101",
+     "raumAlt": "A 204",
+     "art": "Vertretung",
+     "lehrer": "Ryl",
+     "lehrerAlt": "Doh",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Ge",
+     "fachAlt": null,
+     "raum": "A 103",
+     "raumAlt": null,
+     "art": "Unterricht",
+     "lehrer": "Tyr",
+     "lehrerAlt": null,
+     "text": "Prävention",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9b"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9b(ST)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "De",
+     "fachAlt": null,
+     "raum": "A 302",
+     "raumAlt": null,
+     "art": "Unterricht",
+     "lehrer": "Lhk",
+     "lehrerAlt": null,
+     "text": "Prävention",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9b"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9b (S/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Et",
+     "fachAlt": null,
+     "raum": "A 101",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Leh",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "PB",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Wtg",
+     "lehrerAlt": null,
+     "text": "Weimarer Republik",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9d"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9d (ST)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "S",
+     "fachAlt": null,
+     "raum": "A 202",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Wtg",
+     "lehrerAlt": "Hin",
+     "text": "Aufgaben in Untis",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 205",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Kre",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Ge",
+     "fachAlt": "Ph",
+     "raum": "A 101",
+     "raumAlt": "A 109",
+     "art": "Verlegung",
+     "lehrer": "Thj",
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Ma",
+     "fachAlt": "Ph",
+     "raum": "A 107",
+     "raumAlt": "A 109",
+     "art": "Vertretung",
+     "lehrer": "Hkm",
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "Ge",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Thj",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "De",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "10c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10c (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Ge",
+     "fachAlt": null,
+     "raum": "A 201",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Cih",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10d"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10d (S/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Ma",
+     "fachAlt": null,
+     "raum": "A 106",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Tyr",
+     "lehrerAlt": "Snb",
+     "text": "Bettermarks",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "pl",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": null,
+     "fachAlt": "en",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Doh",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "de",
+     "fachAlt": null,
+     "raum": "A 102",
+     "raumAlt": null,
+     "art": "Unterricht",
+     "lehrer": "Kös",
+     "lehrerAlt": null,
+     "text": "UB",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "6-7",
+     "von": 6,
+     "bis": 7,
+     "fach": "ch",
+     "fachAlt": null,
+     "raum": "A 306",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Fre",
+     "text": "Aufgaben erteilt",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "ph",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "ph",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": "de",
+     "fachAlt": null,
+     "raum": "A 102",
+     "raumAlt": "A 302",
+     "art": "Raum-Vtr.",
+     "lehrer": "Kös",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "pw",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Doh",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "ge",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Thj",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": null,
+     "fachAlt": "ph",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": "CH",
+     "fachAlt": null,
+     "raum": "A 306",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Erg",
+     "text": "Aufgaben erteilt",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "6-7",
+     "von": 6,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "pl",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Krk",
+     "text": null,
+     "entfall": true
+    }
+   ]
+  },
+  {
+   "datum": "2026-12-21",
+   "wochentag": "Montag",
+   "stand": "2026-12-18T13:11",
+   "betroffen": [
+    "7a",
+    "7c",
+    "7d",
+    "8b",
+    "8c",
+    "9a",
+    "9b",
+    "9c",
+    "10a",
+    "10b",
+    "10c",
+    "11",
+    "12"
+   ],
+   "postId": 20709,
+   "postTitel": "Montag",
+   "postUrl": "https://www.robert-koch-gymnasium.berlin/montag-147/",
+   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/2112.png",
+   "veroeffentlicht": "2026-12-18T13:12:53",
+   "eintraege": [
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 204",
+     "raumAlt": "A 101",
+     "art": "Betreuung",
+     "lehrer": "Kro",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 204",
+     "raumAlt": "A 101",
+     "art": "Betreuung",
+     "lehrer": "Kro",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7c (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Geo",
+     "fachAlt": "T",
+     "raum": "A 104",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Kch",
+     "lehrerAlt": "Sbt",
+     "text": "T Aufgaben",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7c (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "T",
+     "fachAlt": null,
+     "raum": "A 207",
+     "raumAlt": "A 104",
+     "art": "Betreuung",
+     "lehrer": "Thj",
+     "lehrerAlt": "Sbt",
+     "text": "T Aufgaben",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7c (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Et",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Geo",
+     "fachAlt": "Sp",
+     "raum": "A 103",
+     "raumAlt": "TH2",
+     "art": "Vertretung",
+     "lehrer": "Pot",
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "S",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Lhk",
+     "lehrerAlt": "Hol",
+     "text": "S Aufgaben",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": null,
+     "raum": "A 012a",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Sdl",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": null,
+     "fachAlt": "Ma",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sdl",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": "T",
+     "fachAlt": null,
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Uzu",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "T",
+     "fachAlt": null,
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Uzu",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9b"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": true,
+     "klasseRaw": "9b (S/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "S",
+     "fachAlt": null,
+     "raum": "A 203",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Lhk",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Ngu",
+     "lehrerAlt": null,
+     "text": "mündliche Ka",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": "A 304",
+     "art": "Vertretung",
+     "lehrer": "Ngu",
+     "lehrerAlt": "Sbt",
+     "text": "Vorbereitung mdl KA",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": "A 304",
+     "art": "Vertretung",
+     "lehrer": "Ngu",
+     "lehrerAlt": "Wiß",
+     "text": "Vorbereitung mdl KA",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 304",
+     "raumAlt": null,
+     "art": "Statt-",
+     "lehrer": "Smi",
+     "lehrerAlt": "Wiß",
+     "text": "Vorbereitung mdl KA",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 304",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Sdl",
+     "lehrerAlt": "WIiß",
+     "text": "Vorbereitung mdl KA",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 205",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Kre",
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10a (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Sp",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "10b"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10b (S/T)",
+     "stunde": "2-3",
+     "von": 2,
+     "bis": 3,
+     "fach": "De",
+     "fachAlt": null,
+     "raum": "A 302",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Yil",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10c (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "Et",
+     "fachAlt": "De",
+     "raum": "A 201",
+     "raumAlt": "A 311",
+     "art": "Verlegung",
+     "lehrer": "Smk",
+     "lehrerAlt": "Wiß",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "10c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10c (F/T)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Et",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Smk",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "8-9",
+     "von": 8,
+     "bis": 9,
+     "fach": "sp",
+     "fachAlt": null,
+     "raum": "TH3",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": "individueller Sport",
+     "entfall": false
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": null,
+     "fachAlt": "de",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "PW",
+     "fachAlt": null,
+     "raum": "D 202",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Hst",
+     "text": "Aufgaben erteilt",
+     "entfall": false
+    }
+   ]
+  }
+ ],
+ "aktualisiert": "2026-12-20T03:44:21.083Z"
+}
