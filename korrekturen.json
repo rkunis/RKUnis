@@ -1,16 +1,41 @@
 {
   "bekannt" : {
     "fach" : [
-      "Et"
+      "Et",
+      "Witg",
+      "sp"
     ],
     "lehrer" : [
+      "Aks",
+      "Ber",
       "Bfd",
       "Hkm",
+      "Sdl",
       "Wiß"
     ]
   },
   "eintraege" : {
-    "20711-1" : {
+    "20713-0" : {
+      "vorher" : {
+        "klasse" : "1",
+        "stunde" : "7"
+      },
+      "werte" : {
+        "lehrerAlt" : "DaF"
+      },
+      "zeit" : "2026-12-21T13:29:53Z"
+    },
+    "20713-14" : {
+      "vorher" : {
+        "klasse" : "8b (S)",
+        "stunde" : "3"
+      },
+      "werte" : {
+        "lehrerAlt" : "Sdl"
+      },
+      "zeit" : "2026-12-21T13:31:31Z"
+    },
+    "20713-2" : {
       "vorher" : {
         "klasse" : "7a (F\/T)",
         "stunde" : "3"
@@ -18,54 +43,68 @@
       "werte" : {
 
       },
-      "zeit" : "2026-12-20T22:38:18Z"
+      "zeit" : "2026-12-21T13:30:33Z"
     },
-    "20711-10" : {
+    "20713-25" : {
       "vorher" : {
-        "klasse" : "7e (S)",
-        "stunde" : "1"
+        "klasse" : "9c (F\/T)",
+        "stunde" : "4"
       },
       "werte" : {
-        "lehrerAlt" : "Hkm"
+        "lehrerAlt" : "Wiß"
       },
-      "zeit" : "2026-12-20T22:39:06Z"
+      "zeit" : "2026-12-21T13:32:31Z"
     },
-    "20711-28" : {
+    "20713-9" : {
       "vorher" : {
-        "klasse" : "10c (F\/T)",
+        "klasse" : "7c (F\/T)",
+        "stunde" : ""
+      },
+      "werte" : {
         "stunde" : "7"
       },
-      "werte" : {
-        "fachAlt" : "Et"
-      },
-      "zeit" : "2026-12-20T22:39:15Z"
+      "zeit" : "2026-12-21T13:31:10Z"
     },
-    "20711-4" : {
+    "20715-0" : {
       "vorher" : {
-        "klasse" : "7a (F\/T)",
+        "klasse" : "1",
         "stunde" : "7"
       },
       "werte" : {
 
       },
-      "zeit" : "2026-12-20T22:38:30Z"
+      "zeit" : "2026-12-21T13:32:52Z"
     },
-    "20711-7" : {
+    "20715-22" : {
       "vorher" : {
-        "klasse" : "7c (F\/T)",
-        "stunde" : "7"
+        "klasse" : "10b (S\/T)",
+        "stunde" : "6-7"
       },
       "werte" : {
-        "fachAlt" : "Et"
+
       },
-      "zeit" : "2026-12-20T22:38:44Z"
+      "zeit" : "2026-12-21T13:33:00Z"
+    },
+    "20715-28" : {
+      "vorher" : {
+        "klasse" : "11",
+        "stunde" : "9"
+      },
+      "werte" : {
+        "fachAlt" : "sp"
+      },
+      "zeit" : "2026-12-21T13:33:22Z"
     }
   },
   "fach" : {
+    "D" : "sp",
     "Lt" : "Et"
   },
   "lehrer" : {
+    "Bor" : "DaF",
     "Ilkcm" : "Hkm",
-    "WIiß" : "Wiß"
+    "Sal" : "Sdl",
+    "WIiß" : "Wiß",
+    "Wi" : "Wiß"
   }
 }
