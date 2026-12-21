@@ -1083,9 +1083,10 @@
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
-     "lehrerAlt": "Bor",
+     "lehrerAlt": "DaF",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20713-1",
@@ -1127,7 +1128,8 @@
      "lehrer": "Aks",
      "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20713-3",
@@ -1263,9 +1265,9 @@
      "gruppe": "F/T",
      "weitereKlassen": false,
      "klasseRaw": "7c (F/T)",
-     "stunde": "",
-     "von": null,
-     "bis": null,
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
      "fach": null,
      "fachAlt": "Et",
      "raum": null,
@@ -1274,7 +1276,8 @@
      "lehrer": null,
      "lehrerAlt": "Msf",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20713-10",
@@ -1356,9 +1359,10 @@
      "raumAlt": null,
      "art": "Klausur",
      "lehrer": "Sdl",
-     "lehrerAlt": null,
+     "lehrerAlt": "Sdl",
      "text": null,
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20713-14",
@@ -1377,9 +1381,10 @@
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
-     "lehrerAlt": "Sal",
+     "lehrerAlt": "Sdl",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20713-15",
@@ -1608,9 +1613,10 @@
      "raumAlt": null,
      "art": "Statt-",
      "lehrer": "Smi",
-     "lehrerAlt": "Wi",
+     "lehrerAlt": "Wiß",
      "text": "Vorbereitung mdl KA",
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20713-26",
@@ -1974,7 +1980,8 @@
      "lehrer": null,
      "lehrerAlt": "Ber",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20715-1",
@@ -2436,7 +2443,8 @@
      "lehrer": null,
      "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20715-23",
@@ -2555,14 +2563,15 @@
      "von": 9,
      "bis": 9,
      "fach": null,
-     "fachAlt": "D",
+     "fachAlt": "sp",
      "raum": null,
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
      "lehrerAlt": "Hol",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20715-29",
@@ -2588,5 +2597,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-21T13:25:05.161Z"
+ "aktualisiert": "2026-12-21T13:34:22.612Z"
 }
