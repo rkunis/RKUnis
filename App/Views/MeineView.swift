@@ -4,6 +4,8 @@ import SwiftUI
 struct MeineView: View {
     @Environment(PlanStore.self) private var store
     @State private var tagID: String?
+    /// Phase, in der der Tag von Hand gewählt wurde; danach gilt wieder der Standard-Tag.
+    @State private var tagPhase: String?
     @State private var zeigeBild = false
 
     private var tage: [Tag] {
@@ -15,7 +17,7 @@ struct MeineView: View {
     }
 
     private var tag: Tag? {
-        tage.first { $0.datum == tagID } ?? store.plan?.standardTag()
+        (tagPhase == store.phase ? tage.first(where: { $0.datum == tagID }) : nil) ?? store.plan?.standardTag()
     }
 
     var body: some View {
@@ -27,7 +29,7 @@ struct MeineView: View {
                     if tage.count > 1 {
                         TagWahl(tage: tage, auswahl: Binding(
                             get: { tag?.datum },
-                            set: { tagID = $0 }
+                            set: { tagID = $0; tagPhase = store.phase }
                         ), anzahl: { Filter.meine($0, store.auswahl).count })
                         .padding(.horizontal, -16)
                     }

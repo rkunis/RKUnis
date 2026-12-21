@@ -34,6 +34,9 @@
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-round: ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", Roboto, sans-serif;
   --tabbar-h: 64px;
+  /* Bewegung: weich auslaufend wie iOS, und eine Feder mit leichtem Überschwingen */
+  --feder: cubic-bezier(0.32, 0.72, 0, 1);
+  --feder-hupf: cubic-bezier(0.34, 1.56, 0.64, 1);
   --loch: #e9e9ee;
 }
 
@@ -350,3 +353,54 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
   border: 0; border-radius: 14px; background: var(--accent-fill); color: var(--on-accent); font-size: 1rem; font-weight: 600; cursor: pointer;
 }
 .install-knopf svg { width: 20px; height: 20px; stroke-width: 2; }
+
+/* ---------- Bewegung ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Platzhalter beim Laden */
+.skelett::before { display: none; }
+.skelett .stunde, .skelett i { background: var(--fill); }
+.skelett i { display: block; height: 14px; width: 72%; border-radius: 7px; }
+.skelett i + i { width: 46%; }
+
+.tabs a { transition: background-color 0.3s var(--feder), color 0.3s var(--feder), transform 0.25s var(--feder); }
+.chip { transition: background-color 0.3s var(--feder), color 0.3s var(--feder), border-color 0.3s, transform 0.25s var(--feder); }
+.icon-button, .button-prominent, .install-knopf, .kurs { transition: transform 0.25s var(--feder), background-color 0.2s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Inhalt gleitet gestaffelt herein; beim Tageswechsel seitlich in Blätterrichtung */
+  .content[data-anim] :is(.day-head, .search, .card, .group, .empty, .section-title, .section-note, .anleitung, .stufe, .form-label, .form-group, .form-foot, .wartung) {
+    animation: rein 0.55s var(--feder) both;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+  .content[data-anim="vor"] { --dx: 36px; --dy: 0px; }
+  .content[data-anim="zurueck"] { --dx: -36px; --dy: 0px; }
+  @keyframes rein { from { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 16px)) scale(0.985); } }
+
+  /* Drücken: Knöpfe geben nach */
+  .tabs a:active, .chip:active, .icon-button:active, .button-prominent:active, .install-knopf:active, .kurs:active { transform: scale(0.94); }
+
+  /* aktives Tab-Symbol und gewählter Tag hüpfen kurz */
+  .tabs a[aria-current="page"] svg { animation: hupf 0.5s var(--feder-hupf); }
+  @keyframes hupf { 35% { transform: scale(0.8); } 70% { transform: scale(1.12); } }
+  .chip[aria-pressed="true"], .klasse[aria-pressed="true"], .kurs[aria-pressed="true"] { animation: pop 0.4s var(--feder-hupf); }
+  @keyframes pop { 40% { transform: scale(1.07); } }
+
+  .titel-neu { animation: titel 0.45s var(--feder); }
+  @keyframes titel { from { opacity: 0; transform: translateY(6px); } }
+
+  .banner:not([hidden]) { animation: runter 0.5s var(--feder) both; }
+  @keyframes runter { from { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+
+  .skelett > * { animation: schimmer 0.9s ease-in-out infinite alternate; }
+  @keyframes schimmer { to { opacity: 0.4; } }
+
+  dialog[open]::backdrop { animation: blende 0.3s ease; }
+}
+
+/* Weniger Bewegung: nur weich einblenden, nichts gleitet oder hüpft */
+@media (prefers-reduced-motion: reduce) {
+  .content[data-anim] :is(.day-head, .search, .card, .group, .empty, .section-title, .section-note, .anleitung, .stufe, .form-label, .form-group, .form-foot, .wartung) { animation: blende 0.2s ease both; }
+  * { transition-duration: 0.01ms !important; }
+}
+@keyframes blende { from { opacity: 0; } }

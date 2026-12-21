@@ -13,6 +13,13 @@ struct RKUnisApp: App {
                 .environment(store)
                 .environment(admin)
                 .task { await store.aktualisieren() }
+                // um 15 Uhr und um Mitternacht springt die Ansicht von selbst auf den richtigen Tag
+                .task {
+                    while !Task.isCancelled {
+                        store.phasePruefen()
+                        try? await Task.sleep(for: .seconds(30))
+                    }
+                }
                 // rkunis://pruefen (z. B. aus der ntfy-Benachrichtigung) öffnet den Admin-Tab
                 .onOpenURL { url in
                     guard url.scheme == "rkunis", admin.aktiv else { return }
@@ -26,6 +33,7 @@ struct RKUnisApp: App {
         .onChange(of: scenePhase) { _, phase in
             // Bei jedem Öffnen frisch laden (iOS erlaubt kein zuverlässiges Laden im Hintergrund).
             if phase == .active {
+                store.phasePruefen()
                 Task {
                     await store.aktualisieren(nurWennAlt: true)
                     if admin.aktiv && store.tab == .admin { await admin.laden() }
@@ -45,6 +53,13 @@ final class PlanStore {
     /// Wartung und Hinweis vom Admin
     var status = PlanStatus()
     var tab: Bereich = .meine
+    /// Tageshälfte (siehe Berlin.phase); ändert sich um 15 Uhr und um Mitternacht.
+    var phase = Berlin.phase()
+
+    func phasePruefen() {
+        let p = Berlin.phase()
+        if p != phase { phase = p }
+    }
 
     enum Bereich: Hashable { case meine, alle, admin, einstellungen }
     /// Gespeichert wird in RootView (onChange), damit @Observable keine Property-Observer braucht.

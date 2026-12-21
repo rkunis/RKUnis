@@ -4,11 +4,13 @@ import SwiftUI
 struct AllesView: View {
     @Environment(PlanStore.self) private var store
     @State private var tagID: String?
+    /// Phase, in der der Tag von Hand gewählt wurde; danach gilt wieder der Standard-Tag.
+    @State private var tagPhase: String?
     @State private var suche = ""
     @State private var zeigeBild = false
 
     private var tage: [Tag] { store.plan?.tage ?? [] }
-    private var tag: Tag? { tage.first { $0.datum == tagID } ?? store.plan?.standardTag() }
+    private var tag: Tag? { (tagPhase == store.phase ? tage.first(where: { $0.datum == tagID }) : nil) ?? store.plan?.standardTag() }
 
     private var gruppen: [(String, [Eintrag])] {
         guard let tag else { return [] }
@@ -36,7 +38,7 @@ struct AllesView: View {
                 // blieb die schwebende Leiste beim Einklappen des Titels mitten im Bild hängen (iOS 26).
                 if tage.count > 1 {
                     Section {
-                        TagWahl(tage: tage, auswahl: Binding(get: { tag?.datum }, set: { tagID = $0 }),
+                        TagWahl(tage: tage, auswahl: Binding(get: { tag?.datum }, set: { tagID = $0; tagPhase = store.phase }),
                                 anzahl: { $0.eintraege.count })
                             .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 0, trailing: 0))
                             .listRowBackground(Color.clear)

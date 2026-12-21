@@ -20,6 +20,7 @@ const zustand = {
   status: lese(SPEICHER.status) ?? {},
   auswahl: lese(SPEICHER.auswahl) ?? { klasse: null, kurse: [] },
   tagID: null,
+  tagPhase: null, // Tageshälfte, in der der Tag von Hand gewählt wurde
   suche: '',
   laedt: false,
   fehler: null,
@@ -31,8 +32,10 @@ function schreibe(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 
 // ---------- Datum (Europe/Berlin) ----------
 const berlinTag = (d = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(d);
+// formatToParts: Auf Deutsch formatiert ergibt die Stunde allein "18 Uhr", nicht "18".
 const berlinStunde = (d = new Date()) =>
-  +new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', hour12: false }).format(d);
+  +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: 'numeric', hourCycle: 'h23' })
+    .formatToParts(d).find((p) => p.type === 'hour').value;
 const plusTage = (iso, n) => {
   const d = new Date(iso + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);
@@ -56,6 +59,9 @@ function standText(tag) {
   const m = tag.stand?.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   return m ? `Stand ${m[3]}.${m[2]}., ${m[4]}:${m[5]}` : null;
 }
+
+// "2026-12-21v" vor 15 Uhr, "…n" danach: Eine Tag-Wahl von Hand gilt nur in derselben Tageshälfte.
+const phase = () => berlinTag() + (berlinStunde() >= 15 ? 'n' : 'v');
 
 // Heute bis 15 Uhr, danach der nächste Schultag.
 function standardTag(plan) {
@@ -253,10 +259,52 @@ function sichtbareTage(tab) {
 
 function gewaehlterTag(tab) {
   const tage = sichtbareTage(tab);
-  return tage.find((t) => t.datum === zustand.tagID) ?? standardTag(zustand.plan);
+  const vonHand = zustand.tagPhase === phase() ? tage.find((t) => t.datum === zustand.tagID) : null;
+  return vonHand ?? standardTag(zustand.plan);
+}
+
+// ---------- Bewegung ----------
+// Was gerade zu sehen ist. Nur wenn sich das ändert, wird der Inhalt animiert; ein Neuladen im
+// Hintergrund mit gleicher Ansicht soll nicht flackern.
+function ansichtJetzt() {
+  if (zustand.status.wartung) return { key: 'wartung' };
+  if (!zustand.auswahl.klasse) return { key: 'willkommen' };
+  const tab = aktuellerTab();
+  if (tab === 'einstellungen') return { key: tab, tab };
+  const tag = gewaehlterTag(tab);
+  return { key: `${tab}|${tag?.datum ?? (zustand.laedt ? 'laedt' : 'leer')}`, tab, datum: tag?.datum };
+}
+
+const STAFFEL = '.day-head, .search, .card, .group, .empty, .section-title, .section-note, .anleitung, .stufe, .form-label, .form-group, .form-foot, .wartung';
+let bewegungsUhr = 0;
+
+function bewege(art) {
+  inhalt.querySelectorAll(STAFFEL).forEach((el, i) => el.style.setProperty('--i', Math.min(i, 8)));
+  inhalt.dataset.anim = art;
+  clearTimeout(bewegungsUhr);
+  bewegungsUhr = setTimeout(() => inhalt.removeAttribute('data-anim'), 1200);
 }
 
 function render() {
+  const alt = zustand.ansicht;
+  const neu = ansichtJetzt();
+  zustand.ansicht = neu;
+  const titelVorher = $('#titel').textContent;
+  zeichne();
+  if (alt && $('#titel').textContent !== titelVorher) {
+    const t = $('#titel');
+    t.classList.remove('titel-neu');
+    void t.offsetWidth; // Animation neu starten
+    t.classList.add('titel-neu');
+  }
+  if (alt?.key === neu.key) { inhalt.removeAttribute('data-anim'); return; }
+  if (neu.key === 'willkommen') { inhalt.removeAttribute('data-anim'); return; } // hat eine eigene Animation
+  // anderer Tag im selben Bereich: seitlich, wie Blättern; sonst von unten herein
+  const seitlich = alt && alt.tab === neu.tab && alt.datum && neu.datum;
+  bewege(seitlich ? (neu.datum > alt.datum ? 'vor' : 'zurueck') : 'auf');
+}
+
+function zeichne() {
   const tab = aktuellerTab();
   document.querySelectorAll('.tabs a[data-tab]').forEach((a) => {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -292,8 +340,16 @@ function renderTagLeiste(tab, tag) {
   const tage = sichtbareTage(tab);
   tagLeiste.hidden = tage.length < 2;
   if (tage.length < 2) return;
-  tagLeiste.innerHTML = tage.map((t) => {
-    const n = tab === 'alle' ? t.eintraege.length : meine(t, zustand.auswahl).length;
+  const zahlen = tage.map((t) => (tab === 'alle' ? t.eintraege.length : meine(t, zustand.auswahl).length));
+  const signatur = tage.map((t, i) => `${t.datum}:${relativName(t)}:${zahlen[i]}`).join('|');
+  if (tagLeiste.dataset.signatur === signatur) {
+    // gleiche Knöpfe: nur die Auswahl umschalten, dann wechselt die Farbe weich
+    tagLeiste.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tag === tag?.datum)));
+    return;
+  }
+  tagLeiste.dataset.signatur = signatur;
+  tagLeiste.innerHTML = tage.map((t, i) => {
+    const n = zahlen[i];
     const aktiv = t.datum === tag?.datum;
     return `<button class="chip" type="button" data-tag="${esc(t.datum)}" aria-pressed="${aktiv}"
       aria-label="${esc(relativName(t))}, ${esc(kurzDatum(t))}, ${n} Änderungen">${esc(relativName(t))}<span class="count">${n}</span></button>`;
@@ -309,7 +365,10 @@ function kopf(tag) {
 }
 
 function leer() {
-  if (zustand.laedt) return `<div class="spinner">Lade Vertretungsplan …</div>`;
+  if (zustand.laedt) {
+    const karte = '<div class="card skelett" aria-hidden="true"><div class="stunde"></div><div class="card-body"><i></i><i></i></div></div>';
+    return `<p class="sr-only" role="status">Lade Vertretungsplan …</p><div class="cards">${karte.repeat(3)}</div>`;
+  }
   return `<div class="empty">${icon('wlan', 'big')}
     <h3>Kein Plan</h3><p>${esc(zustand.fehler ?? 'Es ist noch kein Vertretungsplan online.')}</p>
     <p style="margin-top:14px"><button class="button-prominent" type="button" data-aktion="laden">Erneut versuchen</button></p></div>`;
@@ -440,7 +499,7 @@ function renderEinstellungen() {
 document.addEventListener('click', (ev) => {
   const t = ev.target.closest('button, a');
   if (!t) return;
-  if (t.dataset.tag) { zustand.tagID = t.dataset.tag; render(); return; }
+  if (t.dataset.tag) { zustand.tagID = t.dataset.tag; zustand.tagPhase = phase(); render(); return; }
   if (t.dataset.klasse) {
     const k = t.dataset.klasse;
     const warNeu = !zustand.auswahl.klasse;
@@ -492,7 +551,12 @@ $('#bildKnopf').addEventListener('click', () => {
 });
 
 window.addEventListener('hashchange', () => { window.scrollTo(0, 0); render(); });
+// Bleibt die Seite über 15 Uhr oder Mitternacht offen, springt sie auf den richtigen Tag.
+let letztePhase = phase();
+const phaseNeu = () => { if (phase() !== letztePhase) { letztePhase = phase(); render(); } };
+setInterval(phaseNeu, 30_000);
 document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') phaseNeu();
   if (document.visibilityState === 'visible' && Date.now() - zustand.letzterAbruf > 60_000) laden(false);
 });
 

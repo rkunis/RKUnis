@@ -52,6 +52,12 @@ struct Eintrag: Codable, Hashable {
 enum Berlin {
     static let zone = TimeZone(identifier: "Europe/Berlin")!
 
+    /// "2026-12-21v" vor 15 Uhr, "2026-12-21n" danach. Wechselt genau dann, wenn sich der
+    /// Standard-Tag ändern kann; eine Tag-Wahl von Hand gilt nur innerhalb einer Phase.
+    static func phase(_ now: Date = .now) -> String {
+        heute(now) + (calendar.component(.hour, from: now) >= 15 ? "n" : "v")
+    }
+
     static let calendar: Calendar = {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = zone
