@@ -242,6 +242,19 @@ function oldNew(parts) {
   return [alt, neu];
 }
 
+// Nur echte Klassen der Schule; "1" oder "05" sind Lesefehler und landen in der Prüfliste.
+const KLASSE_GUELTIG = /^(([7-9]|10)[a-e]|11|12)$/;
+
+/** Klassen und Gruppe aus dem Klassenfeld: "10a (F/T)" -> ["10a"], "F/T". */
+export function klassenAus(klasseRaw) {
+  const klassen = [...klasseRaw.matchAll(/(?:^|[\s,])(\d{1,2}[a-z]?)(?=[\s(,]|$)/g)].map((m) => m[1])
+    .filter((k) => KLASSE_GUELTIG.test(k));
+  const gm = klasseRaw.match(/\(([^)]*)\)/);
+  let gruppe = gm ? gm[1].replace(/[^A-Z/]/g, '') : '';
+  if (/^[A-Z]{2}$/.test(gruppe)) gruppe = gruppe[0] + '/' + gruppe[1];
+  return { klassen, gruppe: gruppe || null };
+}
+
 /** Ein roher Tabellen-Zeile -> sauberer Eintrag. */
 export function normalizeRow(row, vocab) {
   let klasseRaw = joinParts(row.klasse);
@@ -250,10 +263,7 @@ export function normalizeRow(row, vocab) {
   const glued = klasseRaw.match(/^(.*\))\s*(\d{1,2}(?:\s*-\s*\d{1,2})?)$/);
   if (glued && !stundeRaw) { klasseRaw = glued[1]; stundeRaw = glued[2]; }
 
-  const klassen = [...klasseRaw.matchAll(/(?:^|[\s,])(\d{1,2}[a-z]?)(?=[\s(,]|$)/g)].map((m) => m[1]);
-  const gm = klasseRaw.match(/\(([^)]*)\)/);
-  let gruppe = gm ? gm[1].replace(/[^A-Z/]/g, '') : '';
-  if (/^[A-Z]{2}$/.test(gruppe)) gruppe = gruppe[0] + '/' + gruppe[1];
+  const { klassen, gruppe } = klassenAus(klasseRaw);
   const weitere = /,\s*$/.test(klasseRaw) || /\)\s*[.,]$/.test(klasseRaw);
 
   const sm = stundeRaw.match(/(\d{1,2})(?:\s*-\s*(\d{1,2}))?/);
@@ -289,7 +299,7 @@ export function normalizeRow(row, vocab) {
 
   return {
     klassen,
-    gruppe: gruppe || null,
+    gruppe,
     weitereKlassen: weitere,
     klasseRaw: klasseRaw.replace(/[,.]\s*$/, ''),
     stunde: von == null ? stundeRaw : von === bis ? String(von) : `${von}-${bis}`,

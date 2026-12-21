@@ -129,7 +129,7 @@ extension Plan {
             s.formUnion(t.betroffen)
             for e in t.eintraege { s.formUnion(e.klassen) }
         }
-        return Klassen.sortiert(Array(s))
+        return Klassen.sortiert(Array(s).filter(Klassen.gueltig))
     }
 
     /// Kurskürzel der Oberstufe aus dem Plan (für die Auswahl).
@@ -155,6 +155,10 @@ enum Klassen {
     }()
 
     static func stufe(_ k: String) -> Int { Int(k.prefix { $0.isNumber }) ?? 0 }
+    /// Nur echte Klassen (7a–10e, 11, 12); "1" oder "05" sind Lesefehler.
+    static func gueltig(_ k: String) -> Bool {
+        k.range(of: "^(([7-9]|10)[a-e]|11|12)$", options: .regularExpression) != nil
+    }
     static func istOberstufe(_ k: String) -> Bool { stufe(k) >= 11 }
 
     static func sortiert(_ k: [String]) -> [String] {

@@ -24,19 +24,6 @@ extension View {
     }
 }
 
-extension View {
-    /// Leiste unter der Navigationsleiste. Ab iOS 26 als echte Bar (bekommt den Scroll-Kanten-Effekt
-    /// und bleibt beim Suchen sichtbar), darunter als Inset.
-    @ViewBuilder
-    func obereLeiste<C: View>(@ViewBuilder _ inhalt: () -> C) -> some View {
-        if #available(iOS 26.0, *) {
-            self.safeAreaBar(edge: .top, spacing: 0) { inhalt() }
-        } else {
-            self.safeAreaInset(edge: .top, spacing: 0) { inhalt() }
-        }
-    }
-}
-
 /// Gruppiert Glas-Elemente, damit sie unter iOS 26 ineinanderfließen.
 struct GlasGruppe<Content: View>: View {
     var abstand: CGFloat = 8

@@ -82,12 +82,13 @@ struct Ausstehend: Codable, Hashable, Identifiable {
 
 /// Die Felder eines Eintrags, die man korrigieren kann.
 enum Feld: String, CaseIterable, Identifiable {
-    case stunde, fachAlt, fach, raumAlt, raum, art, lehrerAlt, lehrer, text
+    case klasse, stunde, fachAlt, fach, raumAlt, raum, art, lehrerAlt, lehrer, text
 
     var id: String { rawValue }
 
     var name: String {
         switch self {
+        case .klasse: "Klasse"
         case .stunde: "Stunde"
         case .fachAlt: "Fach (durchgestrichen)"
         case .fach: "Fach"
@@ -102,6 +103,7 @@ enum Feld: String, CaseIterable, Identifiable {
 
     var beispiel: String {
         switch self {
+        case .klasse: "11 oder 7a (F/T)"
         case .stunde: "3 oder 3-4"
         case .fachAlt, .fach: "De, ma, PW"
         case .raumAlt, .raum: "A 204"
@@ -113,6 +115,7 @@ enum Feld: String, CaseIterable, Identifiable {
 
     func wert(in e: Eintrag) -> String {
         switch self {
+        case .klasse: e.klasseRaw
         case .stunde: e.stunde
         case .fachAlt: e.fachAlt ?? ""
         case .fach: e.fach ?? ""

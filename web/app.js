@@ -78,7 +78,8 @@ function klassenImPlan(plan) {
     t.betroffen.forEach((k) => s.add(k));
     t.eintraege.forEach((e) => e.klassen.forEach((k) => s.add(k)));
   }
-  return [...s];
+  // nur echte Klassen; "1" oder "05" sind Lesefehler
+  return [...s].filter((k) => /^(([7-9]|10)[a-e]|11|12)$/.test(k));
 }
 
 function kurseImPlan(plan, jahrgang) {
@@ -128,6 +129,9 @@ Object.assign(ICON, {
   teilen: '<path d="M12 3v11M8.5 6.5 12 3l3.5 3.5"/><path d="M8.5 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/>',
   mehr: '<path d="m7.5 10 4.5 4.5 4.5-4.5"/>',
   homeBildschirm: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/>',
+  punkte: '<circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/>',
+  installieren: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/>',
+  fertig: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 });
 const icon = (n, cls = '') => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true">${ICON[n]}</svg>`;
 
@@ -191,23 +195,42 @@ function zeile(e) {
 }
 
 const istIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const istAndroid = () => /Android/i.test(navigator.userAgent);
 const istInstalliert = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 
+// Android (Chrome): Das Installations-Fenster kann die Seite selbst öffnen, sobald der Browser es anbietet.
+let installAngebot = null;
+window.addEventListener('beforeinstallprompt', (ev) => { ev.preventDefault(); installAngebot = ev; render(); });
+window.addEventListener('appinstalled', () => { installAngebot = null; schreibe(SPEICHER.anleitungAus, true); render(); });
+
+// Anleitung "Als App speichern", passend zum Handy: iPhone (Safari) oder Android (Chrome).
 function anleitung() {
-  if (!istIOS() || istInstalliert() || lese(SPEICHER.anleitungAus)) return '';
+  if (istInstalliert() || lese(SPEICHER.anleitungAus) || !(istIOS() || istAndroid())) return '';
   const schritt = (sym, text, rund = false) => `<li><span class="sym${rund ? ' rund' : ''}">${icon(sym)}</span><span>${text}</span></li>`;
+  const schritte = istIOS()
+    ? [
+      schritt('menue', 'Tippe unten in der Adressleiste auf das Menü'),
+      schritt('teilen', 'Tippe auf <b>Teilen</b>'),
+      schritt('mehr', 'Tippe auf <b>Mehr anzeigen</b>', true),
+      schritt('homeBildschirm', 'Tippe auf <b>Zum Home-Bildschirm</b>, dann auf <b>Hinzufügen</b>'),
+    ]
+    : [
+      schritt('punkte', 'Tippe oben rechts auf das Menü (drei Punkte)', true),
+      schritt('installieren', 'Tippe auf <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>'),
+      schritt('fertig', 'Tippe auf <b>Installieren</b>', true),
+    ];
+  const knopf = !istIOS() && installAngebot
+    ? `<button class="install-knopf" type="button" data-aktion="installieren">${icon('installieren')}Jetzt als App installieren</button>`
+    : '';
   return `<section class="anleitung" aria-labelledby="anleitungTitel">
     <div class="anleitung-kopf">
       <h2 id="anleitungTitel">RK Unis als App</h2>
       <button class="text-button" type="button" data-aktion="anleitung-aus">Ausblenden</button>
     </div>
-    <p class="unter">Leg die Seite auf deinen Home-Bildschirm. Dann öffnet sie sich wie eine echte App.</p>
-    <ol>
-      ${schritt('menue', 'Tippe unten in der Adressleiste auf das Menü')}
-      ${schritt('teilen', 'Tippe auf <b>Teilen</b>')}
-      ${schritt('mehr', 'Tippe auf <b>Mehr anzeigen</b>', true)}
-      ${schritt('homeBildschirm', 'Tippe auf <b>Zum Home-Bildschirm</b>, dann auf <b>Hinzufügen</b>')}
-    </ol>
+    <p class="unter">Leg die Seite auf deinen ${istIOS() ? 'Home-Bildschirm' : 'Startbildschirm'}. Dann öffnet sie sich wie eine echte App.</p>
+    ${knopf}
+    ${knopf ? '<p class="unter">Oder von Hand:</p>' : ''}
+    <ol>${schritte.join('')}</ol>
   </section>`;
 }
 
@@ -402,7 +425,11 @@ function renderEinstellungen() {
   // Als Web-App vom Home-Bildschirm geöffnet: Installationshinweis überflüssig
   if (!istInstalliert()) {
     html += `<p class="form-label">App</p><div class="form-group">
-    <div class="form-row"><span>Auf dem iPhone: Menü in der Adressleiste → Teilen → Mehr anzeigen → „Zum Home-Bildschirm“. Auf Android: Menü → „App installieren“.</span></div>
+    <div class="form-row"><span>${istIOS()
+      ? 'Menü unten in der Adressleiste → Teilen → Mehr anzeigen → „Zum Home-Bildschirm“ → Hinzufügen.'
+      : istAndroid()
+        ? 'Menü ⋮ oben rechts → „App installieren“ oder „Zum Startbildschirm hinzufügen“ → Installieren.'
+        : 'Auf dem iPhone: Menü in der Adressleiste → Teilen → „Zum Home-Bildschirm“. Auf Android: Menü ⋮ → „App installieren“.'}</span></div>
   </div>`;
   }
   html += `<p class="form-label">Über</p><div class="form-group"><div class="form-row"><span>Unsere Schule hat seit Jahren keine richtige Vertretungsplan-App. Deshalb habe ich RK Unis für euch gebaut, damit ihr eure Vertretungen mit einem Blick seht.</span></div></div>`;
@@ -431,6 +458,11 @@ document.addEventListener('click', (ev) => {
     return;
   }
   if (t.dataset.aktion === 'laden') { laden(true); return; }
+  if (t.dataset.aktion === 'installieren' && installAngebot) {
+    installAngebot.prompt();
+    installAngebot.userChoice.finally(() => { installAngebot = null; render(); });
+    return;
+  }
   if (t.dataset.aktion === 'anleitung-aus') { schreibe(SPEICHER.anleitungAus, true); render(); return; }
   if (t.dataset.close != null) { $('#bildDialog').close(); }
 });

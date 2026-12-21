@@ -16,7 +16,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createWorker } from 'tesseract.js';
 import { parseImage } from './parse-image.mjs';
-import { Vocab, normalizeRow, parseHeader, pruefFelder, setzeGelernt } from './normalize.mjs';
+import { Vocab, klassenAus, normalizeRow, parseHeader, pruefFelder, setzeGelernt } from './normalize.mjs';
 
 const SITE = 'https://www.robert-koch-gymnasium.berlin';
 const CATEGORY = 3486; // Kategorie "Vertretungen"
@@ -44,6 +44,10 @@ function korrigieren(e, postId) {
   }
   if (!k) return e;
   for (const f of KORR_FELDER) if (f in (k.werte ?? {})) e[f] = k.werte[f] || null;
+  if (k.werte?.klasse) {
+    e.klasseRaw = k.werte.klasse.trim();
+    Object.assign(e, klassenAus(e.klasseRaw));
+  }
   if (k.werte && 'stunde' in k.werte) {
     const m = (e.stunde ?? '').match(/(\d{1,2})(?:\s*-\s*(\d{1,2}))?/);
     e.von = m ? +m[1] : null;

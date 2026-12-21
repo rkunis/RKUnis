@@ -80,6 +80,10 @@ jobs:
           ist=$(curl -fsS "https://rkunis.de/status.json?t=$(date +%s)" 2>/dev/null | jq -cS . 2>/dev/null || echo '{}')
           ist=${ist:-'{}'}
           if [ "$soll" != "$ist" ]; then echo "Status geändert: $ist -> $soll"; echo "neu=true" >> "$GITHUB_OUTPUT"; fi
+          # Ist ein früheres Veröffentlichen gescheitert, hat rkunis.de einen älteren Plan: nachholen.
+          soll=$(jq -r '.aktualisiert // ""' plan.json 2>/dev/null)
+          ist=$(curl -fsS "https://rkunis.de/plan.json?t=$(date +%s)" 2>/dev/null | jq -r '.aktualisiert // ""' 2>/dev/null)
+          if [ -n "$soll" ] && [ "$soll" != "$ist" ]; then echo "Website hat alten Plan ($ist), neu veröffentlichen"; echo "neu=true" >> "$GITHUB_OUTPUT"; fi
           git add plan.json vocab.json cache.json pruefung.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git commit -q -m "Plan $(date -u +%Y-%m-%dT%H:%MZ)"

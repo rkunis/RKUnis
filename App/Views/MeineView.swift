@@ -22,6 +22,15 @@ struct MeineView: View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 12) {
+                    // Tag-Wahl im Inhalt statt schwebend: Die schwebende Leiste blieb beim Einklappen
+                    // des großen Titels mitten im Bild hängen (iOS 26).
+                    if tage.count > 1 {
+                        TagWahl(tage: tage, auswahl: Binding(
+                            get: { tag?.datum },
+                            set: { tagID = $0 }
+                        ), anzahl: { Filter.meine($0, store.auswahl).count })
+                        .padding(.horizontal, -16)
+                    }
                     HinweisBanner()
                     if let tag {
                         kopf(tag)
@@ -46,14 +55,6 @@ struct MeineView: View {
                 .padding(.bottom, 24)
             }
             .background(Color(.systemGroupedBackground))
-            .obereLeiste {
-                if tage.count > 1 {
-                    TagWahl(tage: tage, auswahl: Binding(
-                        get: { tag?.datum },
-                        set: { tagID = $0 }
-                    ), anzahl: { Filter.meine($0, store.auswahl).count })
-                }
-            }
             .refreshable { await store.aktualisieren() }
             .navigationTitle(store.auswahl.klasse.map { Klassen.istOberstufe($0) ? "Jahrgang \($0)" : "Klasse \($0)" } ?? "")
             .toolbar {
