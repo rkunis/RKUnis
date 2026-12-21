@@ -1068,9 +1068,7 @@
    "eintraege": [
     {
      "id": "20713-0",
-     "klassen": [
-      "1"
-     ],
+     "klassen": [],
      "gruppe": null,
      "weitereKlassen": false,
      "klasseRaw": "1",
@@ -1963,9 +1961,7 @@
    "eintraege": [
     {
      "id": "20715-0",
-     "klassen": [
-      "1"
-     ],
+     "klassen": [],
      "gruppe": null,
      "weitereKlassen": false,
      "klasseRaw": "1",
@@ -2597,5 +2593,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-21T13:34:22.612Z"
+ "aktualisiert": "2026-12-21T14:59:19.231Z"
 }
