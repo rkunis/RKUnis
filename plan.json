@@ -1043,7 +1043,7 @@
   {
    "datum": "2026-12-21",
    "wochentag": "Montag",
-   "stand": "2026-12-20T21:06",
+   "stand": "2026-12-21T07:08",
    "betroffen": [
     "7a",
     "7c",
@@ -1060,14 +1060,35 @@
     "11",
     "12"
    ],
-   "postId": 20711,
-   "postTitel": "Montag",
-   "postUrl": "https://www.robert-koch-gymnasium.berlin/montag-148/",
-   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/2112-1.png",
-   "veroeffentlicht": "2026-12-20T21:07:12",
+   "postId": 20713,
+   "postTitel": "Montag *7:09*",
+   "postUrl": "https://www.robert-koch-gymnasium.berlin/montag-709-3/",
+   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/2112-2.png",
+   "veroeffentlicht": "2026-12-21T07:10:04",
    "eintraege": [
     {
-     "id": "20711-0",
+     "id": "20713-0",
+     "klassen": [
+      "1"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "1",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "De",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Bor",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20713-1",
      "klassen": [
       "7a"
      ],
@@ -1088,7 +1109,7 @@
      "entfall": true
     },
     {
-     "id": "20711-1",
+     "id": "20713-2",
      "klassen": [
       "7a"
      ],
@@ -1098,19 +1119,18 @@
      "stunde": "3",
      "von": 3,
      "bis": 3,
-     "fach": "Ku",
+     "fach": "Bi",
      "fachAlt": "Ma",
      "raum": "O 003",
      "raumAlt": "A 101",
-     "art": "Verlegung",
-     "lehrer": "Bfd",
+     "art": "Vertretung",
+     "lehrer": "Aks",
      "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": false,
-     "korrigiert": true
+     "entfall": false
     },
     {
-     "id": "20711-2",
+     "id": "20713-3",
      "klassen": [
       "7a"
      ],
@@ -1131,7 +1151,7 @@
      "entfall": false
     },
     {
-     "id": "20711-3",
+     "id": "20713-4",
      "klassen": [
       "7a"
      ],
@@ -1152,7 +1172,28 @@
      "entfall": false
     },
     {
-     "id": "20711-4",
+     "id": "20713-5",
+     "klassen": [
+      "7a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7a (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "Ku",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Bfd",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20713-6",
      "klassen": [
       "7a"
      ],
@@ -1170,11 +1211,10 @@
      "lehrer": null,
      "lehrerAlt": "Bfd",
      "text": null,
-     "entfall": true,
-     "korrigiert": true
+     "entfall": true
     },
     {
-     "id": "20711-5",
+     "id": "20713-7",
      "klassen": [
       "7c"
      ],
@@ -1195,7 +1235,7 @@
      "entfall": false
     },
     {
-     "id": "20711-6",
+     "id": "20713-8",
      "klassen": [
       "7c"
      ],
@@ -1216,16 +1256,16 @@
      "entfall": false
     },
     {
-     "id": "20711-7",
+     "id": "20713-9",
      "klassen": [
       "7c"
      ],
      "gruppe": "F/T",
      "weitereKlassen": false,
      "klasseRaw": "7c (F/T)",
-     "stunde": "7",
-     "von": 7,
-     "bis": 7,
+     "stunde": "",
+     "von": null,
+     "bis": null,
      "fach": null,
      "fachAlt": "Et",
      "raum": null,
@@ -1234,17 +1274,16 @@
      "lehrer": null,
      "lehrerAlt": "Msf",
      "text": null,
-     "entfall": true,
-     "korrigiert": true
+     "entfall": true
     },
     {
-     "id": "20711-8",
+     "id": "20713-10",
      "klassen": [
       "7d"
      ],
      "gruppe": "S",
      "weitereKlassen": false,
-     "klasseRaw": "7d(S)",
+     "klasseRaw": "7d (S)",
      "stunde": "3",
      "von": 3,
      "bis": 3,
@@ -1259,7 +1298,7 @@
      "entfall": false
     },
     {
-     "id": "20711-9",
+     "id": "20713-11",
      "klassen": [
       "7d"
      ],
@@ -1280,7 +1319,7 @@
      "entfall": false
     },
     {
-     "id": "20711-10",
+     "id": "20713-12",
      "klassen": [
       "7e"
      ],
@@ -1298,32 +1337,10 @@
      "lehrer": null,
      "lehrerAlt": "Hkm",
      "text": null,
-     "entfall": true,
-     "korrigiert": true
-    },
-    {
-     "id": "20711-11",
-     "klassen": [
-      "8b"
-     ],
-     "gruppe": "S",
-     "weitereKlassen": false,
-     "klasseRaw": "8b (S)",
-     "stunde": "3",
-     "von": 3,
-     "bis": 3,
-     "fach": null,
-     "fachAlt": "Ma",
-     "raum": null,
-     "raumAlt": null,
-     "art": "Entfall",
-     "lehrer": null,
-     "lehrerAlt": "Sdl",
-     "text": null,
      "entfall": true
     },
     {
-     "id": "20711-12",
+     "id": "20713-13",
      "klassen": [
       "8b"
      ],
@@ -1344,7 +1361,28 @@
      "entfall": false
     },
     {
-     "id": "20711-13",
+     "id": "20713-14",
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": null,
+     "fachAlt": "Ma",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sal",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20713-15",
      "klassen": [
       "8c"
      ],
@@ -1365,7 +1403,7 @@
      "entfall": false
     },
     {
-     "id": "20711-14",
+     "id": "20713-16",
      "klassen": [
       "8d"
      ],
@@ -1386,13 +1424,13 @@
      "entfall": false
     },
     {
-     "id": "20711-15",
+     "id": "20713-17",
      "klassen": [
-      "3d"
+      "8d"
      ],
      "gruppe": "S",
      "weitereKlassen": false,
-     "klasseRaw": "3d (S)",
+     "klasseRaw": "8d (S)",
      "stunde": "3",
      "von": 3,
      "bis": 3,
@@ -1407,7 +1445,49 @@
      "entfall": false
     },
     {
-     "id": "20711-16",
+     "id": "20713-18",
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Ch",
+     "fachAlt": "Ku",
+     "raum": "A 012a",
+     "raumAlt": "O 900",
+     "art": "Vertretung",
+     "lehrer": "Cak",
+     "lehrerAlt": "Bfd",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20713-19",
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "Ku",
+     "fachAlt": null,
+     "raum": "O 003",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Ndl",
+     "lehrerAlt": "Bfd",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20713-20",
      "klassen": [
       "9a"
      ],
@@ -1428,7 +1508,7 @@
      "entfall": false
     },
     {
-     "id": "20711-17",
+     "id": "20713-21",
      "klassen": [
       "9b"
      ],
@@ -1449,7 +1529,7 @@
      "entfall": false
     },
     {
-     "id": "20711-18",
+     "id": "20713-22",
      "klassen": [
       "9c"
      ],
@@ -1470,7 +1550,7 @@
      "entfall": false
     },
     {
-     "id": "20711-19",
+     "id": "20713-23",
      "klassen": [
       "9c"
      ],
@@ -1491,7 +1571,7 @@
      "entfall": false
     },
     {
-     "id": "20711-20",
+     "id": "20713-24",
      "klassen": [
       "9c"
      ],
@@ -1512,7 +1592,7 @@
      "entfall": false
     },
     {
-     "id": "20711-21",
+     "id": "20713-25",
      "klassen": [
       "9c"
      ],
@@ -1528,12 +1608,12 @@
      "raumAlt": null,
      "art": "Statt-",
      "lehrer": "Smi",
-     "lehrerAlt": "Wiß",
+     "lehrerAlt": "Wi",
      "text": "Vorbereitung mdl KA",
      "entfall": false
     },
     {
-     "id": "20711-22",
+     "id": "20713-26",
      "klassen": [
       "9c"
      ],
@@ -1554,7 +1634,7 @@
      "entfall": false
     },
     {
-     "id": "20711-23",
+     "id": "20713-27",
      "klassen": [
       "10a"
      ],
@@ -1575,7 +1655,7 @@
      "entfall": false
     },
     {
-     "id": "20711-24",
+     "id": "20713-28",
      "klassen": [
       "10a"
      ],
@@ -1596,7 +1676,7 @@
      "entfall": true
     },
     {
-     "id": "20711-25",
+     "id": "20713-29",
      "klassen": [
       "10b"
      ],
@@ -1617,7 +1697,7 @@
      "entfall": false
     },
     {
-     "id": "20711-26",
+     "id": "20713-30",
      "klassen": [
       "10c"
      ],
@@ -1638,7 +1718,7 @@
      "entfall": false
     },
     {
-     "id": "20711-27",
+     "id": "20713-31",
      "klassen": [
       "10c"
      ],
@@ -1659,7 +1739,7 @@
      "entfall": false
     },
     {
-     "id": "20711-28",
+     "id": "20713-32",
      "klassen": [
       "10c"
      ],
@@ -1677,11 +1757,52 @@
      "lehrer": null,
      "lehrerAlt": "Smk",
      "text": null,
-     "entfall": true,
-     "korrigiert": true
+     "entfall": true
     },
     {
-     "id": "20711-29",
+     "id": "20713-33",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "ku",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Bfd",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20713-34",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": null,
+     "fachAlt": "ku",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Bfd",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20713-35",
      "klassen": [
       "11"
      ],
@@ -1702,28 +1823,7 @@
      "entfall": false
     },
     {
-     "id": "20711-30",
-     "klassen": [
-      "12"
-     ],
-     "gruppe": null,
-     "weitereKlassen": false,
-     "klasseRaw": "12",
-     "stunde": "3",
-     "von": 3,
-     "bis": 3,
-     "fach": "PW",
-     "fachAlt": null,
-     "raum": "D 202",
-     "raumAlt": null,
-     "art": "Vtr. ohne",
-     "lehrer": null,
-     "lehrerAlt": "Hol",
-     "text": "Aufgaben erteilt",
-     "entfall": false
-    },
-    {
-     "id": "20711-31",
+     "id": "20713-36",
      "klassen": [
       "12"
      ],
@@ -1740,11 +1840,53 @@
      "art": "Entfall",
      "lehrer": null,
      "lehrerAlt": "Msf",
-     "text": null,
+     "text": "22.12. 6. Std. A 304 (Eic)",
      "entfall": true
     },
     {
-     "id": "20711-32",
+     "id": "20713-37",
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "pw",
+     "fachAlt": null,
+     "raum": "D 202",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Hst",
+     "text": "Aufgaben erteilt",
+     "entfall": false
+    },
+    {
+     "id": "20713-38",
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "ds",
+     "fachAlt": null,
+     "raum": "A 304",
+     "raumAlt": "A 305",
+     "art": "Raum-Vtr.",
+     "lehrer": "Mlr",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20713-39",
      "klassen": [
       "12"
      ],
@@ -1765,7 +1907,7 @@
      "entfall": true
     },
     {
-     "id": "20711-33",
+     "id": "20713-40",
      "klassen": [
       "12"
      ],
@@ -1788,5 +1930,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-20T22:39:58.961Z"
+ "aktualisiert": "2026-12-21T11:29:58.773Z"
 }
