@@ -1928,7 +1928,665 @@
      "entfall": true
     }
    ]
+  },
+  {
+   "datum": "2026-12-22",
+   "wochentag": "Dienstag",
+   "stand": "2026-12-21T13:32",
+   "betroffen": [
+    "7b",
+    "7c",
+    "7d",
+    "8b",
+    "8c",
+    "8d",
+    "9a",
+    "9c",
+    "10a",
+    "10b",
+    "10c",
+    "10d",
+    "11",
+    "12"
+   ],
+   "postId": 20715,
+   "postTitel": "Dienstag",
+   "postUrl": "https://www.robert-koch-gymnasium.berlin/dienstag-147/",
+   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/2212.png",
+   "veroeffentlicht": "2026-12-21T13:36:40",
+   "eintraege": [
+    {
+     "id": "20715-0",
+     "klassen": [
+      "1"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "1",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "De",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Ber",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-1",
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "De",
+     "fachAlt": "E",
+     "raum": "A 105",
+     "raumAlt": "A 205",
+     "art": "Betreuung",
+     "lehrer": "Smt",
+     "lehrerAlt": "Kre",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-2",
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 205",
+     "raumAlt": "A 105",
+     "art": "Betreuung",
+     "lehrer": "Kre",
+     "lehrerAlt": "Smt",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-3",
+     "klassen": [
+      "7c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "7c (F/T)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "De",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Swt",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-4",
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "S De",
+     "fachAlt": null,
+     "raum": "A 206",
+     "raumAlt": null,
+     "art": "Lehrertausch",
+     "lehrer": "Kre",
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-5",
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "Sp",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-6",
+     "klassen": [
+      "7d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7d (S)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Sp",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-7",
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "1-3",
+     "von": 1,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": null,
+     "raum": "A 012a",
+     "raumAlt": null,
+     "art": "Veranst.",
+     "lehrer": "Sln",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-8",
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Et",
+     "fachAlt": "ITG",
+     "raum": null,
+     "raumAlt": "O 201, O 208",
+     "art": "Verlegung",
+     "lehrer": "Mtn",
+     "lehrerAlt": "Swt",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-9",
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": "De",
+     "fachAlt": null,
+     "raum": "A 303",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Bre",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-10",
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": null,
+     "fachAlt": "De",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Bre",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-11",
+     "klassen": [
+      "8b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8b (S)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": null,
+     "fachAlt": "Et",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Mtn",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-12",
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Ma",
+     "fachAlt": "ITG",
+     "raum": "A 106",
+     "raumAlt": "O 201",
+     "art": "Vertretung",
+     "lehrer": "Snb",
+     "lehrerAlt": "Swt",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-13",
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "4",
+     "von": 4,
+     "bis": 4,
+     "fach": "Ma",
+     "fachAlt": "ITG",
+     "raum": "A 106",
+     "raumAlt": "O 201",
+     "art": "Vertretung",
+     "lehrer": "Snb",
+     "lehrerAlt": "Hkm",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-14",
+     "klassen": [
+      "8c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8c (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "De",
+     "fachAlt": null,
+     "raum": "A 302",
+     "raumAlt": null,
+     "art": "Lehrertausch",
+     "lehrer": "Smt",
+     "lehrerAlt": "Swt",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-15",
+     "klassen": [
+      "8d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8d (S)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "De",
+     "fachAlt": null,
+     "raum": "A 203",
+     "raumAlt": null,
+     "art": "Lehrertausch",
+     "lehrer": "Sbt",
+     "lehrerAlt": "Smi",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-16",
+     "klassen": [
+      "8d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8d (S)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 205",
+     "raumAlt": "A 203",
+     "art": "Betreuung",
+     "lehrer": "Kro",
+     "lehrerAlt": "Smi",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-17",
+     "klassen": [
+      "8d"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "8d (S)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": "E",
+     "fachAlt": "De",
+     "raum": "A 205",
+     "raumAlt": "A 203",
+     "art": "Betreuung",
+     "lehrer": "Kro",
+     "lehrerAlt": "Smi",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-18",
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "Ma",
+     "fachAlt": null,
+     "raum": "A 107",
+     "raumAlt": "A 012a",
+     "art": "Raum-Vtr.",
+     "lehrer": "Tyr",
+     "lehrerAlt": null,
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-19",
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": null,
+     "fachAlt": "PB",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Tyr",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-20",
+     "klassen": [
+      "9a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9a (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "PB",
+     "fachAlt": null,
+     "raum": "A 201",
+     "raumAlt": null,
+     "art": "Klausur",
+     "lehrer": "Tyr",
+     "lehrerAlt": null,
+     "text": "Mathe - Klassenarbeit",
+     "entfall": false
+    },
+    {
+     "id": "20715-21",
+     "klassen": [
+      "9c"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9c (F/T)",
+     "stunde": "5",
+     "von": 5,
+     "bis": 5,
+     "fach": "E",
+     "fachAlt": null,
+     "raum": "A 204",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "Wiß",
+     "lehrerAlt": "Sbt",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-22",
+     "klassen": [
+      "10b"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": true,
+     "klasseRaw": "10b (S/T)",
+     "stunde": "6-7",
+     "von": 6,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Witg",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hkm",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-23",
+     "klassen": [
+      "10d"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "10d (S/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "S De",
+     "fachAlt": null,
+     "raum": "A 211",
+     "raumAlt": null,
+     "art": "Vertretung",
+     "lehrer": "Uzu",
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20715-24",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "1-2",
+     "von": 1,
+     "bis": 2,
+     "fach": null,
+     "fachAlt": "ma",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hkm",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-25",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "1-2",
+     "von": 1,
+     "bis": 2,
+     "fach": "en",
+     "fachAlt": null,
+     "raum": "O 203",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Smi",
+     "text": "Aufgaben erteilt",
+     "entfall": false
+    },
+    {
+     "id": "20715-26",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "6-7",
+     "von": 6,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "pl",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Msf",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-27",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "8",
+     "von": 8,
+     "bis": 8,
+     "fach": null,
+     "fachAlt": "sp",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-28",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "9",
+     "von": 9,
+     "bis": 9,
+     "fach": null,
+     "fachAlt": "D",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Hol",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20715-29",
+     "klassen": [
+      "12"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "12",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "de",
+     "fachAlt": null,
+     "raum": "A 304",
+     "raumAlt": null,
+     "art": "Veranst.",
+     "lehrer": "Eic",
+     "lehrerAlt": null,
+     "text": "GK De (ehem. Msf)",
+     "entfall": false
+    }
+   ]
   }
  ],
- "aktualisiert": "2026-12-21T11:29:58.773Z"
+ "aktualisiert": "2026-12-21T13:25:05.161Z"
 }
