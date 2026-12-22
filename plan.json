@@ -46,7 +46,7 @@
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
-     "lehrerAlt": "Doh",
+     "lehrerAlt": "Ber",
      "text": null,
      "entfall": true
     },
@@ -1770,5 +1770,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-22T20:54:37.891Z"
+ "aktualisiert": "2026-12-22T21:09:46.288Z"
 }
