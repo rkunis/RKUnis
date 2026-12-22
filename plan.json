@@ -925,7 +925,7 @@
      "klassen": [],
      "gruppe": null,
      "weitereKlassen": false,
-     "klasseRaw": "1",
+     "klasseRaw": "WK1",
      "stunde": "7",
      "von": 7,
      "bis": 7,
@@ -937,7 +937,8 @@
      "lehrer": null,
      "lehrerAlt": "Ber",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20717-1",
@@ -1206,11 +1207,12 @@
      "fachAlt": null,
      "raum": "A 302",
      "raumAlt": null,
-     "art": "LehrertauschSwt:Smt",
+     "art": "Lehrertausch",
      "lehrer": null,
      "lehrerAlt": null,
      "text": null,
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20717-14",
@@ -1289,12 +1291,13 @@
      "fach": "Ma",
      "fachAlt": null,
      "raum": "A 107",
-     "raumAlt": "A012a2",
+     "raumAlt": "A 012a",
      "art": "Raum-Vtr.",
      "lehrer": "Tyr",
      "lehrerAlt": null,
      "text": null,
-     "entfall": false
+     "entfall": false,
+     "korrigiert": true
     },
     {
      "id": "20717-18",
@@ -1460,9 +1463,10 @@
      "raumAlt": null,
      "art": "Entfall",
      "lehrer": null,
-     "lehrerAlt": "Möf",
+     "lehrerAlt": "Msf",
      "text": null,
-     "entfall": true
+     "entfall": true,
+     "korrigiert": true
     },
     {
      "id": "20717-26",
@@ -1509,5 +1513,5 @@
    ]
   }
  ],
- "aktualisiert": "2026-12-22T06:24:27.876Z"
+ "aktualisiert": "2026-12-22T06:28:43.003Z"
 }
