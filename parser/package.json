@@ -6,6 +6,7 @@
   "description": "Liest die Vertretungsplan-Bilder des RKG aus und erzeugt plan.json",
   "scripts": {
     "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs",
     "parse": "node src/cli-parse.mjs"
   },
   "engines": {

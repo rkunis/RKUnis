@@ -5,8 +5,11 @@
 # und startet danach diesen Workflow (workflow_dispatch), damit die Korrektur bei allen ankommt.
 # status.json (Wartung, Hinweis) wird mit der Website veröffentlicht (rkunis.de/status.json).
 #
-# Läuft automatisch (Zeiten in UTC, Berlin = UTC+1 im Winter, UTC+2 im Sommer)
-# und von Hand über Actions -> Vertretungsplan -> Run workflow.
+# Gestartet wird er von cron-job.org (pünktlich, workflow_dispatch mit quelle=wecker).
+# Der Zeitplan unten ist nur Reserve, GitHub lässt davon viele Läufe aus
+# (Zeiten in UTC, Berlin = UTC+1 im Winter, UTC+2 im Sommer).
+# In den Ferien läuft er nur einmal am Tag um 15 Uhr: parser/src/ferien.mjs.
+# Außerdem von Hand über Actions -> Vertretungsplan -> Run workflow.
 name: Vertretungsplan
 
 on:
@@ -16,6 +19,10 @@ on:
     # Sonst tagsüber alle 15 Minuten (auch am Wochenende, für den Plan von Montag)
     - cron: '*/15 7-20 * * *'
   workflow_dispatch:
+    inputs:
+      quelle:
+        description: 'hand = läuft immer, wecker = in den Ferien nur um 15 Uhr'
+        default: hand
   push:
     branches: [main]
     paths: ['parser/**', '.github/workflows/plan.yml']
@@ -30,7 +37,21 @@ permissions:
   id-token: write
 
 jobs:
+  ferien:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      laufen: ${{ steps.f.outputs.laufen }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: f
+        env:
+          AUSLOESER: ${{ inputs.quelle || github.event_name }}
+        run: node parser/src/ferien.mjs "$AUSLOESER"
+
   update:
+    needs: ferien
+    if: needs.ferien.outputs.laufen == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
