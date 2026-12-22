@@ -21,7 +21,7 @@ import { Vocab, klassenAus, normalizeRow, parseHeader, pruefFelder, setzeGelernt
 const SITE = 'https://www.robert-koch-gymnasium.berlin';
 const CATEGORY = 3486; // Kategorie "Vertretungen"
 const POSTS = 30;
-const PARSER_VERSION = 8; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
+const PARSER_VERSION = 9; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
 
 const outDir = path.resolve(process.argv[2] ?? 'out');
 await fs.mkdir(outDir, { recursive: true });

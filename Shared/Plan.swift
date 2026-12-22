@@ -128,7 +128,7 @@ extension Plan {
         return kommend.first ?? tage.last
     }
 
-    /// Alle Klassen, die im Plan vorkommen, sortiert (7a … 10d, 11, 12).
+    /// Alle Klassen, die im Plan vorkommen, sortiert (7a … 10d, 11, 12, WK1).
     var klassen: [String] {
         var s = Set<String>()
         for t in tage {
@@ -157,15 +157,17 @@ enum Klassen {
     static let bekannt: [String] = {
         var k: [String] = []
         for stufe in 7...10 { for b in ["a", "b", "c", "d", "e"] { k.append("\(stufe)\(b)") } }
-        return k + ["11", "12"]
+        return k + ["11", "12", "WK1"]
     }()
 
-    static func stufe(_ k: String) -> Int { Int(k.prefix { $0.isNumber }) ?? 0 }
-    /// Nur echte Klassen (7a–10e, 11, 12); "1" oder "05" sind Lesefehler.
+    /// Willkommensklassen (WK1) haben keinen Jahrgang und stehen hinter der Oberstufe.
+    static let wkStufe = 99
+    static func stufe(_ k: String) -> Int { k.hasPrefix("WK") ? wkStufe : Int(k.prefix { $0.isNumber }) ?? 0 }
+    /// Nur echte Klassen (7a–10e, 11, 12, WK1); "1" oder "05" sind Lesefehler.
     static func gueltig(_ k: String) -> Bool {
-        k.range(of: "^(([7-9]|10)[a-e]|11|12)$", options: .regularExpression) != nil
+        k.range(of: "^(([7-9]|10)[a-e]|11|12|WK[0-9])$", options: .regularExpression) != nil
     }
-    static func istOberstufe(_ k: String) -> Bool { stufe(k) >= 11 }
+    static func istOberstufe(_ k: String) -> Bool { (11...12).contains(stufe(k)) }
 
     static func sortiert(_ k: [String]) -> [String] {
         k.sorted { a, b in

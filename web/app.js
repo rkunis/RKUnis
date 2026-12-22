@@ -73,10 +73,12 @@ function standardTag(plan) {
 }
 
 // ---------- Klassen und Filter ----------
-const stufe = (k) => parseInt(k, 10) || 0;
-const istOberstufe = (k) => stufe(k) >= 11;
+// Willkommensklassen (WK1) haben keinen Jahrgang und stehen hinter der Oberstufe.
+const WK_STUFE = 99;
+const stufe = (k) => (/^WK\d$/.test(k) ? WK_STUFE : parseInt(k, 10) || 0);
+const istOberstufe = (k) => stufe(k) === 11 || stufe(k) === 12;
 const sortiereKlassen = (l) => [...l].sort((a, b) => stufe(a) - stufe(b) || a.localeCompare(b));
-const BEKANNT = [7, 8, 9, 10].flatMap((s) => ['a', 'b', 'c', 'd', 'e'].map((b) => `${s}${b}`)).concat(['11', '12']);
+const BEKANNT = [7, 8, 9, 10].flatMap((s) => ['a', 'b', 'c', 'd', 'e'].map((b) => `${s}${b}`)).concat(['11', '12', 'WK1']);
 
 function klassenImPlan(plan) {
   const s = new Set();
@@ -85,7 +87,7 @@ function klassenImPlan(plan) {
     t.eintraege.forEach((e) => e.klassen.forEach((k) => s.add(k)));
   }
   // nur echte Klassen; "1" oder "05" sind Lesefehler
-  return [...s].filter((k) => /^(([7-9]|10)[a-e]|11|12)$/.test(k));
+  return [...s].filter((k) => /^(([7-9]|10)[a-e]|11|12|WK\d)$/.test(k));
 }
 
 function kurseImPlan(plan, jahrgang) {
@@ -423,11 +425,11 @@ function renderAlle(tag) {
 function klassenGitter(gewaehlt) {
   const alle = sortiereKlassen([...new Set([...BEKANNT, ...klassenImPlan(zustand.plan)])]);
   const stufen = new Map();
-  for (const k of alle) { const s = Math.min(stufe(k), 11); if (s) { if (!stufen.has(s)) stufen.set(s, []); stufen.get(s).push(k); } }
+  for (const k of alle) { const s = istOberstufe(k) ? 11 : stufe(k); if (s) { if (!stufen.has(s)) stufen.set(s, []); stufen.get(s).push(k); } }
   let html = '<div class="stufen">';
   for (const [s, ks] of [...stufen].sort((x, y) => x[0] - y[0])) {
-    const ober = s >= 11;
-    html += `<section class="stufe${ober ? ' ober' : ''}"><h3>${ober ? 'Oberstufe' : `Klasse ${s}`}</h3><div class="klassen">`;
+    const ober = s === 11;
+    html += `<section class="stufe${ober ? ' ober' : ''}"><h3>${ober ? 'Oberstufe' : s === WK_STUFE ? 'Willkommensklasse' : `Klasse ${s}`}</h3><div class="klassen">`;
     html += ks.map((k) => `<button class="klasse" type="button" data-klasse="${esc(k)}" aria-pressed="${k === gewaehlt}"
       aria-label="${ober ? 'Jahrgang' : 'Klasse'} ${esc(k)}">${esc(k)}${ober ? '<small>Jahrgang</small>' : ''}</button>`).join('');
     html += '</div></section>';

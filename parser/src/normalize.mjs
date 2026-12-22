@@ -56,7 +56,7 @@ const ZIFFER = { D: '2', Z: '2', O: '0', S: '5', I: '1', l: '1', B: '8' };
 const RAUM_KORREKTUR = { Lobock: 'Lobeck' };
 const korrigiert = (t) => LEHRER_KORREKTUR[t] ?? t;
 // Vom Admin bestätigte Kürzel, die selten vorkommen (z. B. "Dog").
-const BEKANNT = { lehrer: new Set(), fach: new Set() };
+const BEKANNT = { lehrer: new Set(), fach: new Set(['DaF']) };
 
 /**
  * Was der Admin in der App gelernt hat (korrekturen.json): feste Ersetzungen und bestätigte Kürzel.
@@ -242,12 +242,12 @@ function oldNew(parts) {
   return [alt, neu];
 }
 
-// Nur echte Klassen der Schule; "1" oder "05" sind Lesefehler und landen in der Prüfliste.
-const KLASSE_GUELTIG = /^(([7-9]|10)[a-e]|11|12)$/;
+// Nur echte Klassen der Schule (WK1 = Willkommensklasse); "1" oder "05" sind Lesefehler und landen in der Prüfliste.
+const KLASSE_GUELTIG = /^(([7-9]|10)[a-e]|11|12|WK\d)$/;
 
 /** Klassen und Gruppe aus dem Klassenfeld: "10a (F/T)" -> ["10a"], "F/T". */
 export function klassenAus(klasseRaw) {
-  const klassen = [...klasseRaw.matchAll(/(?:^|[\s,])(\d{1,2}[a-z]?)(?=[\s(,]|$)/g)].map((m) => m[1])
+  const klassen = [...klasseRaw.matchAll(/(?:^|[\s,])(\d{1,2}[a-z]?|WK\d)(?=[\s(,]|$)/g)].map((m) => m[1])
     .filter((k) => KLASSE_GUELTIG.test(k));
   const gm = klasseRaw.match(/\(([^)]*)\)/);
   let gruppe = gm ? gm[1].replace(/[^A-Z/]/g, '') : '';
@@ -337,7 +337,7 @@ export function parseHeader(topText, fallbackYear) {
   }
   const bm = all.match(/Betroffene Klassen:?\s*(.*)/);
   const betroffen = bm
-    ? bm[1].split(/[,\s]+/).map((s) => s.replace(/^3([a-z])$/, '8$1')).filter((s) => /^\d{1,2}[a-z]?$/.test(s))
+    ? bm[1].split(/[,\s]+/).map((s) => s.replace(/^3([a-z])$/, '8$1')).filter((s) => /^(\d{1,2}[a-z]?|WK\d)$/.test(s))
     : [];
   return { datum, wochentag, stand, betroffen };
 }

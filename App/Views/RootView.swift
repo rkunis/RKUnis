@@ -132,16 +132,16 @@ struct KlassenGitter: View {
 
     private var stufen: [(Int, [String])] {
         let alle = Set(Klassen.bekannt).union(store.plan?.klassen ?? [])
-        let gruppen = Dictionary(grouping: alle) { min(Klassen.stufe($0), 11) } // 11 und 12 = Oberstufe
+        let gruppen = Dictionary(grouping: alle) { Klassen.istOberstufe($0) ? 11 : Klassen.stufe($0) } // 11 und 12 = Oberstufe
         return gruppen.keys.sorted().filter { $0 > 0 }.map { ($0, Klassen.sortiert(gruppen[$0]!)) }
     }
 
     var body: some View {
         VStack(spacing: 12) {
             ForEach(stufen, id: \.0) { stufe, klassen in
-                let ober = stufe >= 11
+                let ober = stufe == 11
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(ober ? "Oberstufe" : "Klasse \(stufe)")
+                    Text(ober ? "Oberstufe" : stufe == Klassen.wkStufe ? "Willkommensklasse" : "Klasse \(stufe)")
                         .font(.footnote.weight(.semibold))
                         .textCase(.uppercase)
                         .foregroundStyle(.secondary)

@@ -21,11 +21,11 @@ const WHITELIST =
 
 // Zeichenauswahl für die Zweitlesung einzelner Zellen
 const CELL_WHITELIST = {
-  klasse: '0123456789abcdeFST()/,. ',
+  klasse: '0123456789abcdeFSTWK()/,. ',
   stunde: '0123456789- ',
   fach: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöü0123456789',
 };
-const KLASSE_OK = /^\d{1,2}[a-e]?\s?(\([FST/]{1,5}\))?(,\s*\d{1,2}[a-e]?\s?(\([FST/]{1,5}\))?)*[,.]?$/;
+const KLASSE_OK = /^WK\d$|^\d{1,2}[a-e]?\s?(\([FST/]{1,5}\))?(,\s*\d{1,2}[a-e]?\s?(\([FST/]{1,5}\))?)*[,.]?$/;
 const STUNDE_OK = /^(\d{1,2}(\s*-\s*\d{1,2})?)?$/;
 const cellText = (parts) => parts.map((p) => p.t).join(' ').replace(/\s+/g, ' ').trim();
 const mittel = (parts) => (parts.length ? parts.reduce((a, p) => a + p.c, 0) / parts.length : 0);
@@ -380,7 +380,9 @@ export async function parseImage(input, worker) {
     }
     // Ganz durchgestrichenes Fach (z. B. Kurs bei Entfall): Das Wegwischen der Linie beschädigt
     // kleine Buchstaben. Darum mit und ohne Linie neu lesen und das sicherere Ergebnis nehmen.
-    if (cells.fach.length && cells.fach.every((p) => p.s) && !cells.fach.some((p) => p.f)) {
+    // Ein sicher gelesenes "DaF" bleibt, die Zweitlesung schneidet es zu "Da" ab.
+    if (cells.fach.length && cells.fach.every((p) => p.s) &&
+        !cells.fach.some((p) => p.f || (GANZE_FAECHER.has(p.t) && p.c >= 80))) {
       const ohne = await readCell(b, 'fach');
       const kandidaten = [...ohne, ...await readCell(b, 'fach', origImg)]
         .filter((p) => p.c >= 50 && /^[A-Za-zÄÖÜäöü]{1,6}\d?$/.test(p.t));
@@ -415,8 +417,11 @@ const GLUED_RE = {
   fach: /^([A-ZÄÖÜ][a-zäöüß]{1,3})([A-ZÄÖÜ][a-zäöüß]{0,3})$/,
   lehrer: /^([A-ZÄÖÜ][a-zäöüß]{2,3})([A-ZÄÖÜ][a-zäöüß]{2,3})$/,
 };
+// Fächer, die wie zwei zusammengeklebte aussehen: DaF = Deutsch als Fremdsprache (Klasse WK1).
+const GANZE_FAECHER = new Set(['DaF']);
 function splitWord(w, col) {
   const text = w.text.trim().replace(/^[^>;:+_|\-]+$/, (t) => {
+    if (GANZE_FAECHER.has(t)) return t;
     const m = GLUED_RE[col] && t.match(GLUED_RE[col]);
     return m ? `${m[1]}>${m[2]}` : t;
   });
