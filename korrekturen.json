@@ -10,6 +10,7 @@
       "Ber",
       "Bfd",
       "Hkm",
+      "Msf",
       "Sdl",
       "Wiß"
     ]
@@ -65,35 +66,45 @@
       },
       "zeit" : "2026-12-21T13:31:10Z"
     },
-    "20715-0" : {
+    "20717-0" : {
       "vorher" : {
         "klasse" : "1",
         "stunde" : "7"
       },
       "werte" : {
-
+        "klasse" : "WK1"
       },
-      "zeit" : "2026-12-21T13:32:52Z"
+      "zeit" : "2026-12-22T06:27:13Z"
     },
-    "20715-22" : {
+    "20717-13" : {
       "vorher" : {
-        "klasse" : "10b (S\/T)",
+        "klasse" : "8c (F\/T)",
+        "stunde" : "5"
+      },
+      "werte" : {
+        "art" : "Lehrertausch"
+      },
+      "zeit" : "2026-12-22T06:27:32Z"
+    },
+    "20717-17" : {
+      "vorher" : {
+        "klasse" : "9a (F\/T)",
+        "stunde" : "2"
+      },
+      "werte" : {
+        "raumAlt" : "A 012a"
+      },
+      "zeit" : "2026-12-22T06:27:45Z"
+    },
+    "20717-25" : {
+      "vorher" : {
+        "klasse" : "11",
         "stunde" : "6-7"
       },
       "werte" : {
-
+        "lehrerAlt" : "Msf"
       },
-      "zeit" : "2026-12-21T13:33:00Z"
-    },
-    "20715-28" : {
-      "vorher" : {
-        "klasse" : "11",
-        "stunde" : "9"
-      },
-      "werte" : {
-        "fachAlt" : "sp"
-      },
-      "zeit" : "2026-12-21T13:33:22Z"
+      "zeit" : "2026-12-22T06:28:02Z"
     }
   },
   "fach" : {
@@ -103,6 +114,7 @@
   "lehrer" : {
     "Bor" : "DaF",
     "Ilkcm" : "Hkm",
+    "Möf" : "Msf",
     "Sal" : "Sdl",
     "WIiß" : "Wiß",
     "Wi" : "Wiß"
