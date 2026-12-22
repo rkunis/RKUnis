@@ -1511,7 +1511,257 @@
      "entfall": false
     }
    ]
+  },
+  {
+   "datum": "2027-01-04",
+   "wochentag": "Montag",
+   "stand": "2026-12-22T10:43",
+   "betroffen": [
+    "7b",
+    "7e",
+    "8a",
+    "9d",
+    "11"
+   ],
+   "postId": 20719,
+   "postTitel": "Montag 04.01.2027",
+   "postUrl": "https://www.robert-koch-gymnasium.berlin/montag-04-01-2027/",
+   "bildUrl": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/0401.png",
+   "veroeffentlicht": "2026-12-22T10:45:49",
+   "eintraege": [
+    {
+     "id": "20719-0",
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "S",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Lhk",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20719-1",
+     "klassen": [
+      "7b"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7b (S)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "S",
+     "fachAlt": "E",
+     "raum": "A 105",
+     "raumAlt": null,
+     "art": "Verlegung",
+     "lehrer": "Lhk",
+     "lehrerAlt": "Kre",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20719-2",
+     "klassen": [
+      "7e"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7e (S)",
+     "stunde": "6",
+     "von": 6,
+     "bis": 6,
+     "fach": "Mu",
+     "fachAlt": "Ku",
+     "raum": "O 308",
+     "raumAlt": "O 008",
+     "art": "Verlegung",
+     "lehrer": "San",
+     "lehrerAlt": "Swz",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20719-3",
+     "klassen": [
+      "7e"
+     ],
+     "gruppe": "S",
+     "weitereKlassen": false,
+     "klasseRaw": "7e (S)",
+     "stunde": "7",
+     "von": 7,
+     "bis": 7,
+     "fach": null,
+     "fachAlt": "Ku",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Swz",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20719-4",
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Ma",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Sln",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20719-5",
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": null,
+     "fachAlt": "Ku",
+     "raum": null,
+     "raumAlt": "O 008",
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Swz",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20719-6",
+     "klassen": [
+      "8a"
+     ],
+     "gruppe": "F/T",
+     "weitereKlassen": false,
+     "klasseRaw": "8a (F/T)",
+     "stunde": "3",
+     "von": 3,
+     "bis": 3,
+     "fach": "Ma",
+     "fachAlt": "Ku",
+     "raum": "A 103",
+     "raumAlt": "O 008",
+     "art": "Verlegung",
+     "lehrer": "Sln",
+     "lehrerAlt": "Swz",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20719-7",
+     "klassen": [
+      "9d"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9d (S/T)",
+     "stunde": "1",
+     "von": 1,
+     "bis": 1,
+     "fach": null,
+     "fachAlt": "Sp",
+     "raum": null,
+     "raumAlt": null,
+     "art": "Entfall",
+     "lehrer": null,
+     "lehrerAlt": "Kch",
+     "text": null,
+     "entfall": true
+    },
+    {
+     "id": "20719-8",
+     "klassen": [
+      "9d"
+     ],
+     "gruppe": "S/T",
+     "weitereKlassen": false,
+     "klasseRaw": "9d (S/T)",
+     "stunde": "2",
+     "von": 2,
+     "bis": 2,
+     "fach": "Sp",
+     "fachAlt": "E",
+     "raum": "TH2",
+     "raumAlt": "A 304",
+     "art": "Verlegung",
+     "lehrer": "Kch",
+     "lehrerAlt": "Kre",
+     "text": null,
+     "entfall": false
+    },
+    {
+     "id": "20719-9",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": "yb",
+     "fachAlt": null,
+     "raum": "O 208, O 201",
+     "raumAlt": null,
+     "art": "Vtr. ohne",
+     "lehrer": null,
+     "lehrerAlt": "Kre",
+     "text": "Aufgaben",
+     "entfall": false
+    },
+    {
+     "id": "20719-10",
+     "klassen": [
+      "11"
+     ],
+     "gruppe": null,
+     "weitereKlassen": false,
+     "klasseRaw": "11",
+     "stunde": "4-5",
+     "von": 4,
+     "bis": 5,
+     "fach": "kp",
+     "fachAlt": null,
+     "raum": "O 008",
+     "raumAlt": null,
+     "art": "Betreuung",
+     "lehrer": "Mtn",
+     "lehrerAlt": "Swz",
+     "text": null,
+     "entfall": false
+    }
+   ]
   }
  ],
- "aktualisiert": "2026-12-22T06:28:43.003Z"
+ "aktualisiert": "2026-12-22T10:10:21.904Z"
 }

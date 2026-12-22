@@ -1,2438 +1,4 @@
 {
- "20645": {
-  "version": 8,
-  "postId": 20645,
-  "title": "Dienstag",
-  "link": "https://www.robert-koch-gymnasium.berlin/dienstag-145/",
-  "date": "2026-12-07T12:59:05",
-  "modified": "2026-12-07T12:59:53",
-  "image": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/0812.png",
-  "topText": [
-   "Robert-Koch-Gymnasium Schuljahr 2026/2027 Untis 2027",
-   "D-10967, Dieffenbachstr. 60 1. Halbjahr 7.12.2026 12:57",
-   "Vertretungen 8.12. / Dienstag",
-   "Betroffene Klassen: WK1, 7a, 7b, 7d, 8a, 8c, 8d, 9a, 9b, 9c, 9d, 10a, 10c, 10d, 11, 12"
-  ],
-  "rows": [
-   {
-    "klasse": [
-     {
-      "t": "7a",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "RKG",
-      "s": true,
-      "c": 92
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kro",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "text": [],
-    "y": [
-     307,
-     339
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7a",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "stunde": [
-     {
-      "t": "2",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "T",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Yük",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [],
-    "y": [
-     344,
-     377
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7a",
-      "s": false,
-      "c": 89
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "3",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "E",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 95
-     },
-     {
-      "t": "101",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Klausur",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kro",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "text": [
-     {
-      "t": "Vokabeltest",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "Englisch",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     381,
-     415
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7a",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "stunde": [
-     {
-      "t": "3",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "E",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kro",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [],
-    "y": [
-     414,
-     446
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7b",
-      "s": false,
-      "c": 89
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 97
-     }
-    ],
-    "fach": [
-     {
-      "t": "E",
-      "s": true,
-      "c": 90
-     },
-     {
-      "t": "De",
-      "s": false,
-      "c": 17
-     }
-    ],
-    "raum": [
-     {
-      "t": "A205",
-      "s": true,
-      "c": 92
-     },
-     {
-      "t": "A105",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 72
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kre",
-      "s": true,
-      "c": 65
-     },
-     {
-      "t": "Smt",
-      "s": false,
-      "c": 65
-     }
-    ],
-    "text": [],
-    "y": [
-     452,
-     484
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7b",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "stunde": [
-     {
-      "t": "5",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "E",
-      "s": true,
-      "c": 90
-     },
-     {
-      "t": "De",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "raum": [
-     {
-      "t": "A205",
-      "s": true,
-      "c": 54
-     },
-     {
-      "t": "A105",
-      "s": false,
-      "c": 10
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 50
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kre",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Smt",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     489,
-     520
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7d",
-      "s": false,
-      "c": 85
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 85
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "S",
-      "s": false,
-      "c": 89
-     },
-     {
-      "t": "Ma",
-      "s": false,
-      "c": 70
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 94
-     },
-     {
-      "t": "206",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Vertretung",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hol",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Snb",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     526,
-     558
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7d",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "Sp",
-      "s": true,
-      "c": 75
-     },
-     {
-      "t": "E",
-      "s": false,
-      "c": 60
-     }
-    ],
-    "raum": [
-     {
-      "t": "TH3",
-      "s": true,
-      "c": 26
-     },
-     {
-      "t": "A",
-      "s": false,
-      "c": 26
-     },
-     {
-      "t": "202",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Statt-",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hol",
-      "s": true,
-      "c": 32
-     },
-     {
-      "t": "Mtn",
-      "s": false,
-      "c": 32
-     }
-    ],
-    "text": [],
-    "y": [
-     563,
-     596
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "7d",
-      "s": false,
-      "c": 87
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 87
-     }
-    ],
-    "stunde": [
-     {
-      "t": "7",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "Sp",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hol",
-      "s": true,
-      "c": 96
-     }
-    ],
-    "text": [],
-    "y": [
-     600,
-     633
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8a",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "F",
-      "s": true,
-      "c": 23
-     },
-     {
-      "t": "Ma",
-      "s": false,
-      "c": 23
-     }
-    ],
-    "raum": [
-     {
-      "t": "A311",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Vertretung",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hst",
-      "s": true,
-      "c": 43
-     },
-     {
-      "t": "Tyr",
-      "s": false,
-      "c": 43
-     }
-    ],
-    "text": [],
-    "y": [
-     637,
-     669
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8a",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "5",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "F",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "raum": [
-     {
-      "t": "A311",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "A207",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 36
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hst",
-      "s": true,
-      "c": 78
-     },
-     {
-      "t": "Uzu",
-      "s": false,
-      "c": 78
-     }
-    ],
-    "text": [
-     {
-      "t": "ganze",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "Klasse",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     674,
-     707
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8b",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "S",
-      "s": false,
-      "c": 87
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "103",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "art": [
-     {
-      "t": "Veranst.",
-      "s": false,
-      "c": 86
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Clih",
-      "s": false,
-      "c": 42
-     }
-    ],
-    "text": [
-     {
-      "t": "UB",
-      "s": false,
-      "c": 82
-     }
-    ],
-    "y": [
-     711,
-     744
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8c",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "PB",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "201",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "art": [
-     {
-      "t": "Klausur",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Ngu",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "text": [
-     {
-      "t": "LEK",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "pB",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "y": [
-     749,
-     782
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8c",
-      "s": false,
-      "c": 88
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "fach": [
-     {
-      "t": "PB",
-      "s": true,
-      "c": 94
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Ngu",
-      "s": true,
-      "c": 92
-     }
-    ],
-    "text": [],
-    "y": [
-     782,
-     814
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8d",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "Geo",
-      "s": true,
-      "c": 96
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Ank",
-      "s": true,
-      "c": 93
-     }
-    ],
-    "text": [],
-    "y": [
-     819,
-     852
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8d",
-      "s": false,
-      "c": 88
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 97
-     }
-    ],
-    "fach": [
-     {
-      "t": "Geo",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 94
-     },
-     {
-      "t": "203",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Klausur",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Ank",
-      "s": false,
-      "c": 93
-     }
-    ],
-    "text": [
-     {
-      "t": "LEK",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "Geo",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     852,
-     884
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8d",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "stunde": [
-     {
-      "t": "5",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "De",
-      "s": true,
-      "c": 90
-     },
-     {
-      "t": "E",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 95
-     },
-     {
-      "t": "203",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Vertretung",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Smi",
-      "s": true,
-      "c": 76
-     },
-     {
-      "t": "Doh",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     889,
-     922
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8d",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "De",
-      "s": true,
-      "c": 91
-     },
-     {
-      "t": "E",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "raum": [
-     {
-      "t": "A203",
-      "s": true,
-      "c": 90
-     },
-     {
-      "t": "A205",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Smi",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Kro",
-      "s": false,
-      "c": 3
-     }
-    ],
-    "text": [],
-    "y": [
-     926,
-     959
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "8d",
-      "s": false,
-      "c": 85
-     },
-     {
-      "t": "(S)",
-      "s": false,
-      "c": 85
-     }
-    ],
-    "stunde": [
-     {
-      "t": "7",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "De",
-      "s": true,
-      "c": 74
-     },
-     {
-      "t": "E",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "raum": [
-     {
-      "t": "A203",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "A205",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 59
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Smi",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Kro",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     963,
-     995
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "9a",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "(F/T),",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "fach": [
-     {
-      "t": "FE",
-      "s": false,
-      "c": 66
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hst",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "text": [],
-    "y": [
-     1000,
-     1033
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "9a",
-      "s": false,
-      "c": 80
-     },
-     {
-      "t": "(F/T),",
-      "s": false,
-      "c": 80
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "fach": [
-     {
-      "t": "Wnawi",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "209",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Gry",
-      "s": true,
-      "c": 91
-     },
-     {
-      "t": "Bre",
-      "s": false,
-      "c": 42
-     }
-    ],
-    "text": [],
-    "y": [
-     1037,
-     1069
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "9a",
-      "s": false,
-      "c": 85
-     },
-     {
-      "t": "(F/T),",
-      "s": false,
-      "c": 85
-     }
-    ],
-    "stunde": [
-     {
-      "t": "7",
-      "s": false,
-      "c": 73
-     }
-    ],
-    "fach": [
-     {
-      "t": "Wnawi",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 93
-     },
-     {
-      "t": "209",
-      "s": false,
-      "c": 93
-     }
-    ],
-    "art": [
-     {
-      "t": "Betreuung",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Gry",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Bre",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     1074,
-     1106
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "9c",
-      "s": false,
-      "c": 89
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "stunde": [
-     {
-      "t": "8-9",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "Ku",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Veranst.",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Ndl",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "text": [
-     {
-      "t": "Exkursion",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     1112,
-     1144
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "10a",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "stunde": [
-     {
-      "t": "3",
-      "s": false,
-      "c": 19
-     }
-    ],
-    "fach": [
-     {
-      "t": "E",
-      "s": true,
-      "c": 90
-     },
-     {
-      "t": ")Ch",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "raum": [
-     {
-      "t": "A205",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "A",
-      "s": false,
-      "c": 0
-     },
-     {
-      "t": "301a",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Vertretung",
-      "s": false,
-      "c": 82
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kre",
-      "s": true,
-      "c": 27
-     },
-     {
-      "t": "Dog",
-      "s": false,
-      "c": 19
-     }
-    ],
-    "text": [],
-    "y": [
-     1149,
-     1180
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "10c",
-      "s": false,
-      "c": 89
-     },
-     {
-      "t": "(F/T)",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "stunde": [
-     {
-      "t": "2",
-      "s": false,
-      "c": 17
-     }
-    ],
-    "fach": [
-     {
-      "t": "F",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "103",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "art": [
-     {
-      "t": "Vertretung",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hst",
-      "s": true,
-      "c": 0
-     },
-     {
-      "t": "Sbt",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "text": [],
-    "y": [
-     1186,
-     1218
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "10d",
-      "s": false,
-      "c": 92
-     },
-     {
-      "t": "(S/T)",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "stunde": [
-     {
-      "t": "2",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "S",
-      "s": false,
-      "c": 65
-     }
-    ],
-    "raum": [
-     {
-      "t": "A211.",
-      "s": true,
-      "c": 64
-     },
-     {
-      "t": "A",
-      "s": false,
-      "c": 0
-     },
-     {
-      "t": "105",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Statt-",
-      "s": false,
-      "c": 56
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hol",
-      "s": true,
-      "c": 50
-     },
-     {
-      "t": "Lhk",
-      "s": false,
-      "c": 50
-     }
-    ],
-    "text": [],
-    "y": [
-     1223,
-     1257
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "10d",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "(S/T),",
-      "s": false,
-      "c": 88
-     }
-    ],
-    "stunde": [
-     {
-      "t": "2",
-      "s": false,
-      "c": 77
-     }
-    ],
-    "fach": [
-     {
-      "t": "T",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 85
-     },
-     {
-      "t": "102",
-      "s": false,
-      "c": 85
-     }
-    ],
-    "art": [
-     {
-      "t": "Unterricht",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kös",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "text": [
-     {
-      "t": "UB",
-      "s": false,
-      "c": 81
-     }
-    ],
-    "y": [
-     1256,
-     1289
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 93
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "ma",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 95
-     },
-     {
-      "t": "107",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "art": [
-     {
-      "t": "Klausur",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hkm",
-      "s": false,
-      "c": 89
-     }
-    ],
-    "text": [
-     {
-      "t": "KK",
-      "s": false,
-      "c": 95
-     },
-     {
-      "t": "(20",
-      "s": false,
-      "c": 95
-     },
-     {
-      "t": "min.)",
-      "s": false,
-      "c": 91
-     },
-     {
-      "t": "-",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "y": [
-     1293,
-     1326
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "en",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "O",
-      "s": false,
-      "c": 77
-     },
-     {
-      "t": "203",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "art": [
-     {
-      "t": "Vtr.",
-      "s": false,
-      "c": 77
-     },
-     {
-      "t": "ohne",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Smi",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [
-     {
-      "t": "Aufgaben",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "online",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     1326,
-     1359
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "stunde": [
-     {
-      "t": "1",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "ma",
-      "s": true,
-      "c": 94
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hkm",
-      "s": true,
-      "c": 88
-     }
-    ],
-    "text": [],
-    "y": [
-     1359,
-     1388
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "stunde": [
-     {
-      "t": "2",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "fach": [
-     {
-      "t": "en",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "raum": [
-     {
-      "t": "O",
-      "s": false,
-      "c": 77
-     },
-     {
-      "t": "203",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "art": [
-     {
-      "t": "Vir.",
-      "s": false,
-      "c": 86
-     },
-     {
-      "t": "ohne",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Smi",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [
-     {
-      "t": "Aufgaben",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "online",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     1396,
-     1429
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "stunde": [
-     {
-      "t": "3",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "PW",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hst",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [],
-    "y": [
-     1433,
-     1462
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4-5",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "fach": [
-     {
-      "t": "TU",
-      "s": true,
-      "c": 84
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Yük",
-      "s": true,
-      "c": 92
-     }
-    ],
-    "text": [],
-    "y": [
-     1470,
-     1500
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 93
-     }
-    ],
-    "stunde": [
-     {
-      "t": "4",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "CH",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 90
-     },
-     {
-      "t": "301a",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "art": [
-     {
-      "t": "Vtr.",
-      "s": false,
-      "c": 77
-     },
-     {
-      "t": "ohne",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Gry",
-      "s": true,
-      "c": 91
-     }
-    ],
-    "text": [
-     {
-      "t": "Aufgaben",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "im",
-      "s": false,
-      "c": 93
-     },
-     {
-      "t": "Lernraum",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "y": [
-     1503,
-     1536
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "stunde": [
-     {
-      "t": "5",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "CH",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [
-     {
-      "t": "A",
-      "s": false,
-      "c": 87
-     },
-     {
-      "t": "301a",
-      "s": false,
-      "c": 87
-     }
-    ],
-    "art": [
-     {
-      "t": "Vtr.",
-      "s": false,
-      "c": 80
-     },
-     {
-      "t": "ohne",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Gry",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "text": [
-     {
-      "t": "Aufgaben",
-      "s": false,
-      "c": 96
-     },
-     {
-      "t": "im",
-      "s": false,
-      "c": 93
-     },
-     {
-      "t": "Lernraum",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "y": [
-     1541,
-     1574
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "stunde": [
-     {
-      "t": "5-7",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "ge",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Veranst.",
-      "s": false,
-      "c": 90
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Wig",
-      "s": false,
-      "c": 83
-     }
-    ],
-    "text": [
-     {
-      "t": "Exkursion",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "y": [
-     1574,
-     1606
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 94
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6-7",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "fach": [
-     {
-      "t": "mw",
-      "s": false,
-      "c": 45
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Msf",
-      "s": true,
-      "c": 90
-     }
-    ],
-    "text": [],
-    "y": [
-     1611,
-     1642
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "11",
-      "s": false,
-      "c": 95
-     }
-    ],
-    "stunde": [
-     {
-      "t": "8-9",
-      "s": false,
-      "c": 70
-     }
-    ],
-    "fach": [
-     {
-      "t": "sp",
-      "s": true,
-      "c": 55
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 91
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Hol",
-      "s": true,
-      "c": 96
-     }
-    ],
-    "text": [],
-    "y": [
-     1648,
-     1680
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "12",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "stunde": [
-     {
-      "t": "3",
-      "s": false,
-      "c": 97
-     }
-    ],
-    "fach": [
-     {
-      "t": "TU",
-      "s": true,
-      "c": 88
-     }
-    ],
-    "raum": [
-     {
-      "t": "z",
-      "s": false,
-      "c": 0
-     }
-    ],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Yük",
-      "s": true,
-      "c": 92
-     }
-    ],
-    "text": [],
-    "y": [
-     1685,
-     1714
-    ]
-   },
-   {
-    "klasse": [
-     {
-      "t": "12",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "stunde": [
-     {
-      "t": "6-7",
-      "s": false,
-      "c": 96
-     }
-    ],
-    "fach": [
-     {
-      "t": "en",
-      "s": true,
-      "c": 93
-     }
-    ],
-    "raum": [],
-    "art": [
-     {
-      "t": "Entfall",
-      "s": false,
-      "c": 92
-     }
-    ],
-    "lehrer": [
-     {
-      "t": "Kre",
-      "s": true,
-      "c": 92
-     }
-    ],
-    "text": [],
-    "y": [
-     1722,
-     1751
-    ]
-   }
-  ],
-  "srcWidth": 1633,
-  "lineH": 39,
-  "strikeCount": 116,
-  "reread": 20
- },
  "20647": {
   "version": 8,
   "postId": 20647,
@@ -65370,5 +62936,687 @@
   "lineH": 37,
   "strikeCount": 195,
   "reread": 22
+ },
+ "20719": {
+  "version": 8,
+  "postId": 20719,
+  "title": "Montag 04.01.2027",
+  "link": "https://www.robert-koch-gymnasium.berlin/montag-04-01-2027/",
+  "date": "2026-12-22T10:45:49",
+  "modified": "2026-12-22T10:46:49",
+  "image": "https://www.robert-koch-gymnasium.berlin/wp-content/uploads/2026/12/0401.png",
+  "topText": [
+   "Robert-Koch-Gymnasium Schuljahr 2026/2027 Untis 2027",
+   "D-10967, Dieffenbachstr. 60 1. Halbjahr 22.12.2026 10:43",
+   "Vertretungen 4.1. / Montag",
+   "Betroffene Klassen: 7b, 7e, 8a, 9d, 11"
+  ],
+  "rows": [
+   {
+    "klasse": [
+     {
+      "t": "7b",
+      "s": false,
+      "c": 89
+     },
+     {
+      "t": "(S)",
+      "s": false,
+      "c": 89
+     }
+    ],
+    "stunde": [
+     {
+      "t": "1",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ss",
+      "s": false,
+      "c": 61
+     }
+    ],
+    "raum": [],
+    "art": [
+     {
+      "t": "Entfall",
+      "s": false,
+      "c": 90
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Lhk",
+      "s": true,
+      "c": 91
+     }
+    ],
+    "text": [],
+    "y": [
+     240,
+     264
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "7b",
+      "s": false,
+      "c": 91
+     },
+     {
+      "t": "(S)",
+      "s": false,
+      "c": 91
+     }
+    ],
+    "stunde": [
+     {
+      "t": "3",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "E",
+      "s": true,
+      "c": 78
+     },
+     {
+      "t": "S",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "raum": [
+     {
+      "t": "A",
+      "s": false,
+      "c": 95
+     },
+     {
+      "t": "105",
+      "s": false,
+      "c": 95
+     }
+    ],
+    "art": [
+     {
+      "t": "Verlegung",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Kre",
+      "s": true,
+      "c": 89
+     },
+     {
+      "t": "Lhk",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "text": [],
+    "y": [
+     269,
+     293
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "7e",
+      "s": false,
+      "c": 91
+     },
+     {
+      "t": "(S)",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "stunde": [
+     {
+      "t": "6",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ku",
+      "s": true,
+      "c": 85
+     },
+     {
+      "t": "Mu",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "raum": [
+     {
+      "t": "0008",
+      "s": true,
+      "c": 78
+     },
+     {
+      "t": "O308",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "art": [
+     {
+      "t": "Verlegung",
+      "s": false,
+      "c": 91
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Swz",
+      "s": true,
+      "c": 86
+     },
+     {
+      "t": "San",
+      "s": false,
+      "c": 24
+     }
+    ],
+    "text": [],
+    "y": [
+     298,
+     323
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "7e",
+      "s": false,
+      "c": 91
+     },
+     {
+      "t": "(S)",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "stunde": [
+     {
+      "t": "7",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ku",
+      "s": true,
+      "c": 95
+     }
+    ],
+    "raum": [],
+    "art": [
+     {
+      "t": "Entfall",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Swz",
+      "s": true,
+      "c": 88
+     }
+    ],
+    "text": [],
+    "y": [
+     326,
+     352
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "8a",
+      "s": false,
+      "c": 92
+     },
+     {
+      "t": "(F/T)",
+      "s": false,
+      "c": 90
+     }
+    ],
+    "stunde": [
+     {
+      "t": "1",
+      "s": false,
+      "c": 95
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ma",
+      "s": true,
+      "c": 96
+     }
+    ],
+    "raum": [],
+    "art": [
+     {
+      "t": "Entfall",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "sin",
+      "s": true,
+      "c": 65
+     }
+    ],
+    "text": [],
+    "y": [
+     357,
+     381
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "8a",
+      "s": false,
+      "c": 90
+     },
+     {
+      "t": "(F/T)",
+      "s": false,
+      "c": 91
+     }
+    ],
+    "stunde": [
+     {
+      "t": "2",
+      "s": false,
+      "c": 95
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ku",
+      "s": true,
+      "c": 96
+     }
+    ],
+    "raum": [
+     {
+      "t": "0008",
+      "s": true,
+      "c": 77
+     }
+    ],
+    "art": [
+     {
+      "t": "Entfall",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Swz",
+      "s": true,
+      "c": 85
+     }
+    ],
+    "text": [],
+    "y": [
+     386,
+     411
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "8a",
+      "s": false,
+      "c": 92
+     },
+     {
+      "t": "(F/T)",
+      "s": false,
+      "c": 91
+     }
+    ],
+    "stunde": [
+     {
+      "t": "3",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "Ku",
+      "s": true,
+      "c": 80
+     },
+     {
+      "t": "Ma",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "raum": [
+     {
+      "t": "0008",
+      "s": true,
+      "c": 88
+     },
+     {
+      "t": "A103",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "art": [
+     {
+      "t": "Verlegung",
+      "s": false,
+      "c": 90
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Swz",
+      "s": true,
+      "c": 64
+     },
+     {
+      "t": "Sin",
+      "s": false,
+      "c": 26
+     }
+    ],
+    "text": [],
+    "y": [
+     414,
+     440
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "9d",
+      "s": false,
+      "c": 91
+     },
+     {
+      "t": "(S/T)",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "stunde": [
+     {
+      "t": "1",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "Sp",
+      "s": true,
+      "c": 96
+     }
+    ],
+    "raum": [],
+    "art": [
+     {
+      "t": "Entfall",
+      "s": false,
+      "c": 91
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Kch",
+      "s": true,
+      "c": 87
+     }
+    ],
+    "text": [],
+    "y": [
+     444,
+     469
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "9d",
+      "s": false,
+      "c": 89
+     },
+     {
+      "t": "(S/T)",
+      "s": false,
+      "c": 90
+     }
+    ],
+    "stunde": [
+     {
+      "t": "2",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "E",
+      "s": true,
+      "c": 90
+     },
+     {
+      "t": "Sp",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "raum": [
+     {
+      "t": "A",
+      "s": true,
+      "c": 86
+     },
+     {
+      "t": "304",
+      "s": true,
+      "c": 31
+     },
+     {
+      "t": "TH2",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "art": [
+     {
+      "t": "Verlegung",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Kre",
+      "s": true,
+      "c": 86
+     },
+     {
+      "t": "Kch",
+      "s": false,
+      "c": 0
+     }
+    ],
+    "text": [],
+    "y": [
+     474,
+     498
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "11",
+      "s": false,
+      "c": 94
+     }
+    ],
+    "stunde": [
+     {
+      "t": "4-5",
+      "s": false,
+      "c": 92
+     }
+    ],
+    "fach": [
+     {
+      "t": "yb",
+      "s": false,
+      "c": 88
+     }
+    ],
+    "raum": [
+     {
+      "t": "O",
+      "s": false,
+      "c": 84
+     },
+     {
+      "t": "208,",
+      "s": false,
+      "c": 93
+     },
+     {
+      "t": "O",
+      "s": false,
+      "c": 83
+     },
+     {
+      "t": "201",
+      "s": false,
+      "c": 95
+     }
+    ],
+    "art": [
+     {
+      "t": "Vtr.",
+      "s": false,
+      "c": 86
+     },
+     {
+      "t": "ohne",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Kre",
+      "s": true,
+      "c": 93
+     }
+    ],
+    "text": [
+     {
+      "t": "Aufgaben",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "y": [
+     502,
+     527
+    ]
+   },
+   {
+    "klasse": [
+     {
+      "t": "11",
+      "s": false,
+      "c": 94
+     }
+    ],
+    "stunde": [
+     {
+      "t": "4-5",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "fach": [
+     {
+      "t": "kp",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "raum": [
+     {
+      "t": "O",
+      "s": false,
+      "c": 63
+     },
+     {
+      "t": "008",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "art": [
+     {
+      "t": "Betreuung",
+      "s": false,
+      "c": 96
+     }
+    ],
+    "lehrer": [
+     {
+      "t": "Swz.",
+      "s": true,
+      "c": 1
+     },
+     {
+      "t": "Mtn",
+      "s": false,
+      "c": 52
+     }
+    ],
+    "text": [],
+    "y": [
+     529,
+     554
+    ]
+   }
+  ],
+  "srcWidth": 1280,
+  "lineH": 38,
+  "strikeCount": 53,
+  "reread": 8
  }
 }
