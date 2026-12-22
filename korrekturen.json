@@ -3,6 +3,7 @@
     "fach" : [
       "Et",
       "Witg",
+      "kp",
       "sp"
     ],
     "lehrer" : [
@@ -11,6 +12,7 @@
       "Bfd",
       "Hkm",
       "Msf",
+      "San",
       "Sdl",
       "Wiß"
     ]
@@ -105,6 +107,26 @@
         "lehrerAlt" : "Msf"
       },
       "zeit" : "2026-12-22T06:28:02Z"
+    },
+    "20719-10" : {
+      "vorher" : {
+        "klasse" : "11",
+        "stunde" : "4-5"
+      },
+      "werte" : {
+
+      },
+      "zeit" : "2026-12-22T10:12:48Z"
+    },
+    "20719-2" : {
+      "vorher" : {
+        "klasse" : "7e (S)",
+        "stunde" : "6"
+      },
+      "werte" : {
+
+      },
+      "zeit" : "2026-12-22T10:12:36Z"
     }
   },
   "fach" : {
