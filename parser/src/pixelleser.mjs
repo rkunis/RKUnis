@@ -440,7 +440,9 @@ function suche(c, satz, zeichen, starts, xEnde, weit) {
     if (b >= nE) return;
     const a = eimer[b] ??= [];
     const i = a.findIndex((o) => o.text === z.text && o.st === z.st && o.base === z.base);
-    if (i >= 0) { if (a[i].kosten <= z.kosten) return; a.splice(i, 1); }
+    // Gleicher Text an fast gleicher Stelle: Der Rand des letzten Zeichens ist noch nicht abgerechnet und muss
+    // mitzählen, sonst gewinnt die falsche Lage ("Kre→Elm" verlor so gegen "Kro→Elm").
+    if (i >= 0) { if ((a[i].ganz ??= schluss(a[i])) <= (z.ganz ??= schluss(z))) return; a.splice(i, 1); }
     a.push(z);
     a.sort((p, q) => p.kosten - q.kosten);
     if (z.text && a.length > BREITE) a.pop();
