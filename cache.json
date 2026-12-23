@@ -1,6 +1,6 @@
 {
  "20647": {
-  "version": 10,
+  "version": 11,
   "postId": 20647,
   "title": "Dienstag *6:50*",
   "link": "https://www.robert-koch-gymnasium.berlin/dienstag-650/",
@@ -18,7 +18,7 @@
      {
       "t": "7a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -74,7 +74,7 @@
      {
       "t": "7a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -130,7 +130,7 @@
      {
       "t": "7a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -186,7 +186,7 @@
      {
       "t": "7a (F/T)",
       "s": false,
-      "c": 95,
+      "c": 96,
       "g": true
      }
     ],
@@ -397,7 +397,7 @@
      {
       "t": "7c (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -579,13 +579,13 @@
      {
       "t": "Hol",
       "s": true,
-      "c": 95,
+      "c": 96,
       "g": true
      },
      {
       "t": "Mtn",
       "s": false,
-      "c": 95,
+      "c": 96,
       "g": true
      }
     ],
@@ -641,7 +641,7 @@
      {
       "t": "Hol",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -657,7 +657,7 @@
      {
       "t": "8a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -725,7 +725,7 @@
      {
       "t": "8a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -785,7 +785,7 @@
      {
       "t": "ganze Klasse",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -840,7 +840,7 @@
      {
       "t": "Clh",
       "s": false,
-      "c": 97,
+      "c": 100,
       "g": true
      }
     ],
@@ -863,7 +863,7 @@
      {
       "t": "8c (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -895,7 +895,7 @@
      {
       "t": "Klausur",
       "s": false,
-      "c": 97,
+      "c": 100,
       "g": true
      }
     ],
@@ -926,7 +926,7 @@
      {
       "t": "8c (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -1419,7 +1419,7 @@
      {
       "t": "9a (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -1559,7 +1559,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 97,
+      "c": 99,
       "g": true
      }
     ],
@@ -1671,7 +1671,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 97,
+      "c": 99,
       "g": true
      }
     ],
@@ -1768,7 +1768,7 @@
      {
       "t": "9c (F/T)",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -2024,7 +2024,7 @@
     ],
     "fach": [
      {
-      "t": "Bj",
+      "t": "Bi",
       "s": true,
       "c": 80
      },
@@ -2098,7 +2098,7 @@
     ],
     "fach": [
      {
-      "t": "Bj",
+      "t": "Bi",
       "s": false,
       "c": 80
      }
@@ -2490,7 +2490,7 @@
      {
       "t": "Klausur",
       "s": false,
-      "c": 97,
+      "c": 100,
       "g": true
      }
     ],
@@ -2569,7 +2569,7 @@
      {
       "t": "Aufgaben online",
       "s": false,
-      "c": 100,
+      "c": 99,
       "g": true
      }
     ],
@@ -3096,7 +3096,7 @@
   "leser": "pixel"
  },
  "20649": {
-  "version": 10,
+  "version": 11,
   "postId": 20649,
   "title": "Mittwoch",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-143/",
@@ -5031,13 +5031,13 @@
      {
       "t": "Eic",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Mtn",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -6302,7 +6302,7 @@
   "leser": "pixel"
  },
  "20651": {
-  "version": 10,
+  "version": 11,
   "postId": 20651,
   "title": "Mittwoch *7:14*",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-714/",
@@ -9058,15 +9058,9 @@
     ],
     "raum": [
      {
-      "t": "O 208,-O 201",
+      "t": "O 208, O 201",
       "s": true,
-      "c": 98,
-      "g": true
-     },
-     {
-      "t": "-",
-      "s": false,
-      "c": 98,
+      "c": 96,
       "g": true
      }
     ],
@@ -9566,7 +9560,7 @@
   "leser": "pixel"
  },
  "20653": {
-  "version": 10,
+  "version": 11,
   "postId": 20653,
   "title": "Mittwoch *7:14*",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-714-2/",
@@ -12322,15 +12316,9 @@
     ],
     "raum": [
      {
-      "t": "O 208,-O 201",
+      "t": "O 208, O 201",
       "s": true,
-      "c": 98,
-      "g": true
-     },
-     {
-      "t": "-",
-      "s": false,
-      "c": 98,
+      "c": 96,
       "g": true
      }
     ],
@@ -12830,7 +12818,7 @@
   "leser": "pixel"
  },
  "20655": {
-  "version": 10,
+  "version": 11,
   "postId": 20655,
   "title": "Mittwoch *7:30*",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-730/",
@@ -16100,7 +16088,7 @@
   "leser": "pixel"
  },
  "20657": {
-  "version": 10,
+  "version": 11,
   "postId": 20657,
   "title": "Donnerstag",
   "link": "https://www.robert-koch-gymnasium.berlin/donnerstag-140/",
@@ -17217,7 +17205,7 @@
   "leser": "pixel"
  },
  "20659": {
-  "version": 10,
+  "version": 11,
   "postId": 20659,
   "title": "Donnerstag",
   "link": "https://www.robert-koch-gymnasium.berlin/donnerstag-141/",
@@ -18527,7 +18515,7 @@
   "leser": "pixel"
  },
  "20661": {
-  "version": 10,
+  "version": 11,
   "postId": 20661,
   "title": "Donnerstag *6:43*",
   "link": "https://www.robert-koch-gymnasium.berlin/donnerstag-643-3/",
@@ -19091,13 +19079,13 @@
      {
       "t": "Wiß",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Smi",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -19153,13 +19141,13 @@
      {
       "t": "Mlr",
       "s": true,
-      "c": 95,
+      "c": 96,
       "g": true
      },
      {
       "t": "Ndl",
       "s": false,
-      "c": 95,
+      "c": 96,
       "g": true
      }
     ],
@@ -20020,7 +20008,7 @@
   "leser": "pixel"
  },
  "20663": {
-  "version": 10,
+  "version": 11,
   "postId": 20663,
   "title": "Freitag",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-138/",
@@ -21740,7 +21728,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -21819,7 +21807,7 @@
   "leser": "pixel"
  },
  "20665": {
-  "version": 10,
+  "version": 11,
   "postId": 20665,
   "title": "Freitag *6:52*",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-652/",
@@ -22636,13 +22624,13 @@
      {
       "t": "Mlr",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Eic",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -22775,7 +22763,7 @@
      {
       "t": "Weimarer Republik",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -23556,7 +23544,7 @@
      {
       "t": "Exkursion",
       "s": false,
-      "c": 98,
+      "c": 100,
       "g": true
      }
     ],
@@ -23667,7 +23655,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 94,
+      "c": 100,
       "g": true
      }
     ],
@@ -23753,7 +23741,7 @@
   "leser": "pixel"
  },
  "20667": {
-  "version": 10,
+  "version": 11,
   "postId": 20667,
   "title": "Freitag *7:17*",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-717/",
@@ -24820,7 +24808,7 @@
      {
       "t": "Weimarer Republik",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -25219,8 +25207,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 95,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -25248,7 +25235,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      548,
      565
@@ -25544,7 +25533,7 @@
      {
       "t": "Exkursion",
       "s": false,
-      "c": 98,
+      "c": 100,
       "g": true
      }
     ],
@@ -25599,7 +25588,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 94,
+      "c": 100,
       "g": true
      }
     ],
@@ -25741,7 +25730,7 @@
   "leser": "pixel"
  },
  "20672": {
-  "version": 10,
+  "version": 11,
   "postId": 20672,
   "title": "Montag",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-144/",
@@ -26785,13 +26774,13 @@
      {
       "t": "TH1",
       "s": true,
-      "c": 99,
+      "c": 98,
       "g": true
      },
      {
       "t": "D 209",
       "s": false,
-      "c": 99,
+      "c": 98,
       "g": true
      }
     ],
@@ -27591,7 +27580,7 @@
   "leser": "pixel"
  },
  "20674": {
-  "version": 10,
+  "version": 11,
   "postId": 20674,
   "title": "Montag",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-146/",
@@ -28994,7 +28983,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 94,
+      "c": 100,
       "g": true
      }
     ],
@@ -29200,7 +29189,7 @@
   "leser": "pixel"
  },
  "20676": {
-  "version": 10,
+  "version": 11,
   "postId": 20676,
   "title": "Montag *6:43*",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-643-2/",
@@ -30550,13 +30539,13 @@
      {
       "t": "Cak",
       "s": true,
-      "c": 92,
+      "c": 95,
       "g": true
      },
      {
       "t": "Hol",
       "s": false,
-      "c": 92,
+      "c": 95,
       "g": true
      }
     ],
@@ -30807,7 +30796,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 94,
+      "c": 100,
       "g": true
      }
     ],
@@ -31107,7 +31096,7 @@
      {
       "t": "Raum-Vtr.",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -31169,7 +31158,7 @@
      {
       "t": "Raum-Vtr.",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -31193,7 +31182,7 @@
   "leser": "pixel"
  },
  "20678": {
-  "version": 10,
+  "version": 11,
   "postId": 20678,
   "title": "Montag *7:10*",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-710-2/",
@@ -32536,13 +32525,13 @@
      {
       "t": "Fer",
       "s": true,
-      "c": 92,
+      "c": 93,
       "g": true
      },
      {
       "t": "Sdl",
       "s": false,
-      "c": 92,
+      "c": 93,
       "g": true
      }
     ],
@@ -32803,13 +32792,13 @@
      {
       "t": "Cak",
       "s": true,
-      "c": 90,
+      "c": 94,
       "g": true
      },
      {
       "t": "Hol",
       "s": false,
-      "c": 90,
+      "c": 94,
       "g": true
      }
     ],
@@ -33116,7 +33105,7 @@
      {
       "t": "Ryl",
       "s": true,
-      "c": 94,
+      "c": 100,
       "g": true
      }
     ],
@@ -33416,7 +33405,7 @@
      {
       "t": "Raum-Vtr.",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -33478,7 +33467,7 @@
      {
       "t": "Raum-Vtr.",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -33502,7 +33491,7 @@
   "leser": "pixel"
  },
  "20680": {
-  "version": 10,
+  "version": 11,
   "postId": 20680,
   "title": "Dienstag",
   "link": "https://www.robert-koch-gymnasium.berlin/dienstag-146/",
@@ -33625,7 +33614,7 @@
      {
       "t": "Leseverstehen/Schreiben",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -34046,13 +34035,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Wtg",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -34360,7 +34349,7 @@
      {
       "t": "9b (S/T)",
       "s": false,
-      "c": 96,
+      "c": 97,
       "g": true
      }
     ],
@@ -34975,7 +34964,7 @@
   "leser": "pixel"
  },
  "20682": {
-  "version": 10,
+  "version": 11,
   "postId": 20682,
   "title": "Dienstag *6:39*",
   "link": "https://www.robert-koch-gymnasium.berlin/dienstag-639/",
@@ -35154,7 +35143,7 @@
      {
       "t": "Leseverstehen/Schreiben",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -35835,13 +35824,13 @@
      {
       "t": "Kro",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Smi",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -35909,13 +35898,13 @@
      {
       "t": "Kro",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Smi",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -35947,7 +35936,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 96,
+      "c": 99,
       "g": true
      }
     ],
@@ -36003,7 +35992,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 96,
+      "c": 99,
       "g": true
      }
     ],
@@ -36059,7 +36048,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 96,
+      "c": 99,
       "g": true
      }
     ],
@@ -36115,7 +36104,7 @@
      {
       "t": "Wnawi",
       "s": true,
-      "c": 96,
+      "c": 99,
       "g": true
      }
     ],
@@ -36211,7 +36200,7 @@
      {
       "t": "9b (S/T)",
       "s": false,
-      "c": 96,
+      "c": 97,
       "g": true
      }
     ],
@@ -36994,7 +36983,7 @@
   "leser": "pixel"
  },
  "20685": {
-  "version": 10,
+  "version": 11,
   "postId": 20685,
   "title": "Mittwoch",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-144/",
@@ -38784,7 +38773,7 @@
   "leser": "pixel"
  },
  "20687": {
-  "version": 10,
+  "version": 11,
   "postId": 20687,
   "title": "Mittwoch *6:44*",
   "link": "https://www.robert-koch-gymnasium.berlin/mittwoch-644-2/",
@@ -39534,20 +39523,19 @@
      {
       "t": "Thj",
       "s": false,
-      "c": 87
+      "c": 91,
+      "g": true
      }
     ],
     "text": [
      {
-      "t": "KA2.Französisch",
+      "t": "KA2 Französisch",
       "s": false,
-      "c": 80
+      "c": 100,
+      "g": true
      }
     ],
-    "unsicher": [
-     "lehrer",
-     "text"
-    ],
+    "unsicher": [],
     "y": [
      324,
      339
@@ -39598,7 +39586,7 @@
      {
       "t": "Mlr",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -39667,7 +39655,7 @@
      {
       "t": "Mlr",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -39777,15 +39765,15 @@
     ],
     "lehrer": [
      {
-      "t": "Kro",
+      "t": "Kre",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "Elm",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -40162,7 +40150,7 @@
      {
       "t": "Interpretation dramatischer",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -40847,8 +40835,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 94,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -40876,7 +40863,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      692,
      708
@@ -41117,7 +41106,7 @@
   "leser": "pixel"
  },
  "20689": {
-  "version": 10,
+  "version": 11,
   "postId": 20689,
   "title": "Donnerstag",
   "link": "https://www.robert-koch-gymnasium.berlin/donnerstag-142/",
@@ -44229,7 +44218,7 @@
   "leser": "pixel"
  },
  "20691": {
-  "version": 10,
+  "version": 11,
   "postId": 20691,
   "title": "Donnerstag *6:46*",
   "link": "https://www.robert-koch-gymnasium.berlin/donnerstag-646-2/",
@@ -44347,13 +44336,13 @@
      {
       "t": "Axm",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      },
      {
       "t": "Smi",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -44667,7 +44656,7 @@
      {
       "t": "2. Klassenarbeit",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -44926,7 +44915,7 @@
      {
       "t": "Hol",
       "s": true,
-      "c": 94,
+      "c": 99,
       "g": true
      }
     ],
@@ -45300,13 +45289,13 @@
      {
       "t": "Swt",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Smi",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -45543,7 +45532,7 @@
      {
       "t": "Hol",
       "s": true,
-      "c": 93,
+      "c": 99,
       "g": true
      }
     ],
@@ -46436,7 +46425,7 @@
      {
       "t": "Englisch KA 2",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -46851,7 +46840,7 @@
      {
       "t": "Aufgaben erteilt",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -46906,7 +46895,7 @@
      {
       "t": "Gln",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -47041,7 +47030,7 @@
      {
       "t": "Individueller Sport",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -47104,7 +47093,7 @@
      {
       "t": "Individueller Sport",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -47191,8 +47180,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 95,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -47220,7 +47208,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      819,
      833
@@ -47288,7 +47278,7 @@
   "leser": "pixel"
  },
  "20693": {
-  "version": 10,
+  "version": 11,
   "postId": 20693,
   "title": "Freitag",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-141/",
@@ -49564,7 +49554,7 @@
   "leser": "pixel"
  },
  "20695": {
-  "version": 10,
+  "version": 11,
   "postId": 20695,
   "title": "Freitag *6:50*",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-650-2/",
@@ -50146,7 +50136,7 @@
      {
       "t": "2. Klassenarbeit",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -50263,13 +50253,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      },
      {
       "t": "Nmn",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -50513,7 +50503,7 @@
      {
       "t": "KA Spanisch",
       "s": false,
-      "c": 100,
+      "c": 99,
       "g": true
      }
     ],
@@ -50875,7 +50865,7 @@
      {
       "t": "Klassenarbeit WPU Nawi",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -51448,13 +51438,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Thj",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -51522,13 +51512,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Hkm",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -51797,8 +51787,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 94,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -51826,7 +51815,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      667,
      681
@@ -51933,7 +51924,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -51997,7 +51988,7 @@
      {
       "t": "Aufgaben erteilt",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -52177,7 +52168,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -52289,7 +52280,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -52353,7 +52344,7 @@
      {
       "t": "Aufgaben erteilt",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -52384,8 +52375,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 95,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -52413,7 +52403,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      817,
      832
@@ -52424,7 +52416,7 @@
   "leser": "pixel"
  },
  "20706": {
-  "version": 10,
+  "version": 11,
   "postId": 20706,
   "title": "Freitag *7.24*",
   "link": "https://www.robert-koch-gymnasium.berlin/freitag-7-24/",
@@ -53006,7 +52998,7 @@
      {
       "t": "2. Klassenarbeit",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -53123,13 +53115,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      },
      {
       "t": "Nmn",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -53373,7 +53365,7 @@
      {
       "t": "KA Spanisch",
       "s": false,
-      "c": 100,
+      "c": 99,
       "g": true
      }
     ],
@@ -53803,7 +53795,7 @@
      {
       "t": "Klassenarbeit WPU Nawi",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -54376,13 +54368,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Thj",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -54450,13 +54442,13 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      },
      {
       "t": "Hkm",
       "s": false,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -54725,8 +54717,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 95,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -54754,7 +54745,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      681,
      695
@@ -54932,7 +54925,7 @@
      {
       "t": "Aufgaben erteilt",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -54987,7 +54980,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -55045,7 +55038,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -55219,7 +55212,7 @@
      {
       "t": "Thj",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -55275,7 +55268,7 @@
      {
       "t": "Sin",
       "s": true,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -55339,7 +55332,7 @@
      {
       "t": "Aufgaben erteilt",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -55370,8 +55363,7 @@
      {
       "t": "pl",
       "s": true,
-      "c": 95,
-      "g": true
+      "c": 80
      }
     ],
     "raum": [
@@ -55399,7 +55391,9 @@
      }
     ],
     "text": [],
-    "unsicher": [],
+    "unsicher": [
+     "fach"
+    ],
     "y": [
      845,
      860
@@ -55410,7 +55404,7 @@
   "leser": "pixel"
  },
  "20709": {
-  "version": 10,
+  "version": 11,
   "postId": 20709,
   "title": "Montag",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-147/",
@@ -56293,13 +56287,13 @@
      {
       "t": "A 304",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "A 206",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -56368,13 +56362,13 @@
      {
       "t": "A 304",
       "s": true,
-      "c": 97,
+      "c": 98,
       "g": true
      },
      {
       "t": "A 206",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -57061,7 +57055,7 @@
   "leser": "pixel"
  },
  "20711": {
-  "version": 10,
+  "version": 11,
   "postId": 20711,
   "title": "Montag",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-148/",
@@ -58191,7 +58185,7 @@
      {
       "t": "9b (S/T),",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -58382,7 +58376,7 @@
      {
       "t": "Vorbereitung mdl KA",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -59288,7 +59282,7 @@
   "leser": "pixel"
  },
  "20713": {
-  "version": 10,
+  "version": 11,
   "postId": 20713,
   "title": "Montag *7:09*",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-709-3/",
@@ -60452,13 +60446,13 @@
      {
       "t": "Smi",
       "s": true,
-      "c": 95,
+      "c": 96,
       "g": true
      },
      {
       "t": "Kro",
       "s": false,
-      "c": 95,
+      "c": 96,
       "g": true
      }
     ],
@@ -60666,7 +60660,7 @@
      {
       "t": "9b (S/T),",
       "s": false,
-      "c": 99,
+      "c": 100,
       "g": true
      }
     ],
@@ -60857,7 +60851,7 @@
      {
       "t": "Vorbereitung mdl KA",
       "s": false,
-      "c": 97,
+      "c": 98,
       "g": true
      }
     ],
@@ -61816,7 +61810,7 @@
      {
       "t": "Mll",
       "s": false,
-      "c": 98,
+      "c": 100,
       "g": true
      }
     ],
@@ -61944,7 +61938,7 @@
   "leser": "pixel"
  },
  "20715": {
-  "version": 10,
+  "version": 11,
   "postId": 20715,
   "title": "Dienstag",
   "link": "https://www.robert-koch-gymnasium.berlin/dienstag-147/",
@@ -62505,13 +62499,13 @@
      {
       "t": "Swt",
       "s": true,
-      "c": 99,
+      "c": 98,
       "g": true
      },
      {
       "t": "Mtn",
       "s": false,
-      "c": 99,
+      "c": 98,
       "g": true
      }
     ],
@@ -63832,7 +63826,7 @@
   "leser": "pixel"
  },
  "20717": {
-  "version": 10,
+  "version": 11,
   "postId": 20717,
   "title": "Dienstag *6:44*",
   "link": "https://www.robert-koch-gymnasium.berlin/dienstag-644-2/",
@@ -64913,13 +64907,13 @@
      {
       "t": "Smi",
       "s": true,
-      "c": 94,
+      "c": 95,
       "g": true
      },
      {
       "t": "Kro",
       "s": false,
-      "c": 94,
+      "c": 95,
       "g": true
      }
     ],
@@ -65398,7 +65392,7 @@
      {
       "t": "Smi",
       "s": true,
-      "c": 98,
+      "c": 99,
       "g": true
      }
     ],
@@ -65597,7 +65591,7 @@
   "leser": "pixel"
  },
  "20719": {
-  "version": 10,
+  "version": 11,
   "postId": 20719,
   "title": "Montag 04.01.2027",
   "link": "https://www.robert-koch-gymnasium.berlin/montag-04-01-2027/",
