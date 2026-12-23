@@ -25,12 +25,24 @@ function dist(a, b) {
   return d[m][n];
 }
 
-const ARTEN = [
+export const ARTEN = [
   'Vertretung', 'Entfall', 'Betreuung', 'Klausur', 'Verlegung', 'Statt-Vertretung', 'Statt-',
   'Raum-Vtr.', 'Vtr. ohne Lehrer', 'Vtr. ohne', 'Unterricht', 'Tausch', 'Sondereins.',
   'Pausenaufsicht', 'Freisetzung', 'Lehrertausch', 'Veranst.', 'Raumänderung', 'Trotz Absenz',
-  'Unterricht geändert', 'Zusatzunterricht', 'Mitbetreuung',
+  'Unterricht geändert', 'Zusatzunterricht', 'Mitbetreuung', 'Vormerkung',
 ];
+
+// Wörter, die in der Textspalte öfter vorkommen. Sie entscheiden nur, wenn zwei Lesungen fast gleich gut passen.
+const TEXTWOERTER = `Abgabe Analyse Anwesenheit Arbeit Aufgabe Aufgaben BBVO BO Berlin Bettermarks Blockbildung
+  Demokratie Einführung Eisbahn Eislaufen Eisstadion Englisch Ethik Examen Exkursion Exkursionen Französisch
+  Französische Funktionen GK GRIPS HA Hause Individueller Interpretation KA KK Kino Klasse Klassenarbeit
+  Klassenfahrt Klausur Kombinatorik LAL LEK Lebenswelten Lernraum Leseverstehen Lineare LK Lyrik Mail
+  Materialgestütztes Mathe Merkmale Museum Musik Nawi Planetarium Praxissem Projekt Proben Prävention
+  Präventionsworkshop Prüflinge Raum Republik Schreiben Schule Schüler Sekretariat Spanisch Sport Test Texte
+  Theorietest Trigonometrie UB Untis Verlegung Vokabeltest Vorbereitung Vorlesung WPU Wandertag Weimarer Workshop
+  Workshops Zahlen Zuordnungen am an auf aus bei bis das der des die dramatischer durch eine einer eines engl
+  entfällt erteilt findet für ganze im in individueller ist lesen lyrischer mdl min mit mündliche nach nicht
+  online per siehe statt und von vor zu zum zur`.split(/\s+/);
 
 const TEACHER_RE = /^[A-ZÄÖÜ][a-zäöüß]{2}$/;
 
@@ -38,7 +50,7 @@ const TEACHER_RE = /^[A-ZÄÖÜ][a-zäöüß]{2}$/;
 // (vom Nutzer am Lehrerverzeichnis geprüft). Sie werden nie gelernt und immer ersetzt.
 // Das ß in "Wiß" wird fast immer als R oder B gelesen, darum lernt der Parser es nie selbst.
 const LEHRER_KORREKTUR = {
-  Wig: 'Wtg', Gin: 'Gln', Min: 'Mtn', Sin: 'Sln', Anl: 'Ank', Yül: 'Yük', Fir: 'Eic', Hil: 'Hst',
+  Wig: 'Wtg', Gin: 'Gln', Min: 'Mtn', Sln: 'Sin', Anl: 'Ank', Yül: 'Yük', Fir: 'Eic', Hil: 'Hst',
   WiR: 'Wiß', WIR: 'Wiß', WiB: 'Wiß', WIB: 'Wiß', WiRß: 'Wiß', Wis: 'Wiß',
   // durchgestrichen völlig unlesbar, vom Nutzer am Bild bestimmt
   DLE: 'Bht', ILT: 'Msf', Yire: 'Kre',
@@ -54,6 +66,8 @@ const EINZEL_FACH = 'EFTSL';
 const ZIFFER = { D: '2', Z: '2', O: '0', S: '5', I: '1', l: '1', B: '8' };
 // Räume mit Namen statt Nummer.
 const RAUM_KORREKTUR = { Lobock: 'Lobeck' };
+// Was der Admin gelernt hat. Gilt auch für pixelgenau gelesene Wörter, die Listen oben nicht.
+const GELERNT = { lehrer: {}, fach: {} };
 const korrigiert = (t) => LEHRER_KORREKTUR[t] ?? t;
 // Vom Admin bestätigte Kürzel, die selten vorkommen (z. B. "Dog").
 const BEKANNT = { lehrer: new Set(), fach: new Set(['DaF']) };
@@ -65,9 +79,24 @@ const BEKANNT = { lehrer: new Set(), fach: new Set(['DaF']) };
 export function setzeGelernt(k) {
   Object.assign(LEHRER_KORREKTUR, k?.lehrer ?? {});
   Object.assign(FACH_KORREKTUR, k?.fach ?? {});
+  Object.assign(GELERNT.lehrer, k?.lehrer ?? {});
+  Object.assign(GELERNT.fach, k?.fach ?? {});
   for (const t of k?.bekannt?.lehrer ?? []) BEKANNT.lehrer.add(t);
   for (const t of k?.bekannt?.fach ?? []) BEKANNT.fach.add(t);
 }
+
+/** Bekannte Wörter je Spalte für den Pixelleser (entscheiden nur bei fast gleich guten Lesungen). */
+export function wissenAus(vocab) {
+  const oft = (m) => [...m].filter(([, n]) => n >= 3).map(([k]) => k);
+  const lehrer = new Set([...oft(vocab.lehrer), ...BEKANNT.lehrer, ...Object.values(LEHRER_KORREKTUR)]);
+  return {
+    lehrer,
+    fach: new Set([...oft(vocab.fach), ...BEKANNT.fach, 'TÜ', 'tü', 'yb', 'pw', 'PW']),
+    art: new Set(ARTEN),
+    text: new Set([...TEXTWOERTER, ...lehrer]),
+  };
+}
+
 const FACH_RE = /^[A-Za-zÄÖÜäöü]{1,6}\d?$/;
 
 export class Vocab {
@@ -87,6 +116,14 @@ export class Vocab {
   }
   /** Lernt aus einem geparsten Bild. Nur sichere Teile zählen. */
   learn(parsed) {
+    // Pixelgenau gelesen: jedes genaue Wort zählt gleich, egal wie groß das Bild ist.
+    if (parsed.leser === 'pixel') {
+      for (const row of parsed.rows) {
+        for (const p of row.lehrer) if (p.g && TEACHER_RE.test(p.t)) inc(this.lehrer, GELERNT.lehrer[p.t] ?? p.t, 1);
+        for (const p of row.fach) if (p.g && FACH_RE.test(p.t)) inc(this.fach, GELERNT.fach[p.t] ?? p.t, 1);
+      }
+      return;
+    }
     const hiRes = parsed.srcWidth >= 1100;
     for (const row of parsed.rows) {
       for (const p of row.lehrer ?? []) {
@@ -189,8 +226,12 @@ export function normRaum(s) {
 const RAUM_FORMAT = /^([A-Z] \d{3}[a-z]?|TH\d|\d{3}|Lobeck)(,? ([A-Z] \d{3}[a-z]?|TH\d|\d{3}))*$/;
 const STUNDE_FORMAT = /^\d{1,2}(-\d{1,2})?$/;
 
-/** Felder eines Eintrags, bei denen sich der Parser nicht sicher ist (für die Prüfliste der App). */
-export function pruefFelder(e, vocab) {
+/**
+ * Felder eines Eintrags, bei denen sich der Parser nicht sicher ist (für die Prüfliste der App).
+ * @param row  rohe Zeile; beim Pixelleser zählt vor allem, wie genau der Text zum Bild passt
+ */
+export function pruefFelder(e, vocab, row) {
+  if (row?.unsicher) return pruefPixel(e, vocab, row);
   const zielL = new Set(Object.values(LEHRER_KORREKTUR));
   const zielF = new Set(Object.values(FACH_KORREKTUR));
   const lehrerOk = (t) => (vocab.lehrer.get(t) ?? 0) >= 3 || zielL.has(t) || BEKANNT.lehrer.has(t);
@@ -206,6 +247,28 @@ export function pruefFelder(e, vocab) {
   return f;
 }
 
+// Pixelgenau gelesene Felder nur melden, wenn das Format nicht stimmt. Ungenaue immer.
+function pruefPixel(e, vocab, row) {
+  const kuerzel = (re, gelernt) => (t) => re.test(t) || gelernt.has(t);
+  const ok = {
+    klasse: () => e.klassen.length > 0,
+    stunde: (t) => STUNDE_FORMAT.test(t),
+    fach: (t) => t.split(' ').every(kuerzel(FACH_RE, BEKANNT.fach)),
+    raum: (t) => RAUM_FORMAT.test(t),
+    art: (t) => ARTEN.includes(t),
+    lehrer: (t) => t.split(' ').every(kuerzel(/^([A-ZÄÖÜ][a-zäöüß]{2}|[A-Z]-[A-Z])$/, BEKANNT.lehrer)),
+    text: () => true,
+  };
+  const f = [];
+  for (const [k, gut] of Object.entries(ok)) {
+    const unsicher = row.unsicher.includes(k);
+    for (const feld of [`${k}Alt`, k]) {
+      if (feld === 'klasse' || feld === 'stunde' || feld === 'art' ? unsicher || !gut(e[feld] ?? '') : e[feld] && (unsicher || !gut(e[feld]))) f.push(feld);
+    }
+  }
+  return f;
+}
+
 function normArt(s) {
   if (!s) return '';
   let best = s, bestD = Infinity;
@@ -216,9 +279,10 @@ function normArt(s) {
   return bestD <= Math.max(1, s.length * 0.25) ? best : s;
 }
 
-function normFach(t, vocab, oberstufe = false) {
+function normFach({ t, g }, vocab, oberstufe = false) {
   t = cleanToken(t);
   if (!t) return null;
+  if (g) return GELERNT.fach[t] ?? t;
   t = t.replace(/^\d+(?=[A-Za-zÄÖÜäöü])/, ''); // Pfeil als Ziffer gelesen: "5S" -> "S"
   t = fachKorrigiert(t);
   if (!oberstufe && /^(.)\1$/i.test(t)) t = t[0].toUpperCase() === t[0] ? t[0] : t[1]; // "Ss" -> "S", "FF" -> "F" (Einzelbuchstaben-Fächer)
@@ -229,9 +293,10 @@ function normFach(t, vocab, oberstufe = false) {
   return fachKorrigiert(t);
 }
 
-function normLehrer(t, vocab) {
+function normLehrer({ t, g }, vocab) {
   t = cleanToken(t);
   if (!t || !/[A-Za-z]/.test(t)) return null;
+  if (g) return GELERNT.lehrer[t] ?? t;
   return vocab.fixLehrer(t);
 }
 
@@ -276,7 +341,7 @@ export function normalizeRow(row, vocab) {
   let geteilt = false;
   const fachTeile = ober ? row.fach : row.fach.flatMap((p) => {
     const t = cleanToken(p.t);
-    if (!/^[A-ZÄÖÜ]{2}$/.test(t) || t[0] === t[1] || !EINZEL_FACH.includes(t[0]) || !EINZEL_FACH.includes(t[1])) return [p];
+    if (p.g || !/^[A-ZÄÖÜ]{2}$/.test(t) || t[0] === t[1] || !EINZEL_FACH.includes(t[0]) || !EINZEL_FACH.includes(t[1])) return [p];
     if ((vocab.fach.get(t) ?? 0) >= 3) return [p];
     geteilt = true;
     return [{ ...p, t: t[0], s: true }, { ...p, t: t[1], s: false }];
@@ -292,10 +357,10 @@ export function normalizeRow(row, vocab) {
     if (!lAlt.length) [lAlt, lNeu] = [lNeu, []];
   }
 
-  const fach = fNeu.map((p) => normFach(p.t, vocab, ober)).filter(Boolean).join(' ') || null;
-  const fachAlt = fAlt.map((p) => normFach(p.t, vocab, ober)).filter(Boolean).join(' ') || null;
-  const lehrer = lNeu.map((p) => normLehrer(p.t, vocab)).filter(Boolean).join(' ') || null;
-  const lehrerAlt = lAlt.map((p) => normLehrer(p.t, vocab)).filter(Boolean).join(' ') || null;
+  const fach = fNeu.map((p) => normFach(p, vocab, ober)).filter(Boolean).join(' ') || null;
+  const fachAlt = fAlt.map((p) => normFach(p, vocab, ober)).filter(Boolean).join(' ') || null;
+  const lehrer = lNeu.map((p) => normLehrer(p, vocab)).filter(Boolean).join(' ') || null;
+  const lehrerAlt = lAlt.map((p) => normLehrer(p, vocab)).filter(Boolean).join(' ') || null;
 
   return {
     klassen,
@@ -337,7 +402,7 @@ export function parseHeader(topText, fallbackYear) {
   }
   const bm = all.match(/Betroffene Klassen:?\s*(.*)/);
   const betroffen = bm
-    ? bm[1].split(/[,\s]+/).map((s) => s.replace(/^3([a-z])$/, '8$1')).filter((s) => /^(\d{1,2}[a-z]?|WK\d)$/.test(s))
+    ? bm[1].split(/[,\s]+/).map((s) => s.replace(/^[3SB]([a-z])$/, '8$1')).filter((s) => /^(\d{1,2}[a-z]?|WK\d)$/.test(s))
     : [];
   return { datum, wochentag, stand, betroffen };
 }

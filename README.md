@@ -7,14 +7,14 @@ alle 5–15 Minuten aus und legt das Ergebnis als `plan.json` im Branch `data` a
 laden nur diese Datei.
 
 ```
-Schulwebsite (WordPress-API, Bild)  ->  parser/ (Tesseract-OCR, GitHub Actions)  ->  data/plan.json  ->  App, Widget
+Schulwebsite (WordPress-API, Bild)  ->  parser/ (Pixelleser, Tesseract als Reserve, GitHub Actions)  ->  data/plan.json  ->  App, Widget
 ```
 
 ## Teile
 
 | Ordner | Inhalt |
 | --- | --- |
-| `parser/` | Node-Skript: holt Posts der Kategorie „Vertretungen“, liest die Bilder aus (Durchstreichungen = alter Wert) |
+| `parser/` | Node-Skript: holt Posts der Kategorie „Vertretungen“, liest die Bilder aus (Durchstreichungen = alter Wert). `pixelleser.mjs` vergleicht jedes Zeichen mit gelernten Mustern (`zeichen.json`); bei unbekannter Bildgröße liest Tesseract |
 | `App/` | SwiftUI-App, iOS 17+, Liquid Glass ab iOS 26 |
 | `Widget/` | WidgetKit-Widget (Home- und Sperrbildschirm), Klasse im Widget einstellbar |
 | `Shared/` | Datenmodell, Laden, Filter – von App und Widget genutzt |

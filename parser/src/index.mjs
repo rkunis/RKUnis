@@ -16,12 +16,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { createWorker } from 'tesseract.js';
 import { parseImage } from './parse-image.mjs';
-import { Vocab, klassenAus, normalizeRow, parseHeader, pruefFelder, setzeGelernt } from './normalize.mjs';
+import { Vocab, klassenAus, normalizeRow, parseHeader, pruefFelder, setzeGelernt, wissenAus } from './normalize.mjs';
 
 const SITE = 'https://www.robert-koch-gymnasium.berlin';
 const CATEGORY = 3486; // Kategorie "Vertretungen"
 const POSTS = 30;
-const PARSER_VERSION = 9; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
+const PARSER_VERSION = 10; // erhöhen, wenn sich parse-image ändert -> alles neu lesen
 
 const outDir = path.resolve(process.argv[2] ?? 'out');
 await fs.mkdir(outDir, { recursive: true });
@@ -108,6 +108,8 @@ if (status.pause) {
 const mediaUrl = new Map(media.map((m) => [m.id, m.source_url]));
 
 const cache = await readJson('cache.json', {});
+const vocab = Vocab.from(await readJson('vocab.json', {}));
+const wissen = wissenAus(vocab);
 let worker = null;
 let parsedNew = 0;
 const errors = [];
@@ -123,7 +125,7 @@ for (const p of posts) {
       cachePath: process.env.TESS_CACHE ?? path.join(os.tmpdir(), 'rkunis-tessdata'),
     });
     const buf = Buffer.from(await (await fetch(img)).arrayBuffer());
-    const parsed = await parseImage(buf, worker);
+    const parsed = await parseImage(buf, worker, wissen);
     cache[key] = {
       version: PARSER_VERSION,
       postId: p.id,
@@ -135,7 +137,7 @@ for (const p of posts) {
       ...parsed,
     };
     parsedNew++;
-    console.log(`gelesen: ${p.id} "${p.title.rendered}" (${parsed.rows.length} Zeilen, ${parsed.srcWidth}px)`);
+    console.log(`gelesen: ${p.id} "${p.title.rendered}" (${parsed.rows.length} Zeilen, ${parsed.srcWidth}px, ${parsed.leser})`);
   } catch (e) {
     errors.push({ postId: p.id, error: String(e.message ?? e) });
     console.error(`Fehler bei ${p.id}: ${e.message}`);
@@ -150,7 +152,6 @@ if (!status.pause && !offline) {
 }
 
 // --- Wörterbuch lernen ----------------------------------------------------
-const vocab = Vocab.from(await readJson('vocab.json', {}));
 const fresh = new Vocab();
 for (const c of Object.values(cache)) fresh.learn(c);
 // gelernte Zählungen addieren (altes Wörterbuch bleibt erhalten, damit Kürzel nicht verloren gehen)
@@ -175,7 +176,7 @@ for (const c of Object.values(cache)) {
     veroeffentlicht: c.date,
     // Die Kennung "Post-Zeile" bleibt gleich, solange das Bild gleich gelesen wird.
     eintraege: c.rows
-      .map((r, i) => korrigieren({ id: `${c.postId}-${i}`, ...normalizeRow(r, vocab), y: r.y }, c.postId))
+      .map((r, i) => korrigieren({ id: `${c.postId}-${i}`, ...normalizeRow(r, vocab), roh: r }, c.postId))
       .filter((e) => e.klassen.length || e.klasseRaw),
     bildBreite: c.srcWidth,
   };
@@ -200,15 +201,15 @@ const pruefung = {
     postId: t.postId,
     bildUrl: t.bildUrl,
     bildBreite: t.bildBreite,
-    zeilen: Object.fromEntries(t.eintraege.map((e) => [e.id, e.y])),
+    zeilen: Object.fromEntries(t.eintraege.map((e) => [e.id, e.roh.y])),
     offen: Object.fromEntries(t.eintraege
-      .map((e) => [e.id, e.korrigiert ? [] : pruefFelder(e, vocab)])
+      .map((e) => [e.id, e.korrigiert ? [] : pruefFelder(e, vocab, e.roh)])
       .filter(([, f]) => f.length)),
   })),
 };
 for (const t of tage) {
   delete t.bildBreite;
-  for (const e of t.eintraege) delete e.y;
+  for (const e of t.eintraege) delete e.roh;
 }
 const plan = { version: 1, quelle: `${SITE}/11238-2/`, tage };
 

@@ -1,6 +1,9 @@
 // Liest ein Untis-Vertretungsplan-Bild (PNG/JPG) aus und gibt strukturierte Zeilen zurück.
 //
-// Ablauf:
+// Die Tabelle liest pixelleser.mjs: Er vergleicht jedes Zeichen mit gelernten Bildmustern und weiß
+// dadurch auch, wie sicher er ist. Tesseract liest dann nur noch den Kopf (Datum, Stand, Klassen).
+//
+// Kennt der Pixelleser die Schriftgröße nicht, liest Tesseract wie früher alles:
 //  1. Bild in Graustufen laden, Struktur pixelgenau finden (graue Kopfzeile, Textzeilen der Tabelle).
 //  2. Durchstreichungen finden: lange dunkle Linien in der Mitte einer Textzeile.
 //     Diese Linien werden aus dem Bild entfernt, damit die Texterkennung die Wörter sauber liest,
@@ -11,6 +14,7 @@
 //     Zelle für Zelle mit passender Zeichenauswahl neu erkannt.
 
 import sharp from 'sharp';
+import { liesSeite } from './pixelleser.mjs';
 
 const DARK = 140;          // Grauwert unter dem ein Pixel als "Tinte" zählt
 const OCR_WIDTH = 2400;    // Zielbreite für die Texterkennung
@@ -33,8 +37,53 @@ const mittel = (parts) => (parts.length ? parts.reduce((a, p) => a + p.c, 0) / p
 /**
  * @param {Buffer} input  Bilddaten
  * @param {import('tesseract.js').Worker} worker  Tesseract-Worker (deu)
+ * @param wissen  bekannte Wörter je Spalte (wissenAus in normalize.mjs)
  */
-export async function parseImage(input, worker) {
+export async function parseImage(input, worker, wissen) {
+  const seite = await liesSeite(input, wissen);
+  if (!seite || !brauchbar(seite.rows)) return { ...(await parseMitTesseract(input, worker)), leser: 'tesseract' };
+  const { rows, srcWidth, tabelleAb } = seite;
+  return { topText: await liesKopf(input, worker, tabelleAb), rows, srcWidth, leser: 'pixel' };
+}
+
+// Andere Schrift oder anderer Aufbau: Dann passt fast nichts genau, und Tesseract ist die bessere Wahl.
+const brauchbar = (rows) => {
+  const gut = rows.filter((r) => !r.unsicher.includes('klasse') && !r.unsicher.includes('stunde')).length;
+  return gut >= Math.max(1, rows.length * 0.6);
+};
+
+/** Textzeilen über der Tabelle. */
+async function liesKopf(input, worker, tabelleAb) {
+  const { width } = await sharp(input).metadata();
+  const png = await sharp(await sharp(input).flatten({ background: '#ffffff' }).greyscale()
+    .extract({ left: 0, top: 0, width, height: Math.max(1, tabelleAb) }).png().toBuffer())
+    .resize({ width: OCR_WIDTH, kernel: 'lanczos3' }).png().toBuffer();
+  return lines(await erkenne(png, worker));
+}
+
+/** Wörter mit Position (Tesseract, ganzer Block). */
+async function erkenne(png, worker) {
+  await worker.setParameters({
+    tessedit_pageseg_mode: '6',
+    preserve_interword_spaces: '1',
+    tessedit_char_whitelist: WHITELIST,
+  });
+  const res = await worker.recognize(png, {}, { blocks: true, text: true });
+  const words = [];
+  for (const bl of res.data.blocks ?? [])
+    for (const p of bl.paragraphs)
+      for (const l of p.lines)
+        for (const w of l.words)
+          words.push({
+            text: w.text,
+            conf: Math.round(w.confidence),
+            x0: w.bbox.x0, x1: w.bbox.x1,
+            y0: w.bbox.y0, y1: w.bbox.y1,
+          });
+  return words;
+}
+
+async function parseMitTesseract(input, worker) {
   const srcWidth = (await sharp(input).metadata()).width;
   // Erst hochskalieren: Die Morgen-Updates sind kleine Bilder (~680 px breit).
   // Alle weiteren Schritte arbeiten auf dem großen Bild.
@@ -135,23 +184,7 @@ export async function parseImage(input, worker) {
   // --- 3. Texterkennung --------------------------------------------------
   const ocrPng = await sharp(clean, { raw: { width: W, height: H, channels: 1 } }).png().toBuffer();
   if (process.env.DEBUG_CLEAN) await sharp(ocrPng).toFile(process.env.DEBUG_CLEAN);
-  await worker.setParameters({
-    tessedit_pageseg_mode: '6',
-    preserve_interword_spaces: '1',
-    tessedit_char_whitelist: WHITELIST,
-  });
-  const res = await worker.recognize(ocrPng, {}, { blocks: true, text: true });
-  const words = [];
-  for (const bl of res.data.blocks ?? [])
-    for (const p of bl.paragraphs)
-      for (const l of p.lines)
-        for (const w of l.words)
-          words.push({
-            text: w.text,
-            conf: Math.round(w.confidence),
-            x0: w.bbox.x0, x1: w.bbox.x1,
-            y0: w.bbox.y0, y1: w.bbox.y1,
-          });
+  const words = await erkenne(ocrPng, worker);
 
   // --- 4. Kopfdaten ------------------------------------------------------
   const top = words.filter((w) => w.y1 < header.y0);
